@@ -7,32 +7,28 @@ public class Settings : IJsonConfiguration<Settings>
 {
     public MainSettings Main { get; set; } = new();
     public SerialSettings Serial { get; set; } = new();
-
-    public Settings()
-    {
-
-    }
+    public Settings() { }
 }
 
 [Serializable]
 public class MainSettings
 {
     public string UpdateJsonUrl { get; set; } = "";
-
-    public MainSettings()
-    {
-
-    }
+    public MainSettings() { }
 }
 
 [Serializable]
 public class SerialSettings
 {
-    public string Port { get; set; } = "COM0";
+    public string Port { get; set; } = "";
     public int BaudRate { get; set; } = 9600;
+    public SerialSettings() { }
+}
 
-    public SerialSettings()
-    {
-
-    }
+[Serializable]
+public class OscIntegrationSettings
+{
+    public string Url { get; set; } = "";
+    
+    public OscIntegrationSettings() { }
 }

@@ -10,16 +10,17 @@ namespace Vrcm;
 
 internal static class Program
 {
-    public static readonly string FolderName = "VRCM";
-    public static readonly string MyDocumentPath = GetDocumentPath();
-    public static readonly string LogFolderPath = Path.Join(GetDocumentPath(), "Logs");
-    public static string GetDocumentPath() => Path.Join(RuntimeInformation.IsOSPlatform(OSPlatform.Linux) ? "Documents" : Environment.GetFolderPath(Environment.SpecialFolder.CommonDocuments), FolderName);
-
-
+    public static readonly string AppName = "VRCM";
+    public static string MyDocumentPath = "";
+    public static string LogFolderPath = "";
+    
     [STAThread]
     public static void Main(string[] args)
     {
         Thread.CurrentThread.Name = "Main";
+        
+        MyDocumentPath = Path.Join(RuntimeInformation.IsOSPlatform(OSPlatform.Linux) ? "Documents" : Environment.GetFolderPath(Environment.SpecialFolder.CommonDocuments), AppName);
+        LogFolderPath = Path.Join(MyDocumentPath, "Logs");
 
         if (!Directory.Exists(MyDocumentPath))
         {

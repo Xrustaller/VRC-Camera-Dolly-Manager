@@ -12,7 +12,6 @@ namespace Vrcm;
 public class App : Application
 {
     public static readonly JsonConfigurationProvider<Settings> Settings = new(Path.Join(Program.MyDocumentPath, "config.json"));
-
     public static MainWindow MainWindow { get; private set; }
     public static MainWindowViewModel MainWindowViewModel { get; private set; }
     public override void Initialize() => AvaloniaXamlLoader.Load(this);

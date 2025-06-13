@@ -2,6 +2,49 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Vrcm.App">
     <Application.Styles>
-        <FluentTheme/>
+        <FluentTheme>
+            <FluentTheme.Palettes>
+                <ColorPaletteResources x:Key="Light" Accent="#ffb23434" AltHigh="White" AltLow="White" AltMedium="White" AltMediumHigh="White" AltMediumLow="White" BaseHigh="Black" BaseLow="#ffc9c9c9" BaseMedium="#ff888888" BaseMediumHigh="#ff5c5c5c" BaseMediumLow="#ff727272" ChromeAltLow="#ff5c5c5c" ChromeBlackHigh="Black" ChromeBlackLow="#ffc9c9c9" ChromeBlackMedium="#ff5c5c5c" ChromeBlackMediumLow="#ff888888" ChromeDisabledHigh="#ffc9c9c9" ChromeDisabledLow="#ff888888" ChromeGray="#ff727272" ChromeHigh="#ffc9c9c9" ChromeLow="#ffebebeb" ChromeMedium="#ffe4e4e4" ChromeMediumLow="#ffebebeb" ChromeWhite="White" ListLow="#ffe4e4e4" ListMedium="#ffc9c9c9" RegionColor="#ffeeeeee" />
+                <ColorPaletteResources x:Key="Dark" Accent="#ffb23434" AltHigh="Black" AltLow="Black" AltMedium="Black" AltMediumHigh="Black" AltMediumLow="Black" BaseHigh="White" BaseLow="#ff3c3c3c" BaseMedium="#ff9e9e9e" BaseMediumHigh="#ffb7b7b7" BaseMediumLow="#ff6d6d6d" ChromeAltLow="#ffb7b7b7" ChromeBlackHigh="Black" ChromeBlackLow="#ffb7b7b7" ChromeBlackMedium="Black" ChromeBlackMediumLow="Black" ChromeDisabledHigh="#ff3c3c3c" ChromeDisabledLow="#ff9e9e9e" ChromeGray="#ff868686" ChromeHigh="#ff868686" ChromeLow="#ff191919" ChromeMedium="#ff222222" ChromeMediumLow="#ff333333" ChromeWhite="White" ListLow="#ff222222" ListMedium="#ff3c3c3c" RegionColor="#ff202020" />
+            </FluentTheme.Palettes>
+        </FluentTheme>
+
+        <Styles>
+            <Style Selector="ListBox">
+                <Setter Property="CornerRadius" Value="14"/>
+            </Style>
+            <Style Selector="Button">
+                <Setter Property="Height" Value="32"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="CornerRadius" Value="6"/>
+                <Setter Property="Padding" Value="12, 6"/>
+            </Style>
+            <Style Selector="TextBox">
+                <Setter Property="Height" Value="32"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="CornerRadius" Value="6"/>
+                <Setter Property="Padding" Value="12, 6"/>
+            </Style>
+            <Style Selector="ComboBox">
+                <Setter Property="Height" Value="32"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="CornerRadius" Value="6"/>
+                <Setter Property="Padding" Value="12, 6"/>
+            </Style>
+            <Style Selector="TextBlock.header">
+                <Setter Property="FontSize" Value="12"/>
+            </Style>
+        </Styles>
     </Application.Styles>
+    <TrayIcon.Icons>
+        <TrayIcons>
+            <TrayIcon Icon="/Assets/IconWindow.ico" ToolTipText="Avalonia Tray Icon ToolTip">
+                <TrayIcon.Menu>
+                    <NativeMenu>
+                        <NativeMenuItem Header="Exit"/>
+                    </NativeMenu>
+                </TrayIcon.Menu>
+            </TrayIcon>
+        </TrayIcons>
+    </TrayIcon.Icons>
 </Application>

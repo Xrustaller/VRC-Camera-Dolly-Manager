@@ -3,14 +3,84 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewModels="clr-namespace:Vrcm.ViewModels"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" MinWidth="854" MinHeight="480" Width="854" Height="480" d:DesignWidth="854" d:DesignHeight="480"
         WindowStartupLocation="CenterScreen" Icon="/Assets/IconWindow.ico"
         x:Class="Vrcm.ViewModels.MainWindow">
+	<Window.Styles>
+		<FluentTheme>
+			<FluentTheme.Palettes>
+				<ColorPaletteResources x:Key="Light" Accent="#ffb23434" AltHigh="Black" AltLow="Black" AltMedium="Black" AltMediumHigh="Black" AltMediumLow="Black" BaseHigh="White" BaseLow="#ff3c3c3c" BaseMedium="#ff9e9e9e" BaseMediumHigh="#ffb7b7b7" BaseMediumLow="#ff6d6d6d" ChromeAltLow="#ffb7b7b7" ChromeBlackHigh="Black" ChromeBlackLow="#ffb7b7b7" ChromeBlackMedium="Black" ChromeBlackMediumLow="Black" ChromeDisabledHigh="#ff3c3c3c" ChromeDisabledLow="#ff9e9e9e" ChromeGray="#ff868686" ChromeHigh="#ff868686" ChromeLow="#ff191919" ChromeMedium="#ff222222" ChromeMediumLow="#ff333333" ChromeWhite="White" ListLow="#ff222222" ListMedium="#ff3c3c3c" RegionColor="#ff202020" />
+			</FluentTheme.Palettes>
+		</FluentTheme>
+	</Window.Styles>
 	<Window.Resources>
-
-    </Window.Resources>
+	</Window.Resources>
     <Window.DataContext>
         <viewModels:MainWindowViewModel/>
     </Window.DataContext>
-	
+	<Grid RowDefinitions="Auto, *" RowSpacing="24" Margin="0 24">
+		<Grid Grid.Row="0" ColumnDefinitions="Auto, Auto, Auto, Auto, Auto" ColumnSpacing="12" Margin="24 0">
+			<TextBlock Grid.Column="0" VerticalAlignment="Center">Preset:</TextBlock>
+			<ComboBox Grid.Column="1" Width="200">
+				<ComboBoxItem>123</ComboBoxItem>
+				<ComboBoxItem>123</ComboBoxItem>
+				<ComboBoxItem>123</ComboBoxItem>
+			</ComboBox>
+			<Button Grid.Column="2">Create New</Button>
+			<Button Grid.Column="3">Delete</Button>
+		</Grid>
+		<Grid Grid.Row="1" ColumnDefinitions="*, *" ColumnSpacing="24" Margin="24 0">
+			<Border Grid.Column="0" Grid.Row="0" CornerRadius="12" BoxShadow="3 3 12 0 #303030">
+				<ListBox>
+					<ListBoxItem Padding="12 6">
+						<Grid ColumnDefinitions="Auto, *, 24" ColumnSpacing="12">
+							<TextBlock Grid.Column="0" MinWidth="24" TextAlignment="Center">1</TextBlock>
+							<TextBlock Grid.Column="1">Камера 1 слева наверху передний план</TextBlock>
+							<Ellipse Grid.Column="2"  Width="12" Height="12" Fill="Green"/>
+						</Grid>
+					</ListBoxItem>
+					<ListBoxItem Padding="12 6">
+						<Grid ColumnDefinitions="Auto, *, 24" ColumnSpacing="12">
+							<TextBlock Grid.Column="0" MinWidth="24" TextAlignment="Center">2</TextBlock>
+							<TextBlock Grid.Column="1">Камера 1 слева наверху передний план</TextBlock>
+							<Ellipse Grid.Column="2"  Width="12" Height="12" Fill="Green"/>
+						</Grid>
+					</ListBoxItem>
+					<ListBoxItem Padding="12 6">
+						<Grid ColumnDefinitions="Auto, *, 24" ColumnSpacing="12">
+							<TextBlock Grid.Column="0" MinWidth="24" TextAlignment="Center">50</TextBlock>
+							<TextBlock Grid.Column="1">Камера 1 слева наверху передний план</TextBlock>
+							<Ellipse Grid.Column="2"  Width="12" Height="12" Fill="Green"/>
+						</Grid>
+					</ListBoxItem>
+					<ListBoxItem Padding="12 6">
+						<Grid ColumnDefinitions="Auto, *, 24" ColumnSpacing="12">
+							<TextBlock Grid.Column="0" MinWidth="24" TextAlignment="Center">905</TextBlock>
+							<TextBlock Grid.Column="1">Камера 1 слева наверху передний план</TextBlock>
+							<Ellipse Grid.Column="2"  Width="12" Height="12" Fill="Green"/>
+						</Grid>
+					</ListBoxItem>
+				</ListBox>
+			</Border>
+			
+			<Grid Grid.Column="1">
+				<StackPanel Spacing="6">
+					<StackPanel>
+						<TextBlock Classes="header" Margin="0 5" >Name:</TextBlock>
+						<TextBox Watermark="Enter name"/>
+					</StackPanel>
+					<StackPanel >
+						<TextBlock Classes="header" Margin="0 5" >File path:</TextBlock>
+						<TextBox Watermark="Drag and drop or paste"/>
+					</StackPanel>
+					
+					<StackPanel>
+						<ToggleSwitch></ToggleSwitch>
+						<TextBlock Classes="header" Margin="0 5" >OSC command:</TextBlock>
+						<TextBox Watermark="Drag and drop or paste"/>
+					</StackPanel>
+				</StackPanel>
+			</Grid>
+		</Grid>
+	</Grid>
 </Window>

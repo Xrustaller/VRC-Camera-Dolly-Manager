@@ -8,6 +8,6 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         AvaloniaXamlLoader.Load(this);
-        Title = $"VRC Dolly Camera Manager v{Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "unknown"}";
+        Title = $"VRCM v{Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "unknown"}";
     }
 }
