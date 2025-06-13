@@ -4,9 +4,11 @@ using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Avalonia.Platform;
+using Avalonia.Styling;
 using Vrcm.Utility;
 using Vrcm.ViewModels;
-using MainWindow = Vrcm.ViewModels.MainWindow;
+using MainWindow = Vrcm.View.MainWindow;
 
 namespace Vrcm;
 public class App : Application
@@ -21,12 +23,14 @@ public class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             //TODO INIT
-
+            
             MainWindow = new MainWindow();
             MainWindowViewModel = new MainWindowViewModel(MainWindow);
             MainWindow.DataContext = MainWindowViewModel;
 
             desktop.MainWindow = MainWindow;
+            
+            MainWindowViewModel.InitTheme();
         }
 
         base.OnFrameworkInitializationCompleted();

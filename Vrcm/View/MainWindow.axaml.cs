@@ -2,9 +2,11 @@
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 
-namespace Vrcm.ViewModels;
+namespace Vrcm.View;
 public partial class MainWindow : Window
 {
+    
+    
     public MainWindow()
     {
         AvaloniaXamlLoader.Load(this);

@@ -1,6 +1,6 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="Vrcm.App">
+             x:Class="Vrcm.App" >
     <Application.Styles>
         <FluentTheme>
             <FluentTheme.Palettes>
@@ -11,7 +11,7 @@
 
         <Styles>
             <Style Selector="ListBox">
-                <Setter Property="CornerRadius" Value="14"/>
+                <Setter Property="CornerRadius" Value="3"/>
             </Style>
             <Style Selector="Button">
                 <Setter Property="Height" Value="32"/>
@@ -31,6 +31,11 @@
                 <Setter Property="CornerRadius" Value="6"/>
                 <Setter Property="Padding" Value="12, 6"/>
             </Style>
+            <Style Selector="Expander">
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="CornerRadius" Value="6"/>
+                <Setter Property="Padding" Value="12"/>
+            </Style>
             <Style Selector="TextBlock.header">
                 <Setter Property="FontSize" Value="12"/>
             </Style>
@@ -38,7 +43,7 @@
     </Application.Styles>
     <TrayIcon.Icons>
         <TrayIcons>
-            <TrayIcon Icon="/Assets/IconWindow.ico" ToolTipText="Avalonia Tray Icon ToolTip">
+            <TrayIcon Icon="/Assets/icon_window.ico" ToolTipText="VRCM">
                 <TrayIcon.Menu>
                     <NativeMenu>
                         <NativeMenuItem Header="Exit"/>

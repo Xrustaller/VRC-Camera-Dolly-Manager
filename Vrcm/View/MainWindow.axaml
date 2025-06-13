@@ -1,0 +1,77 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:Vrcm.ViewModels"
+        mc:Ignorable="d" MinWidth="854" MinHeight="480" Width="854" Height="480" d:DesignWidth="854" d:DesignHeight="480"
+        WindowStartupLocation="CenterScreen" Icon="/Assets/icon_window.ico" RequestedThemeVariant="Dark"
+        x:Class="Vrcm.View.MainWindow">
+	<Window.Resources>
+	</Window.Resources>
+    <Window.DataContext>
+        <viewModels:MainWindowViewModel/>
+    </Window.DataContext>
+	<DockPanel>
+		<Menu DockPanel.Dock="Top" Height="32">
+			<MenuItem Header="_File" Padding="12, 6">
+				<MenuItem Header="_Open..."/>
+				<Separator/>
+				<MenuItem Header="_Exit"/>
+			</MenuItem>
+			<MenuItem Header="_Edit" Padding="12, 6">
+				<MenuItem Header="Copy"/>
+				<MenuItem Header="Paste"/>
+			</MenuItem>
+			<MenuItem Header="_Settings" Padding="12, 6">
+				<MenuItem Header="_Dark/Light" Padding="12, 6">
+					<Interaction.Behaviors>
+						<EventTriggerBehavior EventName="Click">
+							<InvokeCommandAction Command="{Binding ChangeThemeButton}"/>
+						</EventTriggerBehavior>
+					</Interaction.Behaviors>
+				</MenuItem>
+			</MenuItem>
+		</Menu>
+		<Grid RowDefinitions="Auto, *" Margin="0 12 0 0">
+			<Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto, Auto, Auto" ColumnSpacing="12" Margin="24 0">
+				<TextBlock Grid.Column="0" VerticalAlignment="Center">Preset:</TextBlock>
+				<ComboBox Grid.Column="1" HorizontalAlignment="Stretch">
+					<ComboBoxItem>123</ComboBoxItem>
+					<ComboBoxItem>123</ComboBoxItem>
+					<ComboBoxItem>123</ComboBoxItem>
+				</ComboBox>
+				<Button Grid.Column="2" Padding="6">
+					<Panel>
+						<Image Source="/Assets/save.png" Width="20" Height="20"/>
+					</Panel>
+					<Interaction.Behaviors>
+						<EventTriggerBehavior EventName="Click">
+							<InvokeCommandAction Command="{Binding OpenFileDialogButton}"/>
+						</EventTriggerBehavior>
+					</Interaction.Behaviors>
+				</Button>
+				<Button Grid.Column="3" Padding="6">
+					<Panel>
+						<Image Source="/Assets/new.png" Width="20" Height="20"/>
+					</Panel>
+					<Interaction.Behaviors>
+						<EventTriggerBehavior EventName="Click">
+							<InvokeCommandAction Command="{Binding OpenFileDialogButton}"/>
+						</EventTriggerBehavior>
+					</Interaction.Behaviors>
+				</Button>
+				<Button Grid.Column="4" Padding="6">
+					<Panel>
+						<Image Source="/Assets/delete.png" Width="20" Height="20"/>
+					</Panel>
+					<Interaction.Behaviors>
+						<EventTriggerBehavior EventName="Click">
+							<InvokeCommandAction Command="{Binding OpenFileDialogButton}"/>
+						</EventTriggerBehavior>
+					</Interaction.Behaviors>
+				</Button>
+			</Grid>
+			<ContentControl Grid.Row="1" Content="{Binding PresetContentControl, Mode=TwoWay}"></ContentControl>
+		</Grid>
+	</DockPanel>
+</Window>

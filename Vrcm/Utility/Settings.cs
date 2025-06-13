@@ -14,6 +14,8 @@ public class Settings : IJsonConfiguration<Settings>
 public class MainSettings
 {
     public string UpdateJsonUrl { get; set; } = "";
+    public int Theme { get; set; } = 1;
+    
     public MainSettings() { }
 }
 

@@ -38,14 +38,13 @@ public class JsonConfigurationProvider<T> where T : IJsonConfiguration<T>, new()
     public void InitConfigurationProvider()
     {
         T? conf = OpenConfig();
-        if (conf != null)
+        if (conf == null)
         {
-            return;
+            File.Delete(_name);
+            conf = new T();
+            SaveConfig();
         }
-
-        File.Delete(_name);
-        Configuration = new T();
-        SaveConfig();
+        Configuration = conf;
     }
 
     private T? OpenConfig() => JsonProvider.ReadJson<T>(_name);
