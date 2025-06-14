@@ -3,6 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewModels="clr-namespace:Vrcm.ViewModels"
+        xmlns:avaloniaControls="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls"
         mc:Ignorable="d" MinWidth="854" MinHeight="480" Width="854" Height="480" d:DesignWidth="854" d:DesignHeight="480"
         WindowStartupLocation="CenterScreen" Icon="/Assets/icon_window.ico" RequestedThemeVariant="Dark"
         x:Class="Vrcm.View.MainWindow">
@@ -68,9 +69,9 @@
 					<ComboBoxItem>123</ComboBoxItem>
 					<ComboBoxItem>123</ComboBoxItem>
 				</ComboBox>
-				<Button Grid.Column="2" Padding="6">
+				<Button Grid.Column="2" Padding="3">
 					<Panel>
-						<Image Source="/Assets/save.png" Width="20" Height="20"/>
+						<Image Source="{DynamicResource SaveIcon}" Width="26" Height="26"/>
 					</Panel>
 					<Interaction.Behaviors>
 						<EventTriggerBehavior EventName="Click">
@@ -78,9 +79,9 @@
 						</EventTriggerBehavior>
 					</Interaction.Behaviors>
 				</Button>
-				<Button Grid.Column="3" Padding="6">
+				<Button Grid.Column="3" Padding="3">
 					<Panel>
-						<Image Source="/Assets/new.png" Width="20" Height="20"/>
+						<Image Source="{DynamicResource PlusIcon}" Width="26" Height="26"/>
 					</Panel>
 					<Interaction.Behaviors>
 						<EventTriggerBehavior EventName="Click">
@@ -88,9 +89,9 @@
 						</EventTriggerBehavior>
 					</Interaction.Behaviors>
 				</Button>
-				<Button Grid.Column="4" Padding="6">
+				<Button Grid.Column="4" Padding="3">
 					<Panel>
-						<Image Source="/Assets/delete.png" Width="20" Height="20"/>
+						<Image Source="{DynamicResource DeleteIcon}" Width="26" Height="26"/>
 					</Panel>
 					<Interaction.Behaviors>
 						<EventTriggerBehavior EventName="Click">

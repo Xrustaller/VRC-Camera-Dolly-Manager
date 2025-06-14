@@ -23,9 +23,9 @@
 						<TextBlock Classes="header">File path:</TextBlock>
 						<Grid ColumnDefinitions="*, 12, Auto">
 							<TextBox Grid.Column="0" Watermark="Drag and drop or paste"/>
-							<Button Grid.Column="2" Padding="6">
+							<Button Grid.Column="2" Padding="3">
 								<Panel>
-									<Image Source="/Assets/folder.png" Width="20" Height="20"/>
+									<Image Source="{DynamicResource FolderIcon}" Width="26" Height="26"/>
 								</Panel>
 								<Interaction.Behaviors>
 									<EventTriggerBehavior EventName="Click">

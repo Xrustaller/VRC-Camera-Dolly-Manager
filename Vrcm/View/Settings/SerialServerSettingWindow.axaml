@@ -3,25 +3,34 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Settings"
-        mc:Ignorable="d" d:DesignWidth="480" d:DesignHeight="360"
-        x:Class="Vrcm.View.Settings.SerialServerSettingWindow"
-        WindowStartupLocation="CenterOwner" CanResize="False" Width="480" Height="360"
-        Title="SerialServerSettingWindow">
+        mc:Ignorable="d" x:Class="Vrcm.View.Settings.SerialServerSettingWindow"
+        WindowStartupLocation="CenterOwner" CanResize="False" Width="480" Height="180"
+        Title="Settings - Serial Server">
     <Window.DataContext>
         <viewModels:SerialSettingsViewModel/>
     </Window.DataContext>
-    <StackPanel Margin="12" Spacing="12">
-        <TextBox>
-            
-        </TextBox>
-        <TextBox>
-            
-        </TextBox>
-        <TextBox>
-            
-        </TextBox>
-        <TextBox>
-            
-        </TextBox>
+    <StackPanel Margin="24" Spacing="24">
+	    <StackPanel Spacing="12">
+		    <StackPanel Spacing="6">
+			    <TextBlock HorizontalAlignment="Left">SerialPort</TextBlock>
+			    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
+				    <ComboBox Grid.Column="0" HorizontalAlignment="Stretch" ItemsSource="{Binding SerialList}" SelectedItem="{Binding SerialSelectedItem}"/>
+				    <Button Grid.Column="1" Padding="3">
+					    <Panel>
+						    <Image Source="{DynamicResource RefreshIcon}" Width="26" Height="26"/>
+					    </Panel>
+					    <Interaction.Behaviors>
+						    <EventTriggerBehavior EventName="Click">
+							    <InvokeCommandAction Command="{Binding RefreshButton}"/>
+						    </EventTriggerBehavior>
+					    </Interaction.Behaviors>
+				    </Button>
+			    </Grid>
+		    </StackPanel>
+		    <StackPanel Spacing="6">
+			    <TextBlock HorizontalAlignment="Left">BaudRate</TextBlock>
+			    <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialBaudRateList, Mode=TwoWay}" SelectedItem="{Binding SerialBaudRateSelectedItem}"/>
+		    </StackPanel>
+	    </StackPanel>
     </StackPanel>
 </Window>

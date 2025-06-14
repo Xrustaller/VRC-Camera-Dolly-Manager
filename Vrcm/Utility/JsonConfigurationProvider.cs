@@ -13,7 +13,7 @@ public class JsonConfigurationProvider<T> where T : IJsonConfiguration<T>, new()
     private readonly string _name;
     public T Configuration { get; set; } = new();
 
-    public JsonConfigurationProvider(string name = "config.json")
+    public JsonConfigurationProvider(string name)
     {
         _name = name;
         if (File.Exists(_name))

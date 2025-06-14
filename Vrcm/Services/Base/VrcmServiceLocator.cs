@@ -9,7 +9,7 @@ public static class VrcmServiceLocator
 {
     private class ServiceEntry(IVrcmService instance)
     {
-        public IVrcmService Instance = instance;
+        public readonly IVrcmService Instance = instance;
         public bool Initialized = false;
     }
     

@@ -83,28 +83,28 @@ public class MainWindowViewModel : ViewModelBase
     private async void MainSettings(object obj)
     {
         Window window = new MainSettingsWindow();
-        MainSettingsViewModel viewModel = new MainSettingsViewModel();
+        MainSettingsViewModel viewModel = new(window, this);
         window.DataContext = viewModel;
         await window.ShowDialog(_mainWindow);
     }
     private async void WebSettings(object obj)
     {
         Window window = new WebServerSettingsWindow();
-        WebServerSettingsViewModel viewModel = new WebServerSettingsViewModel();
+        WebServerSettingsViewModel viewModel = new(window, this);
         window.DataContext = viewModel;
         await window.ShowDialog(_mainWindow);
     }
     private async void SerialSettings(object obj)
     {
         Window window = new SerialServerSettingWindow();
-        SerialSettingsViewModel viewModel = new SerialSettingsViewModel();
+        SerialSettingsViewModel viewModel = new(window, this);
         window.DataContext = viewModel;
         await window.ShowDialog(_mainWindow);
     }
     private async void OscSettings(object obj)
     {
         Window window = new OscServerSettingsWindow();
-        OscSettingsViewModel viewModel = new OscSettingsViewModel();
+        OscSettingsViewModel viewModel = new(window, this);
         window.DataContext = viewModel;
         await window.ShowDialog(_mainWindow);
     }

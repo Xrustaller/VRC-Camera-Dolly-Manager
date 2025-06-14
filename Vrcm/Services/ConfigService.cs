@@ -11,8 +11,16 @@ public class ConfigService : VrcmServiceBase
     
     public SettingsJsonObject Config
     {
-        get => _settings.Configuration;
-        set => _settings.Configuration = value;
+        get
+        {
+            lock (_settings) 
+                return _settings.Configuration;
+        }
+        set
+        {
+            lock (_settings)
+                _settings.Configuration = value;
+        }
     }
 
     public override void Init()
@@ -21,5 +29,11 @@ public class ConfigService : VrcmServiceBase
         _settings = new JsonConfigurationProvider<SettingsJsonObject>(Path.Join(directoryService.MyDocumentPath, "config.json"));
     }
 
-    public void Save() => _settings.SaveConfig();
+    public void Save()
+    {
+        lock (_settings)
+        {
+            _settings.SaveConfig();
+        }
+    }
 }

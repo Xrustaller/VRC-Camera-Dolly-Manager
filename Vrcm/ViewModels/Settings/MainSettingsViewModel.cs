@@ -1,5 +1,7 @@
+using System.Windows.Input;
 using Avalonia.Controls;
 using ReactiveUI;
+using Vrcm.Utility;
 using Vrcm.View;
 using Vrcm.View.Pages;
 using Vrcm.ViewModels.Base;
@@ -10,18 +12,37 @@ public class MainSettingsViewModel : ViewModelBase
 {
     #region Private
 
-    public readonly MainWindow MainWindow;
+    private readonly Window _thisWindow;
+    public readonly MainWindowViewModel MainWindowViewModel;
 
+    private InfoViewModel _info;
+    
     #endregion
+    
+    public InfoViewModel Info
+    {
+        get => _info;
+        set => this.RaiseAndSetIfChanged(ref _info, value);
+    }
+    
+    public ICommand SaveClick { get; }
+    public ICommand CloseClick { get; }
 
     public MainSettingsViewModel()
     {
         
     }
     
-    public MainSettingsViewModel(MainWindow mainWindow)
+    public MainSettingsViewModel(Window thisWindow, MainWindowViewModel mainWindowViewModel)
     {
-        MainWindow = mainWindow;
+        _thisWindow = thisWindow;
+        MainWindowViewModel = mainWindowViewModel;
+        
+        CloseClick = new DelegateCommand(Close);
     }
     
+    private void Close(object obj)
+    {
+        _thisWindow.Close();
+    }
 }
