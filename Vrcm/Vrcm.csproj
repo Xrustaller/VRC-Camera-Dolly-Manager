@@ -68,11 +68,7 @@
     <PackageReference Include="XamlNameReferenceGenerator" Version="1.6.1" />
    </ItemGroup>
   <ItemGroup>
-    <AvaloniaResource Include="Assets\icon_window.ico" />
-    <AvaloniaResource Include="Assets\folder.png" />
-    <AvaloniaResource Include="Assets\save.png" />
-    <AvaloniaResource Include="Assets\delete.png" />
-    <AvaloniaResource Include="Assets\new.png" />
+    <AvaloniaResource Include="Assets\**"/>
   </ItemGroup>
   <ItemGroup>
     <Compile Update="View\MainWindow.axaml.cs">
