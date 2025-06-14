@@ -7,69 +7,107 @@ namespace Vrcm.Services.Base;
 
 public static class VrcmServiceLocator
 {
-    private static readonly Dictionary<Type, IVrcmService> Services = new();
-
-    public static void Register<T>(T service) where T : class, IVrcmService
+    private class ServiceEntry(IVrcmService instance)
     {
-        Services[typeof(T)] = service;
+        public IVrcmService Instance = instance;
+        public bool Initialized = false;
     }
-
+    
+    private static readonly Dictionary<Type, ServiceEntry> Services = new();
+    
     public static T Get<T>() where T : class, IVrcmService
     {
-        return (Services.TryGetValue(typeof(T), out IVrcmService? service) ? service as T : null) ?? throw new Exception($"No service found for {typeof(T)}");
-    }
+        Type type = typeof(T);
+        if (!Services.TryGetValue(type, out ServiceEntry? entry))
+        {
+            throw new Exception($"No service found for {type}");
+        }
 
+        if (entry.Initialized)
+        {
+            return (T)entry.Instance;
+        }
+        
+        try
+        {
+            entry.Instance.Init();
+            entry.Initialized = true;
+        }
+        catch (Exception e)
+        {
+            LogManager.ErrorLog(e, $"Error initializing service {type.Name}");
+        }
+
+        return (T)entry.Instance;
+    }
+    
     public static void InitAllFromAssembly(Assembly asm)
     {
         foreach (Type type in asm.GetTypes())
         {
             if (!typeof(IVrcmService).IsAssignableFrom(type) || type.IsInterface || type.IsAbstract)
-                continue;
-
-            if (Activator.CreateInstance(type) is not IVrcmService instance)
             {
                 continue;
             }
-            
-            Services[type] = instance;
+
             try
             {
-                instance.Init();
+                if (Activator.CreateInstance(type) is not IVrcmService instance)
+                    continue;
+
+                ServiceEntry entry = new(instance);
+                Services[type] = entry;
             }
             catch (Exception e)
             {
                 Services.Remove(type);
-                LogManager.ErrorLog(e, $"Error initializing service {type.Name}");
+                LogManager.ErrorLog(e, $"Error add service {type.Name}");
+            }
+        }
+        
+        foreach (KeyValuePair<Type, ServiceEntry> service in Services)
+        {
+            try
+            {
+                service.Value.Instance.Init();
+                service.Value.Initialized = true;
+            }
+            catch (Exception e)
+            {
+                Services.Remove(service.Key);
+                LogManager.ErrorLog(e, $"Error initializing service {service.Key}");
             }
         }
     }
     
     public static void RestartAll()
     {
-        foreach (KeyValuePair<Type, IVrcmService> service in Services)
+        foreach ((Type type, ServiceEntry entry) in Services)
         {
+            if (!entry.Initialized) continue;
             try
             {
-                service.Value.Restart();
+                entry.Instance.Restart();
             }
             catch (Exception e)
             {
-                LogManager.ErrorLog(e, $"Error restart service {service.Key.Name}");
+                LogManager.ErrorLog(e, $"Error restart service {type.Name}");
             }
         }
     }
-
+    
     public static void ExitAll()
     {
-        foreach (KeyValuePair<Type, IVrcmService> service in Services)
+        foreach ((Type type, ServiceEntry entry) in Services)
         {
+            if (!entry.Initialized) continue;
             try
             {
-                service.Value.Exit();
+                entry.Instance.Exit();
             }
             catch (Exception e)
             {
-                LogManager.ErrorLog(e, $"Error exit service {service.Key.Name}");
+                LogManager.ErrorLog(e, $"Error exit service {type.Name}");
             }
         }
     }

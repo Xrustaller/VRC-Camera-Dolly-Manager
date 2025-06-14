@@ -23,16 +23,15 @@ public class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            VrcmServiceLocator.InitAllFromAssembly(Assembly.GetExecutingAssembly());
-            
             MainWindow = new MainWindow();
             MainWindowViewModel = new MainWindowViewModel(MainWindow);
             MainWindow.DataContext = MainWindowViewModel;
 
             desktop.MainWindow = MainWindow;
             
-            MainWindowViewModel.InitTheme();
             
+            MainWindow.Title = $"VRCM v{Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "unknown"}";
+            MainWindowViewModel.InitTheme();
         }
 
         base.OnFrameworkInitializationCompleted();

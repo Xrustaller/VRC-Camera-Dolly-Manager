@@ -60,7 +60,7 @@ public class MainWindowViewModel : ViewModelBase
 
     public void InitTheme()
     {
-        ConfigService? configService = VrcmServiceLocator.Get<ConfigService>();
+        ConfigService configService = VrcmServiceLocator.Get<ConfigService>();
         
         if (configService.Config.Main.Theme is not 1 and not 0)
         {
@@ -112,7 +112,7 @@ public class MainWindowViewModel : ViewModelBase
     {
         _mainWindow.RequestedThemeVariant = _mainWindow.RequestedThemeVariant == ThemeVariant.Dark ? ThemeVariant.Light : ThemeVariant.Dark;
         ThemeVariant themeVar = _mainWindow.RequestedThemeVariant ?? ThemeVariant.Dark;
-        ConfigService? configService = VrcmServiceLocator.Get<ConfigService>();
+        ConfigService configService = VrcmServiceLocator.Get<ConfigService>();
         configService.Config.Main.Theme = (int)(PlatformThemeVariant)themeVar!;
         configService.Save();
     }

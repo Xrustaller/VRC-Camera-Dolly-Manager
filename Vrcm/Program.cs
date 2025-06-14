@@ -1,41 +1,26 @@
 ﻿using System;
 using System.IO;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
 using Avalonia;
 using Avalonia.ReactiveUI;
+using Vrcm.Services.Base;
 using Vrcm.Utility;
 
 namespace Vrcm;
 
 internal static class Program
 {
-    public static readonly string AppName = "VRCM";
-    public static string MyDocumentPath = "";
-    public static string LogFolderPath = "";
-    
     [STAThread]
     public static void Main(string[] args)
     {
         Thread.CurrentThread.Name = "Main";
         
-        MyDocumentPath = Path.Join(RuntimeInformation.IsOSPlatform(OSPlatform.Linux) ? "Documents" : Environment.GetFolderPath(Environment.SpecialFolder.CommonDocuments), AppName);
-        LogFolderPath = Path.Join(MyDocumentPath, "Logs");
-
-        if (!Directory.Exists(MyDocumentPath))
-        {
-            Directory.CreateDirectory(MyDocumentPath);
-        }
-
-        if (!Directory.Exists(LogFolderPath))
-        {
-            Directory.CreateDirectory(LogFolderPath);
-        }
-
         AppBuilder app = BuildAvaloniaApp();
-
         try
         {
+            VrcmServiceLocator.InitAllFromAssembly(Assembly.GetExecutingAssembly());
             app.StartWithClassicDesktopLifetime(args);
         }
         catch (Exception e)
@@ -44,11 +29,12 @@ internal static class Program
         }
         finally
         {
+            VrcmServiceLocator.ExitAll();
             App.Exit();
         }
     }
 
-    public static AppBuilder BuildAvaloniaApp()
+    private static AppBuilder BuildAvaloniaApp()
     {
         return AppBuilder.Configure<App>().UseReactiveUI().UsePlatformDetect().LogToTrace();
     }
