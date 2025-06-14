@@ -5,7 +5,7 @@ using Vrcm.Utility;
 namespace Vrcm.Services;
 
 [VrcmService("config")]
-public class ConfigService : IVrcmService
+public class ConfigService : VrcmServiceBase
 {
     private JsonConfigurationProvider<SettingsJsonObject> _settings = null!;
     
@@ -15,17 +15,6 @@ public class ConfigService : IVrcmService
         set => _settings.Configuration = value;
     }
 
-    public void Init() => _settings = new JsonConfigurationProvider<SettingsJsonObject>(Path.Join(Program.MyDocumentPath, "config.json"));
-
-    public void Restart()
-    {
-        
-    }
-
-    public void Exit()
-    {
-        
-    }
-    
+    public override void Init() => _settings = new JsonConfigurationProvider<SettingsJsonObject>(Path.Join(Program.MyDocumentPath, "config.json"));
     public void Save() => _settings.SaveConfig();
 }

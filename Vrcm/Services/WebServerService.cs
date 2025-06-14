@@ -3,19 +3,9 @@ using Vrcm.Services.Base;
 namespace Vrcm.Services;
 
 [VrcmService("web_server")]
-public class WebServerService : IVrcmService
+public class WebServerService : VrcmServiceBase
 {
-    public void Init()
-    {
-        
-    }
-
-    public void Restart()
-    {
-        
-    }
-
-    public void Exit()
+    public override void Init()
     {
         
     }

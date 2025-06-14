@@ -3,19 +3,9 @@ using Vrcm.Services.Base;
 namespace Vrcm.Services;
 
 [VrcmService("osc")]
-public class OscServerService : IVrcmService
+public class OscServerService : VrcmServiceBase
 {
-    public void Init()
-    {
-        
-    }
-
-    public void Restart()
-    {
-        
-    }
-
-    public void Exit()
+    public override void Init()
     {
         
     }

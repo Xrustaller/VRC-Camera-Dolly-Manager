@@ -3,19 +3,9 @@ using Vrcm.Services.Base;
 namespace Vrcm.Services;
 
 [VrcmService("key_bind")]
-public class KeyBindingService : IVrcmService
+public class KeyBindingService : VrcmServiceBase
 {
-    public void Init()
-    {
-        
-    }
-
-    public void Restart()
-    {
-        
-    }
-
-    public void Exit()
+    public override void Init()
     {
         
     }
