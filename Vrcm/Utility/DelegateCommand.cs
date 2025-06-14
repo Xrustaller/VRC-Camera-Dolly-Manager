@@ -3,15 +3,8 @@ using System.Windows.Input;
 
 namespace Vrcm.Utility;
 
-public class DelegateCommand : ICommand
+public class DelegateCommand(Action<object> action) : ICommand
 {
-    private readonly Action<object> _action;
-
-    public DelegateCommand(Action<object> action)
-    {
-        _action = action;
-    }
-
     public bool CanExecute(object parameter)
     {
         return true;
@@ -19,7 +12,7 @@ public class DelegateCommand : ICommand
 
     public void Execute(object parameter)
     {
-        _action?.Invoke(parameter);
+        action?.Invoke(parameter);
     }
 
     public event EventHandler CanExecuteChanged;

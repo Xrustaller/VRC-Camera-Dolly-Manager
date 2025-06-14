@@ -23,10 +23,38 @@
 				<MenuItem Header="Paste"/>
 			</MenuItem>
 			<MenuItem Header="_Settings" Padding="12, 6">
+				<MenuItem Header="_Main" Padding="12, 6">
+					<Interaction.Behaviors>
+						<EventTriggerBehavior EventName="Click">
+							<InvokeCommandAction Command="{Binding MainSettingsButton}"/>
+						</EventTriggerBehavior>
+					</Interaction.Behaviors>
+				</MenuItem>
+				<MenuItem Header="_Web Server" Padding="12, 6">
+					<Interaction.Behaviors>
+						<EventTriggerBehavior EventName="Click">
+							<InvokeCommandAction Command="{Binding WebSettingsButton}"/>
+						</EventTriggerBehavior>
+					</Interaction.Behaviors>
+				</MenuItem>
+				<MenuItem Header="_Serial Server" Padding="12, 6">
+					<Interaction.Behaviors>
+						<EventTriggerBehavior EventName="Click">
+							<InvokeCommandAction Command="{Binding SerialSettingsButton}"/>
+						</EventTriggerBehavior>
+					</Interaction.Behaviors>
+				</MenuItem>
+				<MenuItem Header="_OSC Server" Padding="12, 6">
+					<Interaction.Behaviors>
+						<EventTriggerBehavior EventName="Click">
+							<InvokeCommandAction Command="{Binding OscSettingsButton}"/>
+						</EventTriggerBehavior>
+					</Interaction.Behaviors>
+				</MenuItem>
 				<MenuItem Header="_Dark/Light" Padding="12, 6">
 					<Interaction.Behaviors>
 						<EventTriggerBehavior EventName="Click">
-							<InvokeCommandAction Command="{Binding ChangeThemeButton}"/>
+							<InvokeCommandAction Command="{Binding ChangeThemeSettingsButton}"/>
 						</EventTriggerBehavior>
 					</Interaction.Behaviors>
 				</MenuItem>

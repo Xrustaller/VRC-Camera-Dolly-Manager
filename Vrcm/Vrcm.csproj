@@ -75,11 +75,12 @@
     <AvaloniaResource Include="Assets\new.png" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Resources\" />
-  </ItemGroup>
-  <ItemGroup>
     <Compile Update="View\MainWindow.axaml.cs">
       <DependentUpon>MainWindow.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="View\Settings\WebServerSettingsWindow.axaml.cs">
+      <DependentUpon>WebServerSettingsWindow.axaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>

@@ -3,9 +3,14 @@ using Avalonia.Controls;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using ReactiveUI;
+using Vrcm.Services;
+using Vrcm.Services.Base;
 using Vrcm.Utility;
+using Vrcm.View;
 using Vrcm.View.Pages;
+using Vrcm.View.Settings;
 using Vrcm.ViewModels.Base;
+using Vrcm.ViewModels.Settings;
 
 namespace Vrcm.ViewModels;
 
@@ -13,11 +18,21 @@ public class MainWindowViewModel : ViewModelBase
 {
     #region Private
 
-    public readonly Window MainWindow;
+    private readonly Window _mainWindow;
     private UserControl _mainContentControl;
 
     #endregion
     
+    public ICommand MainSettingsButton { get; }
+    public ICommand ChangeThemeSettingsButton { get; }
+    public ICommand WebSettingsButton { get; }
+    public ICommand SerialSettingsButton { get; }
+    public ICommand OscSettingsButton { get; }
+    
+    
+    public ICommand PresetSave { get; }
+    public ICommand PresetDelete { get; }
+    public ICommand PresetAdd { get; }
     
     public UserControl PresetContentControl
     {
@@ -25,13 +40,6 @@ public class MainWindowViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _mainContentControl, value);
     }
     
-    public ICommand PresetSave { get; }
-    public ICommand PresetDelete { get; }
-    public ICommand PresetAdd { get; }
-    
-    
-    
-    public ICommand ChangeThemeButton { get; }
     public MainWindowViewModel()
     {
         
@@ -39,23 +47,31 @@ public class MainWindowViewModel : ViewModelBase
 
     public MainWindowViewModel(Window mainWindow)
     {
-        MainWindow = mainWindow;
+        _mainWindow = mainWindow;
         
         LoadPresetButton(this);
         
-        ChangeThemeButton = new DelegateCommand(ChangeTheme);
+        MainSettingsButton = new DelegateCommand(MainSettings);
+        ChangeThemeSettingsButton = new DelegateCommand(ChangeThemeSettings);
+        WebSettingsButton = new DelegateCommand(WebSettings);
+        SerialSettingsButton = new DelegateCommand(SerialSettings);
+        OscSettingsButton = new DelegateCommand(OscSettings);
     }
 
     public void InitTheme()
     {
-        if (App.Settings.Configuration.Main.Theme is not 1 and not 0)
+        ConfigService? configService = VrcmServiceLocator.Get<ConfigService>();
+        
+        if (configService.Config.Main.Theme is not 1 and not 0)
         {
-            App.Settings.Configuration.Main.Theme = 0;
-            App.Settings.SaveConfig();
+            configService.Config.Main.Theme = 0;
+            configService.Save();
         }
 
-        MainWindow.RequestedThemeVariant = (ThemeVariant)(PlatformThemeVariant)App.Settings.Configuration.Main.Theme;
+        _mainWindow.RequestedThemeVariant = (ThemeVariant)(PlatformThemeVariant)configService.Config.Main.Theme;
     }
+    
+    #region Settings
     
     private void LoadPresetButton(object preset)
     {
@@ -64,12 +80,42 @@ public class MainWindowViewModel : ViewModelBase
             DataContext = new PresetViewModel(this)
         };
     }
-
-    public void ChangeTheme(object obj)
+    private async void MainSettings(object obj)
     {
-        MainWindow.RequestedThemeVariant = MainWindow.RequestedThemeVariant == ThemeVariant.Dark ? ThemeVariant.Light : ThemeVariant.Dark;
-        ThemeVariant themeVar = MainWindow.RequestedThemeVariant ?? ThemeVariant.Dark;
-        App.Settings.Configuration.Main.Theme = (int)(PlatformThemeVariant)themeVar!;
-        App.Settings.SaveConfig();
+        Window window = new MainSettingsWindow();
+        MainSettingsViewModel viewModel = new MainSettingsViewModel();
+        window.DataContext = viewModel;
+        await window.ShowDialog(_mainWindow);
     }
+    private async void WebSettings(object obj)
+    {
+        Window window = new WebServerSettingsWindow();
+        WebServerSettingsViewModel viewModel = new WebServerSettingsViewModel();
+        window.DataContext = viewModel;
+        await window.ShowDialog(_mainWindow);
+    }
+    private async void SerialSettings(object obj)
+    {
+        Window window = new SerialServerSettingWindow();
+        SerialSettingsViewModel viewModel = new SerialSettingsViewModel();
+        window.DataContext = viewModel;
+        await window.ShowDialog(_mainWindow);
+    }
+    private async void OscSettings(object obj)
+    {
+        Window window = new OscServerSettingsWindow();
+        OscSettingsViewModel viewModel = new OscSettingsViewModel();
+        window.DataContext = viewModel;
+        await window.ShowDialog(_mainWindow);
+    }
+    private void ChangeThemeSettings(object obj)
+    {
+        _mainWindow.RequestedThemeVariant = _mainWindow.RequestedThemeVariant == ThemeVariant.Dark ? ThemeVariant.Light : ThemeVariant.Dark;
+        ThemeVariant themeVar = _mainWindow.RequestedThemeVariant ?? ThemeVariant.Dark;
+        ConfigService? configService = VrcmServiceLocator.Get<ConfigService>();
+        configService.Config.Main.Theme = (int)(PlatformThemeVariant)themeVar!;
+        configService.Save();
+    }
+    
+    #endregion Settings
 }

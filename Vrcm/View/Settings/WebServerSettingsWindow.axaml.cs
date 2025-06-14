@@ -2,11 +2,11 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 
-namespace Vrcm.View.Pages;
+namespace Vrcm.View.Settings;
 
-public partial class CameraPresetUserControl : UserControl
+public partial class WebServerSettingsWindow : Window
 {
-    public CameraPresetUserControl()
+    public WebServerSettingsWindow()
     {
         AvaloniaXamlLoader.Load(this);
     }
