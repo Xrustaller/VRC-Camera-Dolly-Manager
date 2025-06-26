@@ -8,39 +8,35 @@
 	<UserControl.DataContext>
 		<viewModels:PresetViewModel/>
 	</UserControl.DataContext>
-	<Grid ColumnDefinitions="*, *" ColumnSpacing="24" Margin="24, 24, 0, 24">
+	<Grid ColumnDefinitions="*, *" ColumnSpacing="24" Margin="24, 0, 0, 24">
 		<Grid Grid.Column="0" Grid.Row="0" RowDefinitions="*, Auto" RowSpacing="12">
 			<ListBox Grid.Row="0" CornerRadius="12">
 				<ListBoxItem Padding="12 6">
-					<Grid ColumnDefinitions="Auto, *, 96, 12" ColumnSpacing="12">
-						<TextBlock Grid.Column="0" MinWidth="24" TextAlignment="Center">1</TextBlock>
-						<TextBlock Grid.Column="1">Камера 1 слева наверху передний план</TextBlock>
-						<TextBlock Grid.Column="2" FontSize="10" TextAlignment="Center">NUM 2</TextBlock>
-						<Ellipse Grid.Column="3"  Width="12" Height="12" Fill="DarkGreen"/>
+					<Grid ColumnDefinitions="*, Auto, 12" ColumnSpacing="12">
+						<TextBlock Grid.Column="0">Камера 1 слева наверху передний план</TextBlock>
+						<TextBlock Grid.Column="1" FontSize="10" TextAlignment="Center">NUM 2</TextBlock>
+						<Ellipse Grid.Column="2"  Width="12" Height="12" Fill="DarkGreen"/>
 					</Grid>
 				</ListBoxItem>
 				<ListBoxItem Padding="12 6">
-					<Grid ColumnDefinitions="Auto, *, 96, 12" ColumnSpacing="12">
-						<TextBlock Grid.Column="0" MinWidth="24" TextAlignment="Center">2</TextBlock>
-						<TextBlock Grid.Column="1">Камера 1 слева наверху передний план</TextBlock>
-						<TextBlock Grid.Column="2" FontSize="10" TextAlignment="Center">Ctrl + Alt + 1</TextBlock>
-						<Ellipse Grid.Column="3"  Width="12" Height="12" Fill="DarkGreen"/>
+					<Grid ColumnDefinitions="*, Auto, 12" ColumnSpacing="12">
+						<TextBlock Grid.Column="0">Камера 1 слева наверху передний план</TextBlock>
+						<TextBlock Grid.Column="1" FontSize="10" TextAlignment="Center">Ctrl + Alt + 1</TextBlock>
+						<Ellipse Grid.Column="2"  Width="12" Height="12" Fill="DarkGreen"/>
 					</Grid>
 				</ListBoxItem>
 				<ListBoxItem Padding="12 6">
-					<Grid ColumnDefinitions="Auto, *, 96, 12" ColumnSpacing="12">
-						<TextBlock Grid.Column="0" MinWidth="24" TextAlignment="Center">50</TextBlock>
-						<TextBlock Grid.Column="1">Камера 1 слева наверху передний план</TextBlock>
-						<TextBlock Grid.Column="2" FontSize="10" TextAlignment="Center">NUM 2</TextBlock>
-						<Ellipse Grid.Column="3"  Width="12" Height="12" Fill="DarkRed"/>
+					<Grid ColumnDefinitions="*, Auto, 12" ColumnSpacing="12">
+						<TextBlock Grid.Column="0">Камера 1 слева наверху передний план</TextBlock>
+						<TextBlock Grid.Column="1" FontSize="10" TextAlignment="Center">NUM 2</TextBlock>
+						<Ellipse Grid.Column="2"  Width="12" Height="12" Fill="DarkRed"/>
 					</Grid>
 				</ListBoxItem>
 				<ListBoxItem Padding="12 6">
-					<Grid ColumnDefinitions="Auto, *, 96, 12" ColumnSpacing="12">
-						<TextBlock Grid.Column="0" MinWidth="24" TextAlignment="Center">905</TextBlock>
-						<TextBlock Grid.Column="1">Камера 1 слева наверху передний план</TextBlock>
-						<TextBlock Grid.Column="2" FontSize="10" TextAlignment="Center">NUM 2</TextBlock>
-						<Ellipse Grid.Column="3"  Width="12" Height="12" Fill="DarkGreen"/>
+					<Grid ColumnDefinitions="*, Auto, 12" ColumnSpacing="12">
+						<TextBlock Grid.Column="0">Камера 1 слева наверху передний план 132135</TextBlock>
+						<TextBlock Grid.Column="1" FontSize="10" TextAlignment="Center">NUM 2</TextBlock>
+						<Ellipse Grid.Column="2"  Width="12" Height="12" Fill="DarkGreen"/>
 					</Grid>
 				</ListBoxItem>
 			</ListBox>

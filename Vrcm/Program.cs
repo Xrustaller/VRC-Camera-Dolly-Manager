@@ -1,7 +1,5 @@
 ﻿using System;
-using System.IO;
 using System.Reflection;
-using System.Runtime.InteropServices;
 using System.Threading;
 using Avalonia;
 using Avalonia.ReactiveUI;
@@ -30,7 +28,6 @@ internal static class Program
         finally
         {
             VrcmServiceLocator.ExitAll();
-            App.Exit();
         }
     }
 

@@ -5,7 +5,7 @@
         xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Settings"
         mc:Ignorable="d" x:Class="Vrcm.View.Settings.SerialServerSettingWindow"
         WindowStartupLocation="CenterOwner" CanResize="False" Width="480" Height="180"
-        Title="Settings - Serial Server">
+        RequestedThemeVariant="{Binding Theme}" Title="Settings - Serial Server">
     <Window.DataContext>
         <viewModels:SerialSettingsViewModel/>
     </Window.DataContext>

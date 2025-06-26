@@ -3,6 +3,8 @@ using System.IO.Ports;
 using System.Windows.Input;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Avalonia.Platform;
+using Avalonia.Styling;
 using ReactiveUI;
 using Vrcm.Services;
 using Vrcm.Services.Base;
@@ -10,6 +12,7 @@ using Vrcm.Utility;
 using Vrcm.View;
 using Vrcm.View.Pages;
 using Vrcm.ViewModels.Base;
+using Vrcm.WindowServices;
 
 namespace Vrcm.ViewModels.Settings;
 
@@ -19,10 +22,9 @@ public class SerialSettingsViewModel : ViewModelBase
 
     private readonly int[] _serialBaudRateListDefault = [1200, 4800, 9600, 19200, 38400, 57600, 115200];
 
-    private readonly Window _thisWindow;
-    private readonly MainWindowViewModel _mainWindowViewModel;
     private readonly ConfigService _configService;
     
+    private ThemeVariant _theme = ThemeVariant.Default;
     private string _serialSelectedItem = string.Empty;
     private int _serialBaudRateSelectedItem = 0;
 
@@ -30,6 +32,12 @@ public class SerialSettingsViewModel : ViewModelBase
 
     public ObservableCollection<string> SerialList { get; set; } = [];
     public ObservableCollection<int> SerialBaudRateList { get; set; } = [];
+    
+    public ThemeVariant Theme
+    {
+        get => _theme;
+        set => this.RaiseAndSetIfChanged(ref _theme, value);
+    }
     
     public string SerialSelectedItem
     {
@@ -55,32 +63,31 @@ public class SerialSettingsViewModel : ViewModelBase
     
     public SerialSettingsViewModel()
     {
-        _thisWindow = null!;
-        _mainWindowViewModel = null!; 
         _configService = null!;
         RefreshButton = null!;
     }
     
-    public SerialSettingsViewModel(Window thisWindow, MainWindowViewModel mainWindowViewModel)
+    public SerialSettingsViewModel(IWindowService windowService)
     {
-        _thisWindow = thisWindow;
-        _mainWindowViewModel = mainWindowViewModel;
-        
         RefreshButton = new DelegateCommand(Refresh);
         
         _configService = VrcmServiceLocator.Get<ConfigService>();
-        
+        Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1 ? _configService.Config.Main.Theme : 0);
+
+        Init();
+    }
+
+    private void Init()
+    {
         foreach (int baudRate in _serialBaudRateListDefault)
         {
             SerialBaudRateList.Add(baudRate);
         }
-        
         if (!SerialBaudRateList.Contains(_configService.Config.Serial.BaudRate))
         {
             SerialBaudRateList.Add(_configService.Config.Serial.BaudRate);
         }
         SerialBaudRateSelectedItem = _configService.Config.Serial.BaudRate;
-        
         Refresh();
     }
 

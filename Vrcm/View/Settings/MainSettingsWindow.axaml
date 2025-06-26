@@ -5,7 +5,7 @@
         xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Settings"
         mc:Ignorable="d" x:Class="Vrcm.View.Settings.MainSettingsWindow"
         WindowStartupLocation="CenterOwner" CanResize="False" Width="480" Height="320"
-        Title="Settings - Main">
+        RequestedThemeVariant="{Binding Theme}" Title="Settings - Main">
     <Window.DataContext>
         <viewModels:MainSettingsViewModel/>
     </Window.DataContext>

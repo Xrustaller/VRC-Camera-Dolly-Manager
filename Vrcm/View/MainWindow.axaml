@@ -5,7 +5,8 @@
         xmlns:viewModels="clr-namespace:Vrcm.ViewModels"
         xmlns:avaloniaControls="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls"
         mc:Ignorable="d" MinWidth="854" MinHeight="480" Width="854" Height="480" d:DesignWidth="854" d:DesignHeight="480"
-        WindowStartupLocation="CenterScreen" Icon="/Assets/icon_window.ico" RequestedThemeVariant="Dark"
+        WindowStartupLocation="CenterScreen" Icon="/Assets/icon_window.ico" 
+        RequestedThemeVariant="{Binding Theme}" Title="{Binding Title}"
         x:Class="Vrcm.View.MainWindow">
 	<Window.Resources>
 	</Window.Resources>
@@ -61,7 +62,7 @@
 				</MenuItem>
 			</MenuItem>
 		</Menu>
-		<Grid RowDefinitions="Auto, *" Margin="0 12 0 0">
+		<Grid RowDefinitions="Auto, Auto, *" Margin="0 12 0 0">
 			<Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto, Auto, Auto" ColumnSpacing="12" Margin="24 0">
 				<TextBlock Grid.Column="0" VerticalAlignment="Center">Preset:</TextBlock>
 				<ComboBox Grid.Column="1" HorizontalAlignment="Stretch">
@@ -75,7 +76,7 @@
 					</Panel>
 					<Interaction.Behaviors>
 						<EventTriggerBehavior EventName="Click">
-							<InvokeCommandAction Command="{Binding OpenFileDialogButton}"/>
+							<InvokeCommandAction Command="{Binding SavePresetButton}"/>
 						</EventTriggerBehavior>
 					</Interaction.Behaviors>
 				</Button>
@@ -85,7 +86,7 @@
 					</Panel>
 					<Interaction.Behaviors>
 						<EventTriggerBehavior EventName="Click">
-							<InvokeCommandAction Command="{Binding OpenFileDialogButton}"/>
+							<InvokeCommandAction Command="{Binding NewPresetButton}"/>
 						</EventTriggerBehavior>
 					</Interaction.Behaviors>
 				</Button>
@@ -95,12 +96,13 @@
 					</Panel>
 					<Interaction.Behaviors>
 						<EventTriggerBehavior EventName="Click">
-							<InvokeCommandAction Command="{Binding OpenFileDialogButton}"/>
+							<InvokeCommandAction Command="{Binding DeletePresetButton}"/>
 						</EventTriggerBehavior>
 					</Interaction.Behaviors>
 				</Button>
 			</Grid>
-			<ContentControl Grid.Row="1" Content="{Binding PresetContentControl, Mode=TwoWay}"></ContentControl>
+			<Separator Grid.Row="1" Margin="0 12"/>
+			<ContentControl Grid.Row="2" Content="{Binding PresetContentControl, Mode=TwoWay}"></ContentControl>
 		</Grid>
 	</DockPanel>
 </Window>

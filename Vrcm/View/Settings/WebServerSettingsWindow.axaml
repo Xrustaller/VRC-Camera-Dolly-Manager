@@ -5,7 +5,7 @@
         xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Settings"
         mc:Ignorable="d" x:Class="Vrcm.View.Settings.WebServerSettingsWindow"
         WindowStartupLocation="CenterOwner" CanResize="False" Width="480" Height="192"
-        Title="Settings - Web Server">
+        RequestedThemeVariant="{Binding Theme}" Title="Settings - Web Server">
     <Window.DataContext>
         <viewModels:WebServerSettingsViewModel/>
     </Window.DataContext>

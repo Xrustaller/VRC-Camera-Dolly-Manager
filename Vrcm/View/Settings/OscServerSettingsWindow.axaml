@@ -5,7 +5,7 @@
         xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Settings"
         mc:Ignorable="d" x:Class="Vrcm.View.Settings.OscServerSettingsWindow"
         WindowStartupLocation="CenterOwner" CanResize="False" Width="480" Height="192"
-        Title="Settings - Osc Server">
+        RequestedThemeVariant="{Binding Theme}" Title="Settings - Osc Server">
     <Window.DataContext>
         <viewModels:OscSettingsViewModel/>
     </Window.DataContext>

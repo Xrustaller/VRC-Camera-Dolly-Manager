@@ -1,10 +1,15 @@
 using System.Windows.Input;
 using Avalonia.Controls;
+using Avalonia.Platform;
+using Avalonia.Styling;
 using ReactiveUI;
+using Vrcm.Services;
+using Vrcm.Services.Base;
 using Vrcm.Utility;
 using Vrcm.View;
 using Vrcm.View.Pages;
 using Vrcm.ViewModels.Base;
+using Vrcm.WindowServices;
 
 namespace Vrcm.ViewModels.Settings;
 
@@ -12,10 +17,11 @@ public class OscSettingsViewModel : ViewModelBase
 {
     #region Private
     
-    private readonly Window _thisWindow;
-    private readonly MainWindowViewModel _mainWindowViewModel;
+    private readonly ConfigService _configService;
+    private readonly IWindowService _windowService;
     
     private InfoViewModel _info;
+    private ThemeVariant _theme = ThemeVariant.Default;
 
     #endregion
 
@@ -25,24 +31,22 @@ public class OscSettingsViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _info, value);
     }
     
-    public ICommand SaveClick { get; }
-    public ICommand CloseClick { get; }
+    public ThemeVariant Theme
+    {
+        get => _theme;
+        set => this.RaiseAndSetIfChanged(ref _theme, value);
+    }
     
     public OscSettingsViewModel()
     {
         
     }
     
-    public OscSettingsViewModel(Window thisWindow, MainWindowViewModel mainWindowViewModel)
+    public OscSettingsViewModel(IWindowService windowService)
     {
-        _thisWindow = thisWindow;
-        _mainWindowViewModel = mainWindowViewModel;
+        _windowService = windowService;
         
-        CloseClick = new DelegateCommand(Close);
-    }
-    
-    private void Close(object obj)
-    {
-        _thisWindow.Close();
+        _configService = VrcmServiceLocator.Get<ConfigService>();
+        Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1 ? _configService.Config.Main.Theme : 0);
     }
 }
