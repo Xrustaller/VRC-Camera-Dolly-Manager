@@ -8,4 +8,6 @@ public abstract class VrcmServiceBase : IVrcmService
     public abstract void Init();
     public virtual void Restart(){}
     public virtual void Exit(){}
+
+    public virtual void Dispose(){}
 }

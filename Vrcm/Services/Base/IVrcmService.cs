@@ -1,6 +1,8 @@
+using System;
+
 namespace Vrcm.Services.Base;
 
-public interface IVrcmService
+public interface IVrcmService : IDisposable
 {
     void Init();
     void Restart();

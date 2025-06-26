@@ -6,6 +6,7 @@ namespace Vrcm.Utility;
 public class SettingsJsonObject : IJsonConfiguration<SettingsJsonObject>
 {
     public MainSettingsJsonObject Main { get; set; } = new();
+    public VrcOscSettingsJsonObject VrcOsc { get; set; } = new();
     public SerialSettingsJsonObject Serial { get; set; } = new();
     public SettingsJsonObject() { }
 }
@@ -18,6 +19,15 @@ public class MainSettingsJsonObject
     
     public MainSettingsJsonObject() { }
 }
+
+[Serializable]
+public class VrcOscSettingsJsonObject
+{
+    public string Ip { get; set; } = "localhost";
+    public int Port { get; set; } = 9000;
+    public VrcOscSettingsJsonObject() { }
+}
+
 
 [Serializable]
 public class SerialSettingsJsonObject

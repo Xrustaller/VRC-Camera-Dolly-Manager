@@ -15,6 +15,28 @@ public static class VrcmServiceLocator
     
     private static readonly Dictionary<Type, ServiceEntry> Services = new();
     
+    public static void Register<T>(T service) where T : class, IVrcmService
+    {
+        if (Services.ContainsKey(service.GetType()))
+        {
+            throw new Exception("Service is already registered");
+        }
+        
+        ServiceEntry entry = new(service);
+        Services[typeof(T)] =  entry;
+        
+        try
+        {
+            entry.Instance.Init();
+            entry.Initialized = true;
+        }
+        catch (Exception e)
+        {
+            Services.Remove(typeof(T));
+            LogManager.ErrorLog(e, $"Error restart service {typeof(T).Name}");
+        }
+    }
+    
     public static T Get<T>() where T : class, IVrcmService
     {
         Type type = typeof(T);
@@ -64,18 +86,24 @@ public static class VrcmServiceLocator
                 LogManager.ErrorLog(e, $"Error add service {type.Name}");
             }
         }
-        
-        foreach (KeyValuePair<Type, ServiceEntry> service in Services)
+
+        InitAll();
+    }
+
+    public static void InitAll()
+    {
+        foreach ((Type type, ServiceEntry entry) in Services)
         {
+            if (entry.Initialized) continue;
             try
             {
-                service.Value.Instance.Init();
-                service.Value.Initialized = true;
+                entry.Instance.Init();
+                entry.Initialized = true;
             }
             catch (Exception e)
             {
-                Services.Remove(service.Key);
-                LogManager.ErrorLog(e, $"Error initializing service {service.Key}");
+                Services.Remove(type);
+                LogManager.ErrorLog(e, $"Error restart service {type.Name}");
             }
         }
     }
