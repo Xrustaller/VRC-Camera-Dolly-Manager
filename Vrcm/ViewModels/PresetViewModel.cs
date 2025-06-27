@@ -2,6 +2,7 @@ using System;
 using System.Collections.ObjectModel;
 using Avalonia.Controls;
 using ReactiveUI;
+using Vrcm.Models;
 using Vrcm.View.Pages;
 using Vrcm.ViewModels.Base;
 

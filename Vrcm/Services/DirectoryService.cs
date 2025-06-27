@@ -8,9 +8,10 @@ namespace Vrcm.Services;
 [VrcmService("directory")]
 public class DirectoryService : VrcmServiceBase
 {
-    public readonly string AppName = "VRCM";
-    public string MyDocumentPath { get; private set; }
-    public string LogFolderPath { get; private set; }
+    private const string AppName = "VRCM";
+    public string MyDocumentPath { get; private set; } = null!;
+    public string LogFolderPath { get; private set; } = null!;
+    public string PresetsFolderPath { get; private set; } = null!;
 
     public override void Init()
     {
@@ -20,9 +21,17 @@ public class DirectoryService : VrcmServiceBase
                     ? "Documents"
                     : Environment.GetFolderPath(Environment.SpecialFolder.CommonDocuments), AppName);
         LogFolderPath = Path.Join(MyDocumentPath, "Logs");
+        PresetsFolderPath = Path.Join(MyDocumentPath, "Presets");
 
         if (!Directory.Exists(MyDocumentPath)) Directory.CreateDirectory(MyDocumentPath);
-
         if (!Directory.Exists(LogFolderPath)) Directory.CreateDirectory(LogFolderPath);
+        if (!Directory.Exists(PresetsFolderPath)) Directory.CreateDirectory(PresetsFolderPath);
+    }
+
+    public string GetCameraPathFolderPath(Guid guid)
+    {
+        string path = Path.Join(PresetsFolderPath, guid.ToString());
+        if (!Directory.Exists(path)) Directory.CreateDirectory(path);
+        return Path.Join(PresetsFolderPath, guid.ToString());
     }
 }

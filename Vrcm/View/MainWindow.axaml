@@ -15,48 +15,123 @@
     </Window.DataContext>
     <DockPanel>
         <Menu DockPanel.Dock="Top" Height="32">
-            <MenuItem Header="_File" Padding="12, 6">
-                <MenuItem Header="_Open..." />
+            <MenuItem Header="_File">
+                <MenuItem ToolTip.Tip="Create a new preset">
+                    <MenuItem.Header>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                            <Image Grid.Column="0" Source="{DynamicResource PlusIcon}" Width="16" Height="16" />
+                            <TextBlock Grid.Column="1">New preset</TextBlock>
+                        </Grid>
+                    </MenuItem.Header>
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding NewPresetButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </MenuItem>
                 <Separator />
-                <MenuItem Header="_Exit" />
+                <MenuItem ToolTip.Tip="Oddly enough, this is the button to exit the application">
+                    <MenuItem.Header>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                            <Image Grid.Column="0" Source="{DynamicResource ExitIcon}" Width="16" Height="16" />
+                            <TextBlock Grid.Column="1">Quit</TextBlock>
+                        </Grid>
+                    </MenuItem.Header>
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding NewPresetButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </MenuItem>
             </MenuItem>
-            <MenuItem Header="_Edit" Padding="12, 6">
-                <MenuItem Header="Copy" />
-                <MenuItem Header="Paste" />
-            </MenuItem>
-            <MenuItem Header="_Settings" Padding="12, 6">
-                <MenuItem Header="_Main" Padding="12, 6">
+            <MenuItem Header="_Options">
+                <MenuItem Header="Main" ToolTip.Tip="Basic application settings">
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="Click">
                             <InvokeCommandAction Command="{Binding MainSettingsButton}" />
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
                 </MenuItem>
-                <MenuItem Header="_Web Server" Padding="12, 6">
+                <Separator />
+                <MenuItem ToolTip.Tip="Web Server Settings. You can enable or configure the IP and port. Activates the web interface, allows you to manage the application through it">
+                    <MenuItem.Header>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                            <Image Grid.Column="0" Source="{DynamicResource WebIcon}" Width="16" Height="16" />
+                            <TextBlock Grid.Column="1">Web Server</TextBlock>
+                        </Grid>
+                    </MenuItem.Header>
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="Click">
                             <InvokeCommandAction Command="{Binding WebSettingsButton}" />
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
                 </MenuItem>
-                <MenuItem Header="_Serial Server" Padding="12, 6">
+                <MenuItem ToolTip.Tip="Serial Port Server settings. You can enable or configure the serial port. Allows you to control the application via serial commands">
+                    <MenuItem.Header>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                            <Image Grid.Column="0" Source="{DynamicResource UsbIcon}" Width="16" Height="16" />
+                            <TextBlock Grid.Column="1">Serial Port Server</TextBlock>
+                        </Grid>
+                    </MenuItem.Header>
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="Click">
                             <InvokeCommandAction Command="{Binding SerialSettingsButton}" />
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
                 </MenuItem>
-                <MenuItem Header="_OSC Server" Padding="12, 6">
+                <MenuItem ToolTip.Tip="OSC Server settings. You can enable or configure IP and Port. Allows you to manage the application remotely via OSC commands">
+                    <MenuItem.Header>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                            <Image Grid.Column="0" Source="{DynamicResource ExchangeIcon}" Width="16" Height="16" />
+                            <TextBlock Grid.Column="1">OSC Server</TextBlock>
+                        </Grid>
+                    </MenuItem.Header>
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="Click">
                             <InvokeCommandAction Command="{Binding OscSettingsButton}" />
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
                 </MenuItem>
-                <MenuItem Header="_Dark/Light" Padding="12, 6">
+                <Separator/>
+                <MenuItem ToolTip.Tip="Change to light or dark theme. Icons also change">
+                    <MenuItem.Header>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                            <Image Grid.Column="0" Source="{DynamicResource ThemeIcon}" Width="16" Height="16" />
+                            <TextBlock Grid.Column="1">Change theme</TextBlock>
+                        </Grid>
+                    </MenuItem.Header>
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="Click">
                             <InvokeCommandAction Command="{Binding ChangeThemeSettingsButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem ToolTip.Tip="Checking for updates on GitHub">
+                    <MenuItem.Header>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                            <Image Grid.Column="0" Source="{DynamicResource RefreshIcon}" Width="16" Height="16" />
+                            <TextBlock Grid.Column="1">Check updates</TextBlock>
+                        </Grid>
+                    </MenuItem.Header>
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding CheckUpdatesButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </MenuItem>
+                <Separator />
+                <MenuItem ToolTip.Tip="Made by Xrustaller">
+                    <MenuItem.Header>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                            <Image Grid.Column="0" Source="{DynamicResource InfoIcon}" Width="16" Height="16" />
+                            <TextBlock Grid.Column="1">About VRCM</TextBlock>
+                        </Grid>
+                    </MenuItem.Header>
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding AboutButton}" />
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
                 </MenuItem>
@@ -73,17 +148,7 @@
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>
-                <Button Grid.Column="3" Padding="3">
-                    <Panel>
-                        <Image Source="{DynamicResource PlusIcon}" Width="26" Height="26" />
-                    </Panel>
-                    <Interaction.Behaviors>
-                        <EventTriggerBehavior EventName="Click">
-                            <InvokeCommandAction Command="{Binding NewPresetButton}" />
-                        </EventTriggerBehavior>
-                    </Interaction.Behaviors>
-                </Button>
-                <Button Grid.Column="2" Padding="3">
+                <Button Grid.Column="2" Padding="3" ToolTip.Tip="Edit preset name">
                     <Panel>
                         <Image Source="{DynamicResource EditIcon}" Width="26" Height="26" />
                     </Panel>
@@ -93,13 +158,23 @@
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
                 </Button>
-                <Button Grid.Column="4" Padding="3">
+                <Button Grid.Column="3" Padding="3" ToolTip.Tip="Delete current preset">
                     <Panel>
                         <Image Source="{DynamicResource DeleteIcon}" Width="26" Height="26" />
                     </Panel>
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="Click">
                             <InvokeCommandAction Command="{Binding DeletePresetButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </Button>
+                <Button Grid.Column="4" Padding="3" ToolTip.Tip="{Binding PresetOpenFolderInExplorerToolTip}">
+                    <Panel>
+                        <Image Source="{DynamicResource FolderIcon}" Width="26" Height="26" />
+                    </Panel>
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding OpenFolderPresetInExplorerButton}" />
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
                 </Button>

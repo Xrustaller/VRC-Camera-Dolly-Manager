@@ -10,6 +10,7 @@ using Avalonia.Platform;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using ReactiveUI;
+using Vrcm.Models;
 using Vrcm.Services;
 using Vrcm.Services.Base;
 using Vrcm.Services.WindowServices;
@@ -23,6 +24,7 @@ namespace Vrcm.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
 {
+    public static string AppName => $"VRCM v{Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "unknown"}";
     public MainWindowViewModel()
     {
     }
@@ -41,11 +43,14 @@ public class MainWindowViewModel : ViewModelBase
         NewPresetButton = new DelegateCommand(NewPreset);
         EditNamePresetButton = new DelegateCommand(EditNamePreset);
         DeletePresetButton = new DelegateCommand(DeletePreset);
+        OpenFolderPresetInExplorerButton = new DelegateCommand(OpenFolderPresetInExplorer);
+        DirectoryService directoryService = VrcmServiceLocator.Get<DirectoryService>();
+        PresetOpenFolderInExplorerToolTip = "Open preset folder in Explorer" + directoryService;
 
         Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1
             ? _configService.Config.Main.Theme
             : 0);
-        Title = $"VRCM v{Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "unknown"}";
+        Title = "Select Preset - " + AppName;
 
 
         PresetList.Add(new CameraPresetJsonObject("Пресет 1"));
@@ -61,6 +66,11 @@ public class MainWindowViewModel : ViewModelBase
         });
 
         _keyService.Register("Ctrl+Alt+S", () => { Dispatcher.UIThread.Post(() => { }); });
+    }
+
+    private void OpenFolderPresetInExplorer(object obj)
+    {
+        
     }
 
     public string Title
@@ -96,13 +106,20 @@ public class MainWindowViewModel : ViewModelBase
     public ICommand NewPresetButton { get; } = null!;
     public ICommand EditNamePresetButton { get; } = null!;
     public ICommand DeletePresetButton { get; } = null!;
+    public ICommand OpenFolderPresetInExplorerButton { get; } = null!;
 
     public UserControl PresetContentControl
     {
         get => _mainContentControl;
         set => this.RaiseAndSetIfChanged(ref _mainContentControl, value);
     }
-
+    
+    public string PresetOpenFolderInExplorerToolTip
+    {
+        get => _presetOpenFolderInExplorerInExplorerToolTip;
+        set => this.RaiseAndSetIfChanged(ref _presetOpenFolderInExplorerInExplorerToolTip, value);
+    }
+    
     private void SelectedPresetChanged(CameraPresetJsonObject? selectedPresetNew,
         CameraPresetJsonObject? selectedPresetOld)
     {
@@ -110,6 +127,8 @@ public class MainWindowViewModel : ViewModelBase
 
         if (selectedPresetNew == null) return;
 
+        Title = selectedPresetNew.Name + " - " + AppName;
+        
         PresetContentControl = new PresetUserControl
         {
             DataContext = new PresetViewModel(selectedPresetNew)
@@ -138,6 +157,8 @@ public class MainWindowViewModel : ViewModelBase
     private CameraPresetJsonObject? _selectedPreset;
 
     private UserControl _mainContentControl = null!;
+    
+    private string _presetOpenFolderInExplorerInExplorerToolTip = "Open preset folder in Explorer";
 
     #endregion
 
@@ -186,62 +207,5 @@ public class MainWindowViewModel : ViewModelBase
     #endregion Settings
 }
 
-[Serializable]
-public class CameraPresetJsonObject : IJsonConfiguration<CameraPresetJsonObject>
-{
-    public CameraPresetJsonObject()
-    {
-    }
 
-    public CameraPresetJsonObject(string name)
-    {
-        Id = Guid.NewGuid();
-        Name = name;
-        DollySets = [];
-    }
 
-    public Guid Id { get; set; } = Guid.Empty;
-    public string Name { get; set; } = string.Empty;
-    public List<Guid> DollySets { get; set; } = [];
-}
-
-[Serializable]
-public class DollySetJsonObject : IJsonConfiguration<DollySetJsonObject>
-{
-    public Guid Id { get; set; } = Guid.Empty;
-    public bool Enabled { get; set; } = false;
-    public string Name { get; set; } = string.Empty;
-    public string Path { get; set; } = string.Empty;
-
-    public bool KeyboardEnabled { get; set; } = false;
-    public KeyBindJsonObject Key { get; set; } = KeyBindJsonObject.Empty;
-
-    public bool SerialEnabled { get; set; } = false;
-    public string SerialCommand { get; set; } = string.Empty;
-
-    [NotMapped] public IBrush EnabledColor => Enabled ? Brushes.DarkGreen : Brushes.DarkRed;
-
-    [NotMapped] public string KeyBind => KeyboardEnabled ? Key.ToString() : string.Empty;
-}
-
-[Serializable]
-public class KeyBindJsonObject(string key, List<string> modifiers)
-{
-    public static KeyBindJsonObject Empty = new();
-
-    public KeyBindJsonObject() : this(string.Empty, [])
-    {
-    }
-
-    public KeyBindJsonObject(string key) : this(key, [])
-    {
-    }
-
-    public List<string> Modifiers { get; set; } = modifiers;
-    public string Key { get; set; } = key;
-
-    public override string ToString()
-    {
-        return Modifiers.Count > 0 ? $"{string.Join("+", Modifiers)}+{Key}" : Key;
-    }
-}

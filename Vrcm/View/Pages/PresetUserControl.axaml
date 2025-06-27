@@ -10,14 +10,14 @@
     </UserControl.DataContext>
     <Grid ColumnDefinitions="*, *" ColumnSpacing="24" Margin="24, 0, 0, 24">
         <Grid Grid.Column="0" Grid.Row="0" RowDefinitions="*, Auto" RowSpacing="12">
-            <ListBox Grid.Row="0" CornerRadius="12" ItemsSource="{Binding CameraDollyList}"
+            <ListBox Grid.Row="0" CornerRadius="6" ItemsSource="{Binding CameraDollyList}"
                      SelectedItem="{Binding CameraDollySelected}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <Grid ColumnDefinitions="*, Auto, 12" ColumnSpacing="12">
-                            <TextBlock Grid.Column="0" Text="{Binding Name}" />
-                            <TextBlock Grid.Column="1" FontSize="10" TextAlignment="Center" Text="{Binding KeyBind}" />
-                            <Ellipse Grid.Column="2" Width="12" Height="12" Fill="{Binding EnabledColor}" />
+                        <Grid ColumnDefinitions="*, Auto, 12" ColumnSpacing="12" VerticalAlignment="Center">
+                            <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{Binding Name}" />
+                            <TextBlock Grid.Column="1" FontSize="10" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding KeyBind}" />
+                            <Ellipse Grid.Column="2" Width="12" VerticalAlignment="Center" Height="12" Fill="{Binding EnabledColor}" />
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
