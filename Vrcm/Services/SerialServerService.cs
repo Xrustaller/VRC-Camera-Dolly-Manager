@@ -7,6 +7,5 @@ public class SerialServerService : VrcmServiceBase
 {
     public override void Init()
     {
-        
     }
 }

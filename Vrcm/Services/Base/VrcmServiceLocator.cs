@@ -7,24 +7,15 @@ namespace Vrcm.Services.Base;
 
 public static class VrcmServiceLocator
 {
-    private class ServiceEntry(IVrcmService instance)
-    {
-        public readonly IVrcmService Instance = instance;
-        public bool Initialized = false;
-    }
-    
     private static readonly Dictionary<Type, ServiceEntry> Services = new();
-    
+
     public static void Register<T>(T service) where T : class, IVrcmService
     {
-        if (Services.ContainsKey(service.GetType()))
-        {
-            throw new Exception("Service is already registered");
-        }
-        
+        if (Services.ContainsKey(service.GetType())) throw new Exception("Service is already registered");
+
         ServiceEntry entry = new(service);
-        Services[typeof(T)] =  entry;
-        
+        Services[typeof(T)] = entry;
+
         try
         {
             entry.Instance.Init();
@@ -36,20 +27,14 @@ public static class VrcmServiceLocator
             LogManager.ErrorLog(e, $"Error restart service {typeof(T).Name}");
         }
     }
-    
+
     public static T Get<T>() where T : class, IVrcmService
     {
         Type type = typeof(T);
-        if (!Services.TryGetValue(type, out ServiceEntry? entry))
-        {
-            throw new Exception($"No service found for {type}");
-        }
+        if (!Services.TryGetValue(type, out ServiceEntry? entry)) throw new Exception($"No service found for {type}");
 
-        if (entry.Initialized)
-        {
-            return (T)entry.Instance;
-        }
-        
+        if (entry.Initialized) return (T)entry.Instance;
+
         try
         {
             entry.Instance.Init();
@@ -62,15 +47,12 @@ public static class VrcmServiceLocator
 
         return (T)entry.Instance;
     }
-    
+
     public static void InitAllFromAssembly(Assembly asm)
     {
         foreach (Type type in asm.GetTypes())
         {
-            if (!typeof(IVrcmService).IsAssignableFrom(type) || type.IsInterface || type.IsAbstract)
-            {
-                continue;
-            }
+            if (!typeof(IVrcmService).IsAssignableFrom(type) || type.IsInterface || type.IsAbstract) continue;
 
             try
             {
@@ -107,7 +89,7 @@ public static class VrcmServiceLocator
             }
         }
     }
-    
+
     public static void RestartAll()
     {
         foreach ((Type type, ServiceEntry entry) in Services)
@@ -123,7 +105,7 @@ public static class VrcmServiceLocator
             }
         }
     }
-    
+
     public static void ExitAll()
     {
         foreach ((Type type, ServiceEntry entry) in Services)
@@ -138,5 +120,11 @@ public static class VrcmServiceLocator
                 LogManager.ErrorLog(e, $"Error exit service {type.Name}");
             }
         }
+    }
+
+    private class ServiceEntry(IVrcmService instance)
+    {
+        public readonly IVrcmService Instance = instance;
+        public bool Initialized;
     }
 }

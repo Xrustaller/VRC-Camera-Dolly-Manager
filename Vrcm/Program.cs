@@ -14,7 +14,7 @@ internal static class Program
     public static void Main(string[] args)
     {
         Thread.CurrentThread.Name = "Main";
-        
+
         AppBuilder app = BuildAvaloniaApp();
         try
         {

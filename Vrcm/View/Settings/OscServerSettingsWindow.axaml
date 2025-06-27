@@ -7,27 +7,29 @@
         WindowStartupLocation="CenterOwner" CanResize="False" Width="480" Height="192"
         RequestedThemeVariant="{Binding Theme}" Title="Settings - Osc Server">
     <Window.DataContext>
-        <viewModels:OscSettingsViewModel/>
+        <viewModels:OscSettingsViewModel />
     </Window.DataContext>
     <StackPanel Margin="24" Spacing="24">
         <StackPanel Spacing="12">
             <StackPanel Spacing="6">
                 <TextBlock HorizontalAlignment="Left">SerialPort</TextBlock>
-			    
+
             </StackPanel>
             <StackPanel Spacing="6">
                 <TextBlock HorizontalAlignment="Left">BaudRate</TextBlock>
-                <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialBaudRateList, Mode=TwoWay}" SelectedItem="{Binding SerialBaudRateSelectedItem}"/>
+                <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialBaudRateList, Mode=TwoWay}"
+                          SelectedItem="{Binding SerialBaudRateSelectedItem}" />
             </StackPanel>
         </StackPanel>
-        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Center" ColumnDefinitions="12, *, Auto, Auto" ColumnSpacing="12">
-            <Ellipse Grid.Column="0"  Width="12" Height="12" Fill="{Binding Info.Color}"/>
-            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding Info.Text}"/>
+        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Center" ColumnDefinitions="12, *, Auto, Auto"
+              ColumnSpacing="12">
+            <Ellipse Grid.Column="0" Width="12" Height="12" Fill="{Binding Info.Color}" />
+            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding Info.Text}" />
             <Button Grid.Column="2" Width="72">
                 <TextBlock HorizontalAlignment="Center">Save</TextBlock>
                 <Interaction.Behaviors>
                     <EventTriggerBehavior EventName="Click">
-                        <InvokeCommandAction Command="{Binding SaveClick}"/>
+                        <InvokeCommandAction Command="{Binding SaveClick}" />
                     </EventTriggerBehavior>
                 </Interaction.Behaviors>
             </Button>
@@ -35,7 +37,7 @@
                 <TextBlock HorizontalAlignment="Center">Close</TextBlock>
                 <Interaction.Behaviors>
                     <EventTriggerBehavior EventName="Click">
-                        <InvokeCommandAction Command="{Binding CloseClick}"/>
+                        <InvokeCommandAction Command="{Binding CloseClick}" />
                     </EventTriggerBehavior>
                 </Interaction.Behaviors>
             </Button>

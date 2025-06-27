@@ -7,30 +7,32 @@
         WindowStartupLocation="CenterOwner" CanResize="False" Width="480" Height="180"
         RequestedThemeVariant="{Binding Theme}" Title="Settings - Serial Server">
     <Window.DataContext>
-        <viewModels:SerialSettingsViewModel/>
+        <viewModels:SerialSettingsViewModel />
     </Window.DataContext>
     <StackPanel Margin="24" Spacing="24">
-	    <StackPanel Spacing="12">
-		    <StackPanel Spacing="6">
-			    <TextBlock HorizontalAlignment="Left">SerialPort</TextBlock>
-			    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
-				    <ComboBox Grid.Column="0" HorizontalAlignment="Stretch" ItemsSource="{Binding SerialList}" SelectedItem="{Binding SerialSelectedItem}"/>
-				    <Button Grid.Column="1" Padding="3">
-					    <Panel>
-						    <Image Source="{DynamicResource RefreshIcon}" Width="26" Height="26"/>
-					    </Panel>
-					    <Interaction.Behaviors>
-						    <EventTriggerBehavior EventName="Click">
-							    <InvokeCommandAction Command="{Binding RefreshButton}"/>
-						    </EventTriggerBehavior>
-					    </Interaction.Behaviors>
-				    </Button>
-			    </Grid>
-		    </StackPanel>
-		    <StackPanel Spacing="6">
-			    <TextBlock HorizontalAlignment="Left">BaudRate</TextBlock>
-			    <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialBaudRateList, Mode=TwoWay}" SelectedItem="{Binding SerialBaudRateSelectedItem}"/>
-		    </StackPanel>
-	    </StackPanel>
+        <StackPanel Spacing="12">
+            <StackPanel Spacing="6">
+                <TextBlock HorizontalAlignment="Left">SerialPort</TextBlock>
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
+                    <ComboBox Grid.Column="0" HorizontalAlignment="Stretch" ItemsSource="{Binding SerialList}"
+                              SelectedItem="{Binding SerialSelectedItem}" />
+                    <Button Grid.Column="1" Padding="3">
+                        <Panel>
+                            <Image Source="{DynamicResource RefreshIcon}" Width="26" Height="26" />
+                        </Panel>
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Click">
+                                <InvokeCommandAction Command="{Binding RefreshButton}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                    </Button>
+                </Grid>
+            </StackPanel>
+            <StackPanel Spacing="6">
+                <TextBlock HorizontalAlignment="Left">BaudRate</TextBlock>
+                <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialBaudRateList, Mode=TwoWay}"
+                          SelectedItem="{Binding SerialBaudRateSelectedItem}" />
+            </StackPanel>
+        </StackPanel>
     </StackPanel>
 </Window>

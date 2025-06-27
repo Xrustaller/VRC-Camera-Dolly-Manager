@@ -1,12 +1,19 @@
-﻿using System;
-using System.IO;
+﻿using System.IO;
 using System.Text;
 using System.Text.Json;
-using System.Xml;
 
 namespace Vrcm.Utility;
+
 public static class JsonProvider
 {
+    public static JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+#if DEBUG
+        WriteIndented = true
+#endif
+    };
+
     public static T? ReadJson<T>(string path)
     {
         byte[] bt = File.ReadAllBytes(path);
@@ -19,12 +26,4 @@ public static class JsonProvider
         byte[] bt = JsonSerializer.SerializeToUtf8Bytes(source, JsonOptions);
         File.WriteAllBytes(path, bt);
     }
-
-    public static JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNameCaseInsensitive = true,
-#if DEBUG
-        WriteIndented = true
-#endif
-    };
 }

@@ -1,94 +1,94 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net9.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <!--Avalonia doesen't support TrimMode=link currently,but we are working on that https://github.com/AvaloniaUI/Avalonia/issues/6892 -->
-    <TrimMode>copyused</TrimMode>
-    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
-    <ProduceReferenceAssembly>False</ProduceReferenceAssembly>
-    <Copyright>Xrustaller</Copyright>
-    <NeutralLanguage>en-US</NeutralLanguage>
-    <Authors>Xrustaller</Authors>
-    <Configurations>Debug;Release;Build</Configurations>
-    <Platforms>AnyCPU</Platforms>
-    <Title>VRCM</Title>
-    <Description>Idea by Ded_ortem</Description>
-    <Company>Xrustaller</Company>
-  </PropertyGroup>
-  <PropertyGroup>
-    <Version>0.1.0.0</Version> <!-- Общая версия -->
-    <AssemblyVersion>0.1.0.0</AssemblyVersion> <!-- System.Reflection -->
-    <FileVersion>0.1.0.0</FileVersion> <!-- Отображается в свойствах EXE -->
-    <InformationalVersion>0.1.0-beta</InformationalVersion>
-    <AssemblyName>VRCM</AssemblyName>
-    <RootNamespace>Vrcm</RootNamespace> <!-- AssemblyInformationalVersion -->
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <DebugType>portable</DebugType>
-    <WarningLevel>9999</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <DebugType>portable</DebugType>
-    <WarningLevel>9999</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)' == 'Build' ">
-    <Optimize>true</Optimize>
-    <PlatformTarget>x64</PlatformTarget>
-  </PropertyGroup>
-  <PropertyGroup Label="Avalonia">
-    <EnableAvaloniaXamlCompilation>True</EnableAvaloniaXamlCompilation>
-    <AvaloniaUseCompiledBindingsByDefault>False</AvaloniaUseCompiledBindingsByDefault>
-    <AvaloniaXamlIlDebuggerLaunch>False</AvaloniaXamlIlDebuggerLaunch>
-    <AvaloniaNameGeneratorIsEnabled>False</AvaloniaNameGeneratorIsEnabled>
-    <AvaloniaNameGeneratorBehavior>OnlyProperties</AvaloniaNameGeneratorBehavior>
-    <ApplicationIcon>VRCM.ico</ApplicationIcon>
-  </PropertyGroup>
-  <ItemGroup>
-    <None Remove=".gitignore" />
-    <None Remove="Assets\Icon.ico" />
-    <None Remove="Assets\IconWindow.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="VRCM.ico">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-  <ItemGroup>
-    <!--This helps with theme dll-s trimming.
-    If you will publish your application in self-contained mode with p:PublishTrimmed=true and it will use Fluent theme Default theme will be trimmed from the output and vice versa.
-    https://github.com/AvaloniaUI/Avalonia/issues/5593 -->
-    <TrimmableAssembly Include="Avalonia.Themes.Fluent" />
-    <TrimmableAssembly Include="Avalonia.Themes.Default" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.3.1" />
-    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.1" />
-    <PackageReference Include="Avalonia.Controls.ItemsRepeater" Version="11.1.5" />
-    <PackageReference Include="Avalonia.Desktop" Version="11.3.1" />
-    <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
-    <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.3.1" />
-    <PackageReference Include="Avalonia.ReactiveUI" Version="11.3.1" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.1" />
-    <PackageReference Include="SharpHook" Version="6.1.2" />
-    <PackageReference Include="SharpHook.Reactive" Version="6.1.2" />
-    <PackageReference Include="System.IO.Ports" Version="10.0.0-preview.5.25277.114" />
-    <PackageReference Include="System.Text.Json" Version="10.0.0-preview.5.25277.114" />
-    <PackageReference Include="Vizcon.OSC" Version="1.0.3" />
-    <PackageReference Include="Xaml.Behaviors.Avalonia" Version="11.3.0.10" />
-    <PackageReference Include="XamlNameReferenceGenerator" Version="1.6.1" />
-   </ItemGroup>
-  <ItemGroup>
-    <AvaloniaResource Include="Assets\**"/>
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Update="View\MainWindow.axaml.cs">
-      <DependentUpon>MainWindow.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="View\Settings\WebServerSettingsWindow.axaml.cs">
-      <DependentUpon>WebServerSettingsWindow.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
-  </ItemGroup>
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <!--Avalonia doesen't support TrimMode=link currently,but we are working on that https://github.com/AvaloniaUI/Avalonia/issues/6892 -->
+        <TrimMode>copyused</TrimMode>
+        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+        <ProduceReferenceAssembly>False</ProduceReferenceAssembly>
+        <Copyright>Xrustaller</Copyright>
+        <NeutralLanguage>en-US</NeutralLanguage>
+        <Authors>Xrustaller</Authors>
+        <Configurations>Debug;Release;Build</Configurations>
+        <Platforms>AnyCPU</Platforms>
+        <Title>VRCM</Title>
+        <Description>Idea by Ded_ortem</Description>
+        <Company>Xrustaller</Company>
+    </PropertyGroup>
+    <PropertyGroup>
+        <Version>0.1.0.0</Version> <!-- Общая версия -->
+        <AssemblyVersion>0.1.0.0</AssemblyVersion> <!-- System.Reflection -->
+        <FileVersion>0.1.0.0</FileVersion> <!-- Отображается в свойствах EXE -->
+        <InformationalVersion>0.1.0-beta</InformationalVersion>
+        <AssemblyName>VRCM</AssemblyName>
+        <RootNamespace>Vrcm</RootNamespace> <!-- AssemblyInformationalVersion -->
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+        <DebugType>portable</DebugType>
+        <WarningLevel>9999</WarningLevel>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+        <DebugType>portable</DebugType>
+        <WarningLevel>9999</WarningLevel>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(Configuration)' == 'Build' ">
+        <Optimize>true</Optimize>
+        <PlatformTarget>x64</PlatformTarget>
+    </PropertyGroup>
+    <PropertyGroup Label="Avalonia">
+        <EnableAvaloniaXamlCompilation>True</EnableAvaloniaXamlCompilation>
+        <AvaloniaUseCompiledBindingsByDefault>False</AvaloniaUseCompiledBindingsByDefault>
+        <AvaloniaXamlIlDebuggerLaunch>False</AvaloniaXamlIlDebuggerLaunch>
+        <AvaloniaNameGeneratorIsEnabled>False</AvaloniaNameGeneratorIsEnabled>
+        <AvaloniaNameGeneratorBehavior>OnlyProperties</AvaloniaNameGeneratorBehavior>
+        <ApplicationIcon>VRCM.ico</ApplicationIcon>
+    </PropertyGroup>
+    <ItemGroup>
+        <None Remove=".gitignore"/>
+        <None Remove="Assets\Icon.ico"/>
+        <None Remove="Assets\IconWindow.ico"/>
+    </ItemGroup>
+    <ItemGroup>
+        <Content Include="VRCM.ico">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+    </ItemGroup>
+    <ItemGroup>
+        <!--This helps with theme dll-s trimming.
+        If you will publish your application in self-contained mode with p:PublishTrimmed=true and it will use Fluent theme Default theme will be trimmed from the output and vice versa.
+        https://github.com/AvaloniaUI/Avalonia/issues/5593 -->
+        <TrimmableAssembly Include="Avalonia.Themes.Fluent"/>
+        <TrimmableAssembly Include="Avalonia.Themes.Default"/>
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="Avalonia" Version="11.3.1"/>
+        <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.1"/>
+        <PackageReference Include="Avalonia.Controls.ItemsRepeater" Version="11.1.5"/>
+        <PackageReference Include="Avalonia.Desktop" Version="11.3.1"/>
+        <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
+        <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.3.1"/>
+        <PackageReference Include="Avalonia.ReactiveUI" Version="11.3.1"/>
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.1"/>
+        <PackageReference Include="SharpHook" Version="6.1.2"/>
+        <PackageReference Include="SharpHook.Reactive" Version="6.1.2"/>
+        <PackageReference Include="System.IO.Ports" Version="10.0.0-preview.5.25277.114"/>
+        <PackageReference Include="System.Text.Json" Version="10.0.0-preview.5.25277.114"/>
+        <PackageReference Include="Vizcon.OSC" Version="1.0.3"/>
+        <PackageReference Include="Xaml.Behaviors.Avalonia" Version="11.3.0.10"/>
+        <PackageReference Include="XamlNameReferenceGenerator" Version="1.6.1"/>
+    </ItemGroup>
+    <ItemGroup>
+        <AvaloniaResource Include="Assets\**"/>
+    </ItemGroup>
+    <ItemGroup>
+        <Compile Update="View\MainWindow.axaml.cs">
+            <DependentUpon>MainWindow.axaml</DependentUpon>
+            <SubType>Code</SubType>
+        </Compile>
+        <Compile Update="View\Settings\WebServerSettingsWindow.axaml.cs">
+            <DependentUpon>WebServerSettingsWindow.axaml</DependentUpon>
+            <SubType>Code</SubType>
+        </Compile>
+    </ItemGroup>
 </Project>

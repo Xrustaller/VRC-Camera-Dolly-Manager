@@ -6,8 +6,24 @@ namespace Vrcm.ViewModels;
 
 public class InfoViewModel : ViewModelBase
 {
-    private string _text = "";
     private IBrush _color = new SolidColorBrush(Colors.Transparent);
+    private string _text = "";
+
+    public InfoViewModel()
+    {
+    }
+
+    public InfoViewModel(string text, IBrush color)
+    {
+        Text = text;
+        Color = color;
+    }
+
+    public InfoViewModel(string text, string color)
+    {
+        Text = text;
+        Color = Brush.Parse(color);
+    }
 
     public string Text
     {
@@ -19,21 +35,5 @@ public class InfoViewModel : ViewModelBase
     {
         get => _color;
         set => this.RaiseAndSetIfChanged(ref _color, value);
-    }
-
-    public InfoViewModel()
-    {
-        
-    }
-
-    public InfoViewModel(string text, IBrush color)
-    {
-        Text = text;
-        Color = color;
-    }
-    public InfoViewModel(string text, string color)
-    {
-        Text = text;
-        Color = Brush.Parse(color);
     }
 }

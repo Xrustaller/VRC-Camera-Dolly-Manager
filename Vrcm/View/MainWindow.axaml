@@ -3,106 +3,109 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewModels="clr-namespace:Vrcm.ViewModels"
-        xmlns:avaloniaControls="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls"
-        mc:Ignorable="d" MinWidth="854" MinHeight="480" Width="854" Height="480" d:DesignWidth="854" d:DesignHeight="480"
-        WindowStartupLocation="CenterScreen" Icon="/Assets/icon_window.ico" 
+        mc:Ignorable="d" MinWidth="854" MinHeight="480" Width="854" Height="480" d:DesignWidth="854"
+        d:DesignHeight="480"
+        WindowStartupLocation="CenterScreen" Icon="/Assets/icon_window.ico"
         RequestedThemeVariant="{Binding Theme}" Title="{Binding Title}"
         x:Class="Vrcm.View.MainWindow">
-	<Window.Resources>
-	</Window.Resources>
+    <Window.Resources>
+    </Window.Resources>
     <Window.DataContext>
-        <viewModels:MainWindowViewModel/>
+        <viewModels:MainWindowViewModel />
     </Window.DataContext>
-	<DockPanel>
-		<Menu DockPanel.Dock="Top" Height="32">
-			<MenuItem Header="_File" Padding="12, 6">
-				<MenuItem Header="_Open..."/>
-				<Separator/>
-				<MenuItem Header="_Exit"/>
-			</MenuItem>
-			<MenuItem Header="_Edit" Padding="12, 6">
-				<MenuItem Header="Copy"/>
-				<MenuItem Header="Paste"/>
-			</MenuItem>
-			<MenuItem Header="_Settings" Padding="12, 6">
-				<MenuItem Header="_Main" Padding="12, 6">
-					<Interaction.Behaviors>
-						<EventTriggerBehavior EventName="Click">
-							<InvokeCommandAction Command="{Binding MainSettingsButton}"/>
-						</EventTriggerBehavior>
-					</Interaction.Behaviors>
-				</MenuItem>
-				<MenuItem Header="_Web Server" Padding="12, 6">
-					<Interaction.Behaviors>
-						<EventTriggerBehavior EventName="Click">
-							<InvokeCommandAction Command="{Binding WebSettingsButton}"/>
-						</EventTriggerBehavior>
-					</Interaction.Behaviors>
-				</MenuItem>
-				<MenuItem Header="_Serial Server" Padding="12, 6">
-					<Interaction.Behaviors>
-						<EventTriggerBehavior EventName="Click">
-							<InvokeCommandAction Command="{Binding SerialSettingsButton}"/>
-						</EventTriggerBehavior>
-					</Interaction.Behaviors>
-				</MenuItem>
-				<MenuItem Header="_OSC Server" Padding="12, 6">
-					<Interaction.Behaviors>
-						<EventTriggerBehavior EventName="Click">
-							<InvokeCommandAction Command="{Binding OscSettingsButton}"/>
-						</EventTriggerBehavior>
-					</Interaction.Behaviors>
-				</MenuItem>
-				<MenuItem Header="_Dark/Light" Padding="12, 6">
-					<Interaction.Behaviors>
-						<EventTriggerBehavior EventName="Click">
-							<InvokeCommandAction Command="{Binding ChangeThemeSettingsButton}"/>
-						</EventTriggerBehavior>
-					</Interaction.Behaviors>
-				</MenuItem>
-			</MenuItem>
-		</Menu>
-		<Grid RowDefinitions="Auto, Auto, *" Margin="0 12 0 0">
-			<Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto, Auto, Auto" ColumnSpacing="12" Margin="24 0">
-				<TextBlock Grid.Column="0" VerticalAlignment="Center">Preset:</TextBlock>
-				<ComboBox Grid.Column="1" HorizontalAlignment="Stretch">
-					<ComboBoxItem>123</ComboBoxItem>
-					<ComboBoxItem>123</ComboBoxItem>
-					<ComboBoxItem>123</ComboBoxItem>
-				</ComboBox>
-				<Button Grid.Column="2" Padding="3">
-					<Panel>
-						<Image Source="{DynamicResource SaveIcon}" Width="26" Height="26"/>
-					</Panel>
-					<Interaction.Behaviors>
-						<EventTriggerBehavior EventName="Click">
-							<InvokeCommandAction Command="{Binding SavePresetButton}"/>
-						</EventTriggerBehavior>
-					</Interaction.Behaviors>
-				</Button>
-				<Button Grid.Column="3" Padding="3">
-					<Panel>
-						<Image Source="{DynamicResource PlusIcon}" Width="26" Height="26"/>
-					</Panel>
-					<Interaction.Behaviors>
-						<EventTriggerBehavior EventName="Click">
-							<InvokeCommandAction Command="{Binding NewPresetButton}"/>
-						</EventTriggerBehavior>
-					</Interaction.Behaviors>
-				</Button>
-				<Button Grid.Column="4" Padding="3">
-					<Panel>
-						<Image Source="{DynamicResource DeleteIcon}" Width="26" Height="26"/>
-					</Panel>
-					<Interaction.Behaviors>
-						<EventTriggerBehavior EventName="Click">
-							<InvokeCommandAction Command="{Binding DeletePresetButton}"/>
-						</EventTriggerBehavior>
-					</Interaction.Behaviors>
-				</Button>
-			</Grid>
-			<Separator Grid.Row="1" Margin="0 12"/>
-			<ContentControl Grid.Row="2" Content="{Binding PresetContentControl, Mode=TwoWay}"></ContentControl>
-		</Grid>
-	</DockPanel>
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" Height="32">
+            <MenuItem Header="_File" Padding="12, 6">
+                <MenuItem Header="_Open..." />
+                <Separator />
+                <MenuItem Header="_Exit" />
+            </MenuItem>
+            <MenuItem Header="_Edit" Padding="12, 6">
+                <MenuItem Header="Copy" />
+                <MenuItem Header="Paste" />
+            </MenuItem>
+            <MenuItem Header="_Settings" Padding="12, 6">
+                <MenuItem Header="_Main" Padding="12, 6">
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding MainSettingsButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </MenuItem>
+                <MenuItem Header="_Web Server" Padding="12, 6">
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding WebSettingsButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </MenuItem>
+                <MenuItem Header="_Serial Server" Padding="12, 6">
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding SerialSettingsButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </MenuItem>
+                <MenuItem Header="_OSC Server" Padding="12, 6">
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding OscSettingsButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </MenuItem>
+                <MenuItem Header="_Dark/Light" Padding="12, 6">
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding ChangeThemeSettingsButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </MenuItem>
+            </MenuItem>
+        </Menu>
+        <Grid RowDefinitions="Auto, Auto, *" Margin="0 12 0 0">
+            <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto, Auto, Auto" ColumnSpacing="12" Margin="24 0">
+                <TextBlock Grid.Column="0" VerticalAlignment="Center">Preset:</TextBlock>
+                <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding PresetList}"
+                          SelectedItem="{Binding SelectedPreset}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Button Grid.Column="3" Padding="3">
+                    <Panel>
+                        <Image Source="{DynamicResource PlusIcon}" Width="26" Height="26" />
+                    </Panel>
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding NewPresetButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </Button>
+                <Button Grid.Column="2" Padding="3">
+                    <Panel>
+                        <Image Source="{DynamicResource EditIcon}" Width="26" Height="26" />
+                    </Panel>
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding EditNamePresetButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </Button>
+                <Button Grid.Column="4" Padding="3">
+                    <Panel>
+                        <Image Source="{DynamicResource DeleteIcon}" Width="26" Height="26" />
+                    </Panel>
+                    <Interaction.Behaviors>
+                        <EventTriggerBehavior EventName="Click">
+                            <InvokeCommandAction Command="{Binding DeletePresetButton}" />
+                        </EventTriggerBehavior>
+                    </Interaction.Behaviors>
+                </Button>
+            </Grid>
+            <Separator Grid.Row="1" Margin="0 12" />
+            <ContentControl Grid.Row="2" Content="{Binding PresetContentControl, Mode=TwoWay}" />
+        </Grid>
+    </DockPanel>
 </Window>

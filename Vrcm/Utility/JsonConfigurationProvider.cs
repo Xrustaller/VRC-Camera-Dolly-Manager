@@ -1,6 +1,4 @@
-﻿using System;
-using System.IO;
-using Vrcm.Services.Base;
+﻿using System.IO;
 
 namespace Vrcm.Utility;
 
@@ -8,10 +6,9 @@ public interface IJsonConfiguration<out T> where T : new()
 {
 }
 
-public class JsonConfigurationProvider<T> where T : IJsonConfiguration<T>, new() 
+public class JsonConfigurationProvider<T> where T : IJsonConfiguration<T>, new()
 {
     private readonly string _name;
-    public T Configuration { get; set; } = new();
 
     public JsonConfigurationProvider(string name)
     {
@@ -25,13 +22,28 @@ public class JsonConfigurationProvider<T> where T : IJsonConfiguration<T>, new()
                 conf = new T();
                 SaveConfig();
             }
+
             Configuration = conf;
             return;
         }
+
         SaveConfig();
     }
 
-    private T? OpenConfig() => JsonProvider.ReadJson<T>(_name);
-    public void SaveConfig() => SaveConfig(Configuration);
-    public void SaveConfig(T config) => JsonProvider.WriteJson(_name, config);
+    public T Configuration { get; set; } = new();
+
+    private T? OpenConfig()
+    {
+        return JsonProvider.ReadJson<T>(_name);
+    }
+
+    public void SaveConfig()
+    {
+        SaveConfig(Configuration);
+    }
+
+    public void SaveConfig(T config)
+    {
+        JsonProvider.WriteJson(_name, config);
+    }
 }

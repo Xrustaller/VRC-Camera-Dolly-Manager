@@ -1,28 +1,18 @@
 using System.Windows.Input;
-using Avalonia.Controls;
 using Vrcm.Services;
 using Vrcm.Services.Base;
+using Vrcm.Services.WindowServices;
 using Vrcm.Utility;
 using Vrcm.ViewModels.Base;
-using Vrcm.WindowServices;
 
 namespace Vrcm.ViewModels;
 
 public class AppViewModel : ViewModelBase
 {
-    
-    #region Private
+    public AppViewModel()
+    {
+    }
 
-    private readonly IWindowService _windowService;
-    
-    private readonly ConfigService _configService;
-
-    #endregion
-    
-    public ICommand TrayClick { get; }
-    public ICommand CloseButton { get; }
-
-    public AppViewModel(){}
     public AppViewModel(WindowService windowService)
     {
         _windowService = windowService;
@@ -31,13 +21,23 @@ public class AppViewModel : ViewModelBase
         CloseButton = new DelegateCommand(Close);
     }
 
+    public ICommand TrayClick { get; }
+    public ICommand CloseButton { get; }
+
     private void OpenMainWindow(object obj)
     {
-        
     }
 
     private void Close(object obj)
     {
         _windowService.CloseActiveWindow();
     }
+
+    #region Private
+
+    private readonly IWindowService _windowService;
+
+    private readonly ConfigService _configService;
+
+    #endregion
 }

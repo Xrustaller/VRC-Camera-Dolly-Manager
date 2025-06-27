@@ -3,20 +3,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reactive.Disposables;
 using System.Reactive.Linq;
+using System.Threading.Tasks;
 using SharpHook;
+using SharpHook.Data;
 using SharpHook.Reactive;
 using Vrcm.Services.Base;
-using System.Threading.Tasks;
-using SharpHook.Data;
 
 namespace Vrcm.Services;
 
 [VrcmService("key_bind")]
 public class KeyBindingService : VrcmServiceBase
 {
+    private readonly HashSet<KeyCode> _currentModifiers = new();
     private readonly SimpleReactiveGlobalHook _hook = new();
     private readonly List<Hotkey> _hotkeys = new();
-    private readonly HashSet<KeyCode> _currentModifiers = new();
     private IDisposable? _subscription;
 
     public override void Init()
@@ -25,7 +25,6 @@ public class KeyBindingService : VrcmServiceBase
             _hook.KeyPressed
                 .Where(e => e.Data.KeyCode != KeyCode.VcUndefined)
                 .Subscribe(OnKeyPressed),
-
             _hook.KeyReleased
                 .Where(e => e.Data.KeyCode != KeyCode.VcUndefined)
                 .Subscribe(OnKeyReleased)
@@ -49,21 +48,23 @@ public class KeyBindingService : VrcmServiceBase
         UpdateModifiers(e.Data.KeyCode, true);
 
         lock (_hotkeys)
-            foreach (Hotkey hk in _hotkeys.Where(hk => hk.IsMatch(_currentModifiers, e.Data.KeyCode) && !hk.IsDown).ToList())
+        {
+            foreach (Hotkey hk in _hotkeys.Where(hk => hk.IsMatch(_currentModifiers, e.Data.KeyCode) && !hk.IsDown)
+                         .ToList())
             {
                 hk.IsDown = true;
                 hk.Action?.Invoke();
-            } 
+            }
+        }
     }
-    
+
     private void OnKeyReleased(KeyboardHookEventArgs e)
     {
         UpdateModifiers(e.Data.KeyCode, false);
-        lock (_hotkeys) 
-            foreach (Hotkey hk in _hotkeys.Where(hk => hk.MainKey == e.Data.KeyCode).ToList()) 
-            { 
-                hk.IsDown = false;
-            }
+        lock (_hotkeys)
+        {
+            foreach (Hotkey hk in _hotkeys.Where(hk => hk.MainKey == e.Data.KeyCode).ToList()) hk.IsDown = false;
+        }
     }
 
     private void UpdateModifiers(KeyCode key, bool down)
@@ -91,20 +92,20 @@ public class KeyBindingService : VrcmServiceBase
         Hotkey parsed = Hotkey.Parse(hotkeyString);
         parsed.Action = action;
         lock (_hotkeys)
+        {
             _hotkeys.Add(parsed);
+        }
     }
-    
+
     public void Unregister(string hotkeyString)
     {
         Hotkey parsed = Hotkey.Parse(hotkeyString);
         lock (_hotkeys)
         {
-            Hotkey? item = _hotkeys.FirstOrDefault(hk => hk.MainKey == parsed.MainKey && hk.Modifiers.SetEquals(parsed.Modifiers));
-            if (item == null)
-            {
-                return;
-            }
-        
+            Hotkey? item = _hotkeys.FirstOrDefault(hk =>
+                hk.MainKey == parsed.MainKey && hk.Modifiers.SetEquals(parsed.Modifiers));
+            if (item == null) return;
+
             _hotkeys.Remove(item);
         }
     }
@@ -125,15 +126,19 @@ public class KeyBindingService : VrcmServiceBase
         public HashSet<KeyCode> Modifiers { get; set; } = new();
         public KeyCode MainKey { get; set; }
         public Action? Action { get; set; }
-        public bool IsDown { get; set; } = false;
+        public bool IsDown { get; set; }
 
-        public bool IsMatch(HashSet<KeyCode> currentMods, KeyCode key) =>
-            key == MainKey &&
-            Modifiers.All(currentMods.Contains) &&
-            Modifiers.Count == currentMods.Count;
+        public bool IsMatch(HashSet<KeyCode> currentMods, KeyCode key)
+        {
+            return key == MainKey &&
+                   Modifiers.All(currentMods.Contains) &&
+                   Modifiers.Count == currentMods.Count;
+        }
 
-        public override string ToString() =>
-            string.Join("+", Modifiers.Select(KeyCodeToDisplay).Append(KeyCodeToDisplay(MainKey)));
+        public override string ToString()
+        {
+            return string.Join("+", Modifiers.Select(KeyCodeToDisplay).Append(KeyCodeToDisplay(MainKey)));
+        }
 
         public static Hotkey Parse(string s)
         {
@@ -185,7 +190,7 @@ public class KeyBindingService : VrcmServiceBase
 
         private static KeyCode TryParseKey(string part)
         {
-            if (Enum.TryParse(typeof(KeyCode), $"Vc{part}", ignoreCase: true, out object? result))
+            if (Enum.TryParse(typeof(KeyCode), $"Vc{part}", true, out object? result))
                 return (KeyCode)result!;
 
             if (part.StartsWith("f") && int.TryParse(part[1..], out int fn) && fn is >= 1 and <= 24)
