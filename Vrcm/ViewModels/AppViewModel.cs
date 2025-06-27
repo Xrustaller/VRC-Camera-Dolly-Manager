@@ -18,17 +18,17 @@ public class AppViewModel : ViewModelBase
         _windowService = windowService;
         _configService = VrcmServiceLocator.Get<ConfigService>();
         TrayClick = new DelegateCommand(OpenMainWindow);
-        CloseButton = new DelegateCommand(Close);
+        QuitButton = new DelegateCommand(Quit);
     }
 
     public ICommand TrayClick { get; }
-    public ICommand CloseButton { get; }
+    public ICommand QuitButton { get; }
 
     private void OpenMainWindow(object obj)
     {
     }
 
-    private void Close(object obj)
+    private void Quit(object obj)
     {
         _windowService.CloseActiveWindow();
     }

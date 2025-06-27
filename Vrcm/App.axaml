@@ -75,7 +75,7 @@
                       CommandParameter="{Binding}">
                 <TrayIcon.Menu>
                     <NativeMenu>
-                        <NativeMenuItem Header="Exit" Command="{Binding CloseButton}" />
+                        <NativeMenuItem Header="Quit" Command="{Binding QuitButton}" />
                     </NativeMenu>
                 </TrayIcon.Menu>
             </TrayIcon>

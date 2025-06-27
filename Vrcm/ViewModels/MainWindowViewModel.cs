@@ -46,6 +46,8 @@ public class MainWindowViewModel : ViewModelBase
         OpenFolderPresetInExplorerButton = new DelegateCommand(OpenFolderPresetInExplorer);
         DirectoryService directoryService = VrcmServiceLocator.Get<DirectoryService>();
         PresetOpenFolderInExplorerToolTip = "Open preset folder in Explorer" + directoryService;
+        
+        QuitButton = new DelegateCommand(Quit);
 
         Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1
             ? _configService.Config.Main.Theme
@@ -65,7 +67,10 @@ public class MainWindowViewModel : ViewModelBase
             Title = $"Ctrl+Alt+X Preset {count}";
         });
 
-        _keyService.Register("Ctrl+Alt+S", () => { Dispatcher.UIThread.Post(() => { }); });
+        _keyService.Register("Ctrl+Alt+S", () => { Dispatcher.UIThread.Post(() =>
+        {
+            
+        }); });
     }
 
     private void OpenFolderPresetInExplorer(object obj)
@@ -107,6 +112,8 @@ public class MainWindowViewModel : ViewModelBase
     public ICommand EditNamePresetButton { get; } = null!;
     public ICommand DeletePresetButton { get; } = null!;
     public ICommand OpenFolderPresetInExplorerButton { get; } = null!;
+    
+    public ICommand QuitButton { get; } = null!;
 
     public UserControl PresetContentControl
     {
@@ -119,7 +126,8 @@ public class MainWindowViewModel : ViewModelBase
         get => _presetOpenFolderInExplorerInExplorerToolTip;
         set => this.RaiseAndSetIfChanged(ref _presetOpenFolderInExplorerInExplorerToolTip, value);
     }
-    
+
+
     private void SelectedPresetChanged(CameraPresetJsonObject? selectedPresetNew,
         CameraPresetJsonObject? selectedPresetOld)
     {
@@ -145,6 +153,11 @@ public class MainWindowViewModel : ViewModelBase
 
     private async void DeletePreset(object obj)
     {
+    }
+    
+    private void Quit(object obj)
+    {
+        _windowService.CloseActiveWindow();
     }
 
     #region Private

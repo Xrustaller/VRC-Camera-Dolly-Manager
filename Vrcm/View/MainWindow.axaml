@@ -39,7 +39,7 @@
                     </MenuItem.Header>
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="Click">
-                            <InvokeCommandAction Command="{Binding NewPresetButton}" />
+                            <InvokeCommandAction Command="{Binding QuitButton}" />
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
                 </MenuItem>

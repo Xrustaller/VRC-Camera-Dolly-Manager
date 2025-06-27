@@ -4,12 +4,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Settings"
         mc:Ignorable="d" x:Class="Vrcm.View.Settings.OscServerSettingsWindow"
-        WindowStartupLocation="CenterOwner" CanResize="False" Width="480" Height="192"
+        WindowStartupLocation="CenterOwner" CanResize="False" Width="480" SizeToContent="Height"
         RequestedThemeVariant="{Binding Theme}" Title="Settings - Osc Server">
     <Window.DataContext>
         <viewModels:OscSettingsViewModel />
     </Window.DataContext>
-    <StackPanel Margin="24" Spacing="24">
+    <StackPanel Margin="24 12 24 24" Spacing="24">
         <StackPanel Spacing="12">
             <StackPanel Spacing="6">
                 <TextBlock HorizontalAlignment="Left">SerialPort</TextBlock>
