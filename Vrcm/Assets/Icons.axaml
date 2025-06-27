@@ -10,6 +10,13 @@
             <Bitmap x:Key="FolderIcon">/Assets/folder_black.png</Bitmap>
             <Bitmap x:Key="AddFolderIcon">/Assets/add_folder_black.png</Bitmap>
             <Bitmap x:Key="AddFileIcon">/Assets/add_folder_black.png</Bitmap>
+            <Bitmap x:Key="EditIcon">/Assets/edit_black.png</Bitmap>
+            <Bitmap x:Key="InfoIcon">/Assets/info_black.png</Bitmap>
+            <Bitmap x:Key="ExitIcon">/Assets/exit_black.png</Bitmap>
+            <Bitmap x:Key="UsbIcon">/Assets/usb_black.png</Bitmap>
+            <Bitmap x:Key="WebIcon">/Assets/web_black.png</Bitmap>
+            <Bitmap x:Key="ExchangeIcon">/Assets/exchange_black.png</Bitmap>
+            <Bitmap x:Key="ThemeIcon">/Assets/theme_black.png</Bitmap>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
             <Bitmap x:Key="SaveIcon">/Assets/save_white.png</Bitmap>
@@ -20,6 +27,13 @@
             <Bitmap x:Key="FolderIcon">/Assets/folder_white.png</Bitmap>
             <Bitmap x:Key="AddFolderIcon">/Assets/add_folder_white.png</Bitmap>
             <Bitmap x:Key="AddFileIcon">/Assets/add_folder_white.png</Bitmap>
+            <Bitmap x:Key="EditIcon">/Assets/edit_white.png</Bitmap>
+            <Bitmap x:Key="InfoIcon">/Assets/info_white.png</Bitmap>
+            <Bitmap x:Key="ExitIcon">/Assets/exit_white.png</Bitmap>
+            <Bitmap x:Key="UsbIcon">/Assets/usb_white.png</Bitmap>
+            <Bitmap x:Key="WebIcon">/Assets/web_white.png</Bitmap>
+            <Bitmap x:Key="ExchangeIcon">/Assets/exchange_white.png</Bitmap>
+            <Bitmap x:Key="ThemeIcon">/Assets/theme_white.png</Bitmap>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>
