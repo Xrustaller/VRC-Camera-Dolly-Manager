@@ -1,12 +1,10 @@
 using System.Reactive;
-using System.Windows.Input;
+using Avalonia.Controls;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using ReactiveUI;
 using Vrcm.Services;
 using Vrcm.Services.Base;
-using Vrcm.Services.WindowServices;
-using Vrcm.Utility;
 using Vrcm.ViewModels.Base;
 
 namespace Vrcm.ViewModels.Settings;
@@ -15,10 +13,9 @@ public class MainSettingsViewModel : ViewModelBase
 {
     public MainSettingsViewModel()
     {
-    }
+        if (Design.IsDesignMode)
+            return;
 
-    public MainSettingsViewModel(IWindowService windowService)
-    {
         CloseClick = ReactiveCommand.Create(Close);
 
         _configService = VrcmServiceLocator.Get<ConfigService>();

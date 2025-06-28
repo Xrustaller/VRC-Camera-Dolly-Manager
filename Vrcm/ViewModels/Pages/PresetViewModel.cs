@@ -12,6 +12,8 @@ public class PresetViewModel : ViewModelBase
 {
     public PresetViewModel()
     {
+        if (Design.IsDesignMode)
+            return;
     }
 
     public PresetViewModel(CameraPresetJsonObject preset)

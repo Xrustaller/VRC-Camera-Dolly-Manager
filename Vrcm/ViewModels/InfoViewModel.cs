@@ -1,3 +1,4 @@
+using Avalonia.Controls;
 using Avalonia.Media;
 using ReactiveUI;
 using Vrcm.ViewModels.Base;
@@ -11,6 +12,8 @@ public class InfoViewModel : ViewModelBase
 
     public InfoViewModel()
     {
+        if (Design.IsDesignMode)
+            return;
     }
 
     public InfoViewModel(string text, IBrush color)

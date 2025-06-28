@@ -1,7 +1,6 @@
 ﻿using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using Vrcm.Services.WindowServices;
 using Vrcm.ViewModels;
 using MainWindow = Vrcm.View.MainWindow;
 
@@ -9,8 +8,6 @@ namespace Vrcm;
 
 public class App : Application
 {
-    private readonly WindowService _windowService = new();
-
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -20,10 +17,10 @@ public class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            DataContext = new AppViewModel(_windowService);
+            DataContext = new AppViewModel();
 
             MainWindow mainWindow = new();
-            MainWindowViewModel mainWindowViewModel = new(_windowService);
+            MainWindowViewModel mainWindowViewModel = new();
             mainWindow.DataContext = mainWindowViewModel;
             desktop.MainWindow = mainWindow;
         }

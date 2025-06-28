@@ -2,41 +2,33 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Help"
         mc:Ignorable="d" x:Class="Vrcm.View.Help.AboutWindow"
-        WindowStartupLocation="CenterOwner" CanResize="False" Width="480" SizeToContent="Height"
-        RequestedThemeVariant="{Binding Theme}" Title="Create New Preset">
-    <StackPanel Margin="24 12 24 24" Spacing="24">
-        <StackPanel Spacing="12">
-            <StackPanel Spacing="6">
-                <TextBlock HorizontalAlignment="Left">SerialPort</TextBlock>
-
-            </StackPanel>
-            <StackPanel Spacing="6">
-                <TextBlock HorizontalAlignment="Left">BaudRate</TextBlock>
-                <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialBaudRateList, Mode=TwoWay}"
-                          SelectedItem="{Binding SerialBaudRateSelectedItem}" />
-            </StackPanel>
-        </StackPanel>
-        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Center" ColumnDefinitions="12, *, Auto, Auto"
-              ColumnSpacing="12">
-            <Ellipse Grid.Column="0" Width="12" Height="12" Fill="{Binding Info.Color}" />
-            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding Info.Text}" />
-            <Button Grid.Column="2" Width="72">
-                <TextBlock HorizontalAlignment="Center">Save</TextBlock>
-                <Interaction.Behaviors>
-                    <EventTriggerBehavior EventName="Click">
-                        <InvokeCommandAction Command="{Binding SaveClick}" />
-                    </EventTriggerBehavior>
-                </Interaction.Behaviors>
-            </Button>
-            <Button Grid.Column="3" Width="72">
-                <TextBlock HorizontalAlignment="Center">Close</TextBlock>
-                <Interaction.Behaviors>
-                    <EventTriggerBehavior EventName="Click">
-                        <InvokeCommandAction Command="{Binding CloseClick}" />
-                    </EventTriggerBehavior>
-                </Interaction.Behaviors>
-            </Button>
-        </Grid>
-    </StackPanel>
+        WindowStartupLocation="CenterOwner" CanResize="False" Width="600" SizeToContent="Height"
+        RequestedThemeVariant="{Binding Theme}" Title="About VRCM">
+    <Window.DataContext>
+        <viewModels:AboutViewModel />
+    </Window.DataContext>
+    <TabControl MinHeight="360" Margin="12 0 0 0">
+        <TabItem Header="Credits">
+            <Grid RowDefinitions="Auto, Auto, Auto" Margin="12 0 12 24" RowSpacing="24">
+                <StackPanel Grid.Row="0" HorizontalAlignment="Stretch">
+                    <TextBlock HorizontalAlignment="Center" FontSize="32" FontWeight="ExtraBold" Padding="12 0 0 0" LetterSpacing="12" Text="VRCM" />
+                    <TextBlock HorizontalAlignment="Center" FontSize="14" FontWeight="Medium" Text="VRChat Camera Manager" />
+                </StackPanel>
+                <Image Grid.Row="1" Source="{DynamicResource VrcmIcon}" Width="120" Height="120" />
+                <StackPanel Grid.Row="2" HorizontalAlignment="Stretch">
+                    <TextBlock HorizontalAlignment="Center" FontSize="14" FontWeight="Medium" Text="Create by Xrustaller" />
+                    <TextBlock HorizontalAlignment="Center" FontSize="14" FontWeight="Medium" Text="Author of the idea Ded_ortem" />
+                    <TextBlock HorizontalAlignment="Center" FontSize="14" FontWeight="Medium" Text="2025 © VRCM" />
+                </StackPanel>
+            </Grid>
+        </TabItem>
+        <TabItem Header="Donate" />
+        <TabItem Header="Changelog">
+            <ScrollViewer AllowAutoHide="False" Margin="0 0 0 24" MaxHeight="360">
+                <TextBlock Text="{Binding Changelog}" TextWrapping="Wrap" />
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
 </Window>

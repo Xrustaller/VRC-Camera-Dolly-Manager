@@ -3,8 +3,6 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Reactive;
-using System.Reflection;
-using System.Windows.Input;
 using Avalonia.Controls;
 using Avalonia.Platform;
 using Avalonia.Styling;
@@ -12,11 +10,14 @@ using ReactiveUI;
 using Vrcm.Models;
 using Vrcm.Services;
 using Vrcm.Services.Base;
-using Vrcm.Services.WindowServices;
 using Vrcm.Utility;
+using Vrcm.View.File;
+using Vrcm.View.Help;
 using Vrcm.View.Pages;
 using Vrcm.View.Settings;
 using Vrcm.ViewModels.Base;
+using Vrcm.ViewModels.File;
+using Vrcm.ViewModels.Help;
 using Vrcm.ViewModels.Pages;
 using Vrcm.ViewModels.Settings;
 
@@ -26,11 +27,9 @@ public class MainWindowViewModel : ViewModelBase
 {
     public MainWindowViewModel()
     {
-    }
+        if (Design.IsDesignMode)
+            return;
 
-    public MainWindowViewModel(IWindowService windowService)
-    {
-        _windowService = windowService;
         _configService = VrcmServiceLocator.Get<ConfigService>();
         _directoryAndFilesService = VrcmServiceLocator.Get<DirectoryAndFilesService>();
 
@@ -45,6 +44,9 @@ public class MainWindowViewModel : ViewModelBase
         DeletePresetButtonClick = ReactiveCommand.Create(DeletePreset);
         OpenFolderPresetInExplorerButtonClick = ReactiveCommand.Create(OpenFolderPresetInExplorer);
 
+        CheckUpdatesButtonClick = ReactiveCommand.Create(CheckUpdates);
+        AboutButtonClick = ReactiveCommand.Create(About);
+
         RefreshPresetButtonClick = ReactiveCommand.Create(RefreshPreset);
 
         QuitButtonClick = ReactiveCommand.Create(Quit);
@@ -52,7 +54,7 @@ public class MainWindowViewModel : ViewModelBase
         Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1
             ? _configService.Config.Main.Theme
             : 0);
-        Title = "Select Preset - " + AppName;
+        Title = "Select Preset - " + WindowManager.AppName;
 
         RefreshPresets();
 
@@ -60,7 +62,7 @@ public class MainWindowViewModel : ViewModelBase
         //PresetList.Add(new CameraPresetJsonObject("Пресет 1"));
         //PresetList.Add(new CameraPresetJsonObject("Пресет 2"));
         //PresetList.Add(new CameraPresetJsonObject("Пресет 3"));
-//
+
         //int count = 0;
         //KeyBindingService _keyService = VrcmServiceLocator.Get<KeyBindingService>();
         //_keyService.Register("Ctrl+Alt+X", () =>
@@ -68,14 +70,12 @@ public class MainWindowViewModel : ViewModelBase
         //    count++;
         //    Title = $"Ctrl+Alt+X Preset {count}";
         //});
-//
+
         //_keyService.Register("Ctrl+Alt+S", () => { Dispatcher.UIThread.Post(() =>
         //{
         //    
         //}); });
     }
-
-    public static string AppName => $"VRCM v{Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "unknown"}";
 
     public string Title
     {
@@ -107,20 +107,22 @@ public class MainWindowViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _selectedPresetBool, value);
     }
 
+    public ReactiveCommand<Unit, Unit> NewPresetButtonClick { get; } = null!;
+    public ReactiveCommand<Unit, Unit> EditNamePresetButtonClick { get; } = null!;
+    public ReactiveCommand<Unit, Unit> DeletePresetButtonClick { get; } = null!;
+    public ReactiveCommand<Unit, Unit> OpenFolderPresetInExplorerButtonClick { get; } = null!;
+    public ReactiveCommand<Unit, Unit> QuitButtonClick { get; } = null!;
+
     public ReactiveCommand<Unit, Unit> MainSettingsButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> ChangeThemeSettingsButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> WebSettingsButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> SerialSettingsButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> OscSettingsButtonClick { get; } = null!;
 
-    public ReactiveCommand<Unit, Unit> NewPresetButtonClick { get; } = null!;
-    public ReactiveCommand<Unit, Unit> EditNamePresetButtonClick { get; } = null!;
-    public ReactiveCommand<Unit, Unit> DeletePresetButtonClick { get; } = null!;
-    public ReactiveCommand<Unit, Unit> OpenFolderPresetInExplorerButtonClick { get; } = null!;
+    public ReactiveCommand<Unit, Unit> CheckUpdatesButtonClick { get; } = null!;
+    public ReactiveCommand<Unit, Unit> AboutButtonClick { get; } = null!;
 
     public ReactiveCommand<Unit, Unit> RefreshPresetButtonClick { get; } = null!;
-
-    public ReactiveCommand<Unit, Unit> QuitButtonClick { get; } = null!;
 
     public UserControl PresetContentControl
     {
@@ -134,9 +136,7 @@ public class MainWindowViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _presetOpenFolderInExplorerInExplorerToolTip, value);
     }
 
-
-    private void SelectedPresetChanged(CameraPresetJsonObject? selectedPresetNew,
-        CameraPresetJsonObject? selectedPresetOld)
+    private void SelectedPresetChanged(CameraPresetJsonObject? selectedPresetNew, CameraPresetJsonObject? selectedPresetOld)
     {
         //TODO Здесь нужно сохранить старый и проверить
 
@@ -148,7 +148,7 @@ public class MainWindowViewModel : ViewModelBase
 
         SelectedPresetBool = true;
 
-        Title = selectedPresetNew.Name + " - " + AppName;
+        Title = selectedPresetNew.Name + " - " + WindowManager.AppName;
         PresetOpenFolderInExplorerToolTip = "Open preset folder in Explorer\n" +
                                             _directoryAndFilesService.GetPresetFolderPath(selectedPresetNew.Id);
 
@@ -156,30 +156,6 @@ public class MainWindowViewModel : ViewModelBase
         {
             DataContext = new PresetViewModel(selectedPresetNew)
         };
-    }
-
-    private void NewPreset()
-    {
-    }
-
-    private void EditNamePreset()
-    {
-    }
-
-    private void OpenFolderPresetInExplorer()
-    {
-        if (SelectedPreset == null) return;
-
-        Process.Start(new ProcessStartInfo
-        {
-            FileName = _directoryAndFilesService.GetPresetFolderPath(SelectedPreset.Id),
-            UseShellExecute = true,
-            Verb = "open"
-        });
-    }
-
-    private void DeletePreset()
-    {
     }
 
     public void RefreshPresets()
@@ -210,14 +186,9 @@ public class MainWindowViewModel : ViewModelBase
         RefreshPresets();
     }
 
-    private void Quit()
-    {
-        _windowService.CloseActiveWindow();
-    }
 
     #region Private
 
-    private readonly IWindowService _windowService = null!;
     private readonly ConfigService _configService = null!;
     private readonly DirectoryAndFilesService _directoryAndFilesService = null!;
 
@@ -232,38 +203,78 @@ public class MainWindowViewModel : ViewModelBase
 
     #endregion
 
-    #region Settings
+    #region Menu
+
+    private async void NewPreset()
+    {
+        CreateNewPresetWindow window = new();
+        CreateNewPresetViewModel viewModel = new();
+        window.DataContext = viewModel;
+        string name = await WindowManager.ShowDialog<string>(window);
+    }
+
+    private async void EditNamePreset()
+    {
+        if (SelectedPreset == null) return;
+
+        EditNamePresetWindow window = new();
+        EditNamePresetViewModel viewModel = new();
+        window.DataContext = viewModel;
+        string name = await WindowManager.ShowDialog<string>(window);
+    }
+
+    private void DeletePreset()
+    {
+        if (SelectedPreset == null) return;
+    }
+
+    private void OpenFolderPresetInExplorer()
+    {
+        if (SelectedPreset == null) return;
+
+        Process.Start(new ProcessStartInfo
+        {
+            FileName = _directoryAndFilesService.GetPresetFolderPath(SelectedPreset.Id),
+            UseShellExecute = true,
+            Verb = "open"
+        });
+    }
+
+    private void Quit()
+    {
+        WindowManager.CloseActiveWindow();
+    }
 
     private void MainSettings()
     {
         Window window = new MainSettingsWindow();
-        MainSettingsViewModel viewModel = new(_windowService);
+        MainSettingsViewModel viewModel = new();
         window.DataContext = viewModel;
-        _windowService.ShowDialog(window);
+        WindowManager.ShowDialog(window);
     }
 
     private void WebSettings()
     {
         Window window = new WebServerSettingsWindow();
-        WebServerSettingsViewModel viewModel = new(_windowService);
+        WebServerSettingsViewModel viewModel = new();
         window.DataContext = viewModel;
-        _windowService.ShowDialog(window);
+        WindowManager.ShowDialog(window);
     }
 
     private void SerialSettings()
     {
         Window window = new SerialServerSettingWindow();
-        SerialSettingsViewModel viewModel = new(_windowService);
+        SerialSettingsViewModel viewModel = new();
         window.DataContext = viewModel;
-        _windowService.ShowDialog(window);
+        WindowManager.ShowDialog(window);
     }
 
     private void OscSettings()
     {
         Window window = new OscServerSettingsWindow();
-        OscSettingsViewModel viewModel = new(_windowService);
+        OscSettingsViewModel viewModel = new();
         window.DataContext = viewModel;
-        _windowService.ShowDialog(window);
+        WindowManager.ShowDialog(window);
     }
 
     private void ToggleTheme()
@@ -272,6 +283,22 @@ public class MainWindowViewModel : ViewModelBase
         PlatformThemeVariant platformTheme = (PlatformThemeVariant)Theme!;
         _configService.Config.Main.Theme = (int)platformTheme;
         _configService.Save();
+    }
+
+    private void CheckUpdates()
+    {
+        Window window = new UpdateWindow();
+        UpdateViewModel viewModel = new();
+        window.DataContext = viewModel;
+        WindowManager.ShowDialog(window);
+    }
+
+    private void About()
+    {
+        Window window = new AboutWindow();
+        AboutViewModel viewModel = new();
+        window.DataContext = viewModel;
+        WindowManager.ShowDialog(window);
     }
 
     #endregion Settings

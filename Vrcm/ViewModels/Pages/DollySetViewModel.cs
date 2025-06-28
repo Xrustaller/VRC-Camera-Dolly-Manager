@@ -1,3 +1,4 @@
+using Avalonia.Controls;
 using Vrcm.Services;
 using Vrcm.Services.Base;
 using Vrcm.ViewModels.Base;
@@ -8,6 +9,8 @@ public class DollySetViewModel : ViewModelBase
 {
     public DollySetViewModel()
     {
+        if (Design.IsDesignMode)
+            return;
     }
 
     public DollySetViewModel(MainWindowViewModel mainWindowViewModel, PresetViewModel presetViewModel)

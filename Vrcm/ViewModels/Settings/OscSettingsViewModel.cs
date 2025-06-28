@@ -1,9 +1,9 @@
+using Avalonia.Controls;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using ReactiveUI;
 using Vrcm.Services;
 using Vrcm.Services.Base;
-using Vrcm.Services.WindowServices;
 using Vrcm.ViewModels.Base;
 
 namespace Vrcm.ViewModels.Settings;
@@ -12,11 +12,8 @@ public class OscSettingsViewModel : ViewModelBase
 {
     public OscSettingsViewModel()
     {
-    }
-
-    public OscSettingsViewModel(IWindowService windowService)
-    {
-        _windowService = windowService;
+        if (Design.IsDesignMode)
+            return;
 
         _configService = VrcmServiceLocator.Get<ConfigService>();
         Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1
@@ -39,7 +36,6 @@ public class OscSettingsViewModel : ViewModelBase
     #region Private
 
     private readonly ConfigService _configService = null!;
-    private readonly IWindowService _windowService = null!;
 
     private InfoViewModel _info = null!;
     private ThemeVariant _theme = ThemeVariant.Default;

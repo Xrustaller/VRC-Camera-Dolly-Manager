@@ -1,14 +1,12 @@
 using System.Collections.ObjectModel;
 using System.IO.Ports;
 using System.Reactive;
-using System.Windows.Input;
+using Avalonia.Controls;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using ReactiveUI;
 using Vrcm.Services;
 using Vrcm.Services.Base;
-using Vrcm.Services.WindowServices;
-using Vrcm.Utility;
 using Vrcm.ViewModels.Base;
 
 namespace Vrcm.ViewModels.Settings;
@@ -17,10 +15,9 @@ public class SerialSettingsViewModel : ViewModelBase
 {
     public SerialSettingsViewModel()
     {
-    }
+        if (Design.IsDesignMode)
+            return;
 
-    public SerialSettingsViewModel(IWindowService windowService)
-    {
         RefreshButton = ReactiveCommand.Create(Refresh);
 
         _configService = VrcmServiceLocator.Get<ConfigService>();

@@ -1,28 +1,26 @@
+using System;
 using System.Reactive;
-using System.Windows.Input;
+using Avalonia.Controls;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using ReactiveUI;
 using Vrcm.Services;
 using Vrcm.Services.Base;
-using Vrcm.Utility;
 using Vrcm.ViewModels.Base;
 
 namespace Vrcm.ViewModels.File;
 
-public class EditNamePresetViewModel : ViewModelBase
+public class EditNamePresetViewModel : ViewModelBase, IDialogViewModel<string>
 {
     public EditNamePresetViewModel()
     {
-    }
+        if (Design.IsDesignMode)
+            return;
 
-    public EditNamePresetViewModel(MainWindowViewModel mainWindowViewModel)
-    {
-        _mainWindowViewModel = mainWindowViewModel;
         _configService = VrcmServiceLocator.Get<ConfigService>();
-        
+
         SaveButtonClick = ReactiveCommand.Create(Save);
-        
+
         Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1
             ? _configService.Config.Main.Theme
             : 0);
@@ -42,14 +40,15 @@ public class EditNamePresetViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _presetName, value);
     }
 
+    public event Action<string?>? RequestClose;
+
     private void Save()
     {
-        
+        RequestClose?.Invoke(PresetName);
     }
 
     #region Private
 
-    private readonly MainWindowViewModel _mainWindowViewModel = null!;
     private readonly ConfigService _configService = null!;
     private ThemeVariant _theme = ThemeVariant.Default;
     private string _presetName = null!;

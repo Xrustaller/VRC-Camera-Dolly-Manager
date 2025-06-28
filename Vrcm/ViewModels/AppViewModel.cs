@@ -1,9 +1,8 @@
 using System.Reactive;
-using System.Windows.Input;
+using Avalonia.Controls;
 using ReactiveUI;
 using Vrcm.Services;
 using Vrcm.Services.Base;
-using Vrcm.Services.WindowServices;
 using Vrcm.Utility;
 using Vrcm.ViewModels.Base;
 
@@ -11,13 +10,17 @@ namespace Vrcm.ViewModels;
 
 public class AppViewModel : ViewModelBase
 {
+    #region Private
+
+    private readonly ConfigService _configService = null!;
+
+    #endregion
+
     public AppViewModel()
     {
-    }
+        if (Design.IsDesignMode)
+            return;
 
-    public AppViewModel(WindowService windowService)
-    {
-        _windowService = windowService;
         _configService = VrcmServiceLocator.Get<ConfigService>();
         TrayClick = ReactiveCommand.Create(OpenMainWindow);
         QuitButton = ReactiveCommand.Create(Quit);
@@ -32,13 +35,6 @@ public class AppViewModel : ViewModelBase
 
     private void Quit()
     {
-        _windowService.CloseActiveWindow();
+        WindowManager.CloseActiveWindow();
     }
-
-    #region Private
-
-    private readonly IWindowService _windowService = null!;
-    private readonly ConfigService _configService = null!;
-
-    #endregion
 }

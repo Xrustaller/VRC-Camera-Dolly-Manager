@@ -1,9 +1,9 @@
+using Avalonia.Controls;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using ReactiveUI;
 using Vrcm.Services;
 using Vrcm.Services.Base;
-using Vrcm.Services.WindowServices;
 using Vrcm.ViewModels.Base;
 
 namespace Vrcm.ViewModels.Settings;
@@ -12,14 +12,9 @@ public class WebServerSettingsViewModel : ViewModelBase
 {
     public WebServerSettingsViewModel()
     {
-        _windowService = null!;
-        _configService = null!;
-        _info = null!;
-    }
+        if (Design.IsDesignMode)
+            return;
 
-    public WebServerSettingsViewModel(IWindowService windowService)
-    {
-        _windowService = windowService;
         _configService = VrcmServiceLocator.Get<ConfigService>();
         Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1
             ? _configService.Config.Main.Theme
@@ -41,10 +36,9 @@ public class WebServerSettingsViewModel : ViewModelBase
 
     #region Private
 
-    private readonly IWindowService _windowService;
-    private readonly ConfigService _configService;
+    private readonly ConfigService _configService = null!;
 
-    private InfoViewModel _info;
+    private InfoViewModel _info = null!;
     private ThemeVariant _theme = ThemeVariant.Default;
 
     #endregion

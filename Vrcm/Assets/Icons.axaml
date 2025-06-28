@@ -38,4 +38,5 @@
             <Bitmap x:Key="SettingsIcon">/Assets/settings_white.png</Bitmap>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
+    <Bitmap x:Key="VrcmIcon">/Assets/icon_window.ico</Bitmap>
 </ResourceDictionary>

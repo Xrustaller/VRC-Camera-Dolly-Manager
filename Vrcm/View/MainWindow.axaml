@@ -61,6 +61,8 @@
                     </Interaction.Behaviors>
                 </MenuItem>
 
+                <Separator />
+
                 <MenuItem ToolTip.Tip="Delete current preset" IsEnabled="{Binding SelectedPresetBool}">
                     <MenuItem.Header>
                         <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
@@ -74,7 +76,9 @@
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
                 </MenuItem>
+
                 <Separator />
+
                 <MenuItem ToolTip.Tip="Oddly enough, this is the button to exit the application">
                     <MenuItem.Header>
                         <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
@@ -171,7 +175,7 @@
                     </MenuItem.Header>
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="Click">
-                            <InvokeCommandAction Command="{Binding CheckUpdatesButton}" />
+                            <InvokeCommandAction Command="{Binding CheckUpdatesButtonClick}" />
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
                 </MenuItem>
@@ -185,7 +189,7 @@
                     </MenuItem.Header>
                     <Interaction.Behaviors>
                         <EventTriggerBehavior EventName="Click">
-                            <InvokeCommandAction Command="{Binding AboutButton}" />
+                            <InvokeCommandAction Command="{Binding AboutButtonClick}" />
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
                 </MenuItem>
