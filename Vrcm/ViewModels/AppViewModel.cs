@@ -1,4 +1,6 @@
+using System.Reactive;
 using System.Windows.Input;
+using ReactiveUI;
 using Vrcm.Services;
 using Vrcm.Services.Base;
 using Vrcm.Services.WindowServices;
@@ -17,27 +19,26 @@ public class AppViewModel : ViewModelBase
     {
         _windowService = windowService;
         _configService = VrcmServiceLocator.Get<ConfigService>();
-        TrayClick = new DelegateCommand(OpenMainWindow);
-        QuitButton = new DelegateCommand(Quit);
+        TrayClick = ReactiveCommand.Create(OpenMainWindow);
+        QuitButton = ReactiveCommand.Create(Quit);
     }
 
-    public ICommand TrayClick { get; }
-    public ICommand QuitButton { get; }
+    public ReactiveCommand<Unit, Unit> TrayClick { get; } = null!;
+    public ReactiveCommand<Unit, Unit> QuitButton { get; } = null!;
 
-    private void OpenMainWindow(object obj)
+    private void OpenMainWindow()
     {
     }
 
-    private void Quit(object obj)
+    private void Quit()
     {
         _windowService.CloseActiveWindow();
     }
 
     #region Private
 
-    private readonly IWindowService _windowService;
-
-    private readonly ConfigService _configService;
+    private readonly IWindowService _windowService = null!;
+    private readonly ConfigService _configService = null!;
 
     #endregion
 }

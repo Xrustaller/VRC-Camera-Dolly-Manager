@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.IO.Ports;
+using System.Reactive;
 using System.Windows.Input;
 using Avalonia.Platform;
 using Avalonia.Styling;
@@ -16,19 +17,16 @@ public class SerialSettingsViewModel : ViewModelBase
 {
     public SerialSettingsViewModel()
     {
-        _configService = null!;
-        RefreshButton = null!;
     }
 
     public SerialSettingsViewModel(IWindowService windowService)
     {
-        RefreshButton = new DelegateCommand(Refresh);
+        RefreshButton = ReactiveCommand.Create(Refresh);
 
         _configService = VrcmServiceLocator.Get<ConfigService>();
         Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1
             ? _configService.Config.Main.Theme
             : 0);
-
         Init();
     }
 
@@ -61,25 +59,26 @@ public class SerialSettingsViewModel : ViewModelBase
         }
     }
 
-    public ICommand RefreshButton { get; }
+    public ReactiveCommand<Unit, Unit> RefreshButton { get; } = null!;
 
     private void Init()
     {
         foreach (int baudRate in _serialBaudRateListDefault) SerialBaudRateList.Add(baudRate);
-        if (!SerialBaudRateList.Contains(_configService.Config.Serial.BaudRate))
-            SerialBaudRateList.Add(_configService.Config.Serial.BaudRate);
-        SerialBaudRateSelectedItem = _configService.Config.Serial.BaudRate;
+        if (!SerialBaudRateList.Contains(_configService.Config.SerialServer.BaudRate))
+            SerialBaudRateList.Add(_configService.Config.SerialServer.BaudRate);
+        SerialBaudRateSelectedItem = _configService.Config.SerialServer.BaudRate;
         Refresh();
     }
 
-    private void Refresh(object obj = null!)
+    private void Refresh()
     {
         SerialList.Clear();
 
         foreach (string item in SerialPort.GetPortNames()) SerialList.Add(item);
 
-        if (!string.IsNullOrWhiteSpace(_configService.Config.Serial.Port) &&
-            !SerialList.Contains(_configService.Config.Serial.Port)) SerialList.Add(_configService.Config.Serial.Port);
+        if (!string.IsNullOrWhiteSpace(_configService.Config.SerialServer.Port) &&
+            !SerialList.Contains(_configService.Config.SerialServer.Port))
+            SerialList.Add(_configService.Config.SerialServer.Port);
 
         if (SerialList.Count < 1)
         {
@@ -92,7 +91,7 @@ public class SerialSettingsViewModel : ViewModelBase
         }
         else
         {
-            SerialSelectedItem = _configService.Config.Serial.Port;
+            SerialSelectedItem = _configService.Config.SerialServer.Port;
         }
     }
 
@@ -100,16 +99,16 @@ public class SerialSettingsViewModel : ViewModelBase
     {
         bool needSave = false;
 
-        if (_configService.Config.Serial.BaudRate != SerialBaudRateSelectedItem &&
+        if (_configService.Config.SerialServer.BaudRate != SerialBaudRateSelectedItem &&
             !string.IsNullOrWhiteSpace(SerialSelectedItem) && SerialSelectedItem != "Not found serial port")
         {
-            _configService.Config.Serial.BaudRate = SerialBaudRateSelectedItem;
+            _configService.Config.SerialServer.BaudRate = SerialBaudRateSelectedItem;
             needSave = true;
         }
 
-        if (_configService.Config.Serial.Port != SerialSelectedItem)
+        if (_configService.Config.SerialServer.Port != SerialSelectedItem)
         {
-            _configService.Config.Serial.Port = SerialSelectedItem;
+            _configService.Config.SerialServer.Port = SerialSelectedItem;
             needSave = true;
         }
 
@@ -120,7 +119,7 @@ public class SerialSettingsViewModel : ViewModelBase
 
     private readonly int[] _serialBaudRateListDefault = [1200, 4800, 9600, 19200, 38400, 57600, 115200];
 
-    private readonly ConfigService _configService;
+    private readonly ConfigService _configService = null!;
 
     private ThemeVariant _theme = ThemeVariant.Default;
     private string _serialSelectedItem = string.Empty;

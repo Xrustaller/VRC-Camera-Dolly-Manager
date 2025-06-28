@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:Vrcm.ViewModels.File"
+        mc:Ignorable="d" x:Class="Vrcm.View.File.CreateNewPresetWindow"
+        WindowStartupLocation="CenterOwner" CanResize="False" Width="480" SizeToContent="Height"
+        RequestedThemeVariant="{Binding Theme}" Title="Create New Preset">
+    <Window.DataContext>
+        <viewModels:CreateNewPresetViewModel />
+    </Window.DataContext>
+    <StackPanel Margin="24 12 24 24" Spacing="24">
+        <StackPanel Spacing="12">
+            <StackPanel Spacing="6">
+                <TextBlock HorizontalAlignment="Left">Name</TextBlock>
+                <TextBox Watermark="Preset on the best friend map" HorizontalAlignment="Stretch"
+                         Text="{Binding PresetName}" />
+            </StackPanel>
+        </StackPanel>
+        <Grid HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button Width="72">
+                <TextBlock HorizontalAlignment="Center">Create</TextBlock>
+                <Interaction.Behaviors>
+                    <EventTriggerBehavior EventName="Click">
+                        <InvokeCommandAction Command="{Binding CreateButtonClick}" />
+                    </EventTriggerBehavior>
+                </Interaction.Behaviors>
+            </Button>
+        </Grid>
+    </StackPanel>
+</Window>

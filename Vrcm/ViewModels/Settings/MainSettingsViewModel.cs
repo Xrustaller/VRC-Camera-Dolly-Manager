@@ -1,3 +1,4 @@
+using System.Reactive;
 using System.Windows.Input;
 using Avalonia.Platform;
 using Avalonia.Styling;
@@ -18,7 +19,7 @@ public class MainSettingsViewModel : ViewModelBase
 
     public MainSettingsViewModel(IWindowService windowService)
     {
-        CloseClick = new DelegateCommand(Close);
+        CloseClick = ReactiveCommand.Create(Close);
 
         _configService = VrcmServiceLocator.Get<ConfigService>();
         Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1
@@ -38,18 +39,18 @@ public class MainSettingsViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _theme, value);
     }
 
-    public ICommand SaveClick { get; }
-    public ICommand CloseClick { get; }
+    public ReactiveCommand<Unit, Unit> SaveClick { get; } = null!;
+    public ReactiveCommand<Unit, Unit> CloseClick { get; } = null!;
 
-    private void Close(object obj)
+    private void Close()
     {
     }
 
     #region Private
 
-    private readonly ConfigService _configService;
+    private readonly ConfigService _configService = null!;
 
-    private InfoViewModel _info;
+    private InfoViewModel _info = null!;
     private ThemeVariant _theme = ThemeVariant.Default;
 
     #endregion

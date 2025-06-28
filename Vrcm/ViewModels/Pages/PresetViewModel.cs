@@ -6,7 +6,7 @@ using Vrcm.Models;
 using Vrcm.View.Pages;
 using Vrcm.ViewModels.Base;
 
-namespace Vrcm.ViewModels;
+namespace Vrcm.ViewModels.Pages;
 
 public class PresetViewModel : ViewModelBase
 {
@@ -19,14 +19,14 @@ public class PresetViewModel : ViewModelBase
         CameraDollyList.Add(new DollySetJsonObject
         {
             Name = "Камера 1", Enabled = true, Id = Guid.NewGuid(), KeyboardEnabled = true,
-            Key = new KeyBindJsonObject("X", ["Ctrl", "Alt"])
+            Key = "X+Ctrl+Alt"
         });
         CameraDollyList.Add(new DollySetJsonObject { Name = "Камера 2", Enabled = false, Id = Guid.NewGuid() });
         CameraDollyList.Add(new DollySetJsonObject { Name = "Камера 3", Enabled = false, Id = Guid.NewGuid() });
         CameraDollyList.Add(new DollySetJsonObject
         {
             Name = "Камера 4", Enabled = true, Id = Guid.NewGuid(), KeyboardEnabled = true,
-            Key = new KeyBindJsonObject("Num0")
+            Key = "Num0"
         });
     }
 
@@ -58,8 +58,8 @@ public class PresetViewModel : ViewModelBase
 
     #region Private
 
-    public readonly MainWindowViewModel MainWindowViewModel;
-    private UserControl _dollyContentControl;
+    public readonly MainWindowViewModel MainWindowViewModel = null!;
+    private UserControl _dollyContentControl = null!;
     private DollySetJsonObject? _cameraDollySelected;
 
     #endregion

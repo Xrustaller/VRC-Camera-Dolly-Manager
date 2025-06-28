@@ -17,6 +17,7 @@
             <Bitmap x:Key="WebIcon">/Assets/web_black.png</Bitmap>
             <Bitmap x:Key="ExchangeIcon">/Assets/exchange_black.png</Bitmap>
             <Bitmap x:Key="ThemeIcon">/Assets/theme_black.png</Bitmap>
+            <Bitmap x:Key="SettingsIcon">/Assets/settings_black.png</Bitmap>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
             <Bitmap x:Key="SaveIcon">/Assets/save_white.png</Bitmap>
@@ -34,6 +35,7 @@
             <Bitmap x:Key="WebIcon">/Assets/web_white.png</Bitmap>
             <Bitmap x:Key="ExchangeIcon">/Assets/exchange_white.png</Bitmap>
             <Bitmap x:Key="ThemeIcon">/Assets/theme_white.png</Bitmap>
+            <Bitmap x:Key="SettingsIcon">/Assets/settings_white.png</Bitmap>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

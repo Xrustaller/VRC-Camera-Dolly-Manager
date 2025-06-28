@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Vrcm.Utility;
 
 namespace Vrcm.Models;
 
@@ -19,5 +20,10 @@ public class CameraPresetJsonObject
 
     public Guid Id { get; set; } = Guid.Empty;
     public string Name { get; set; } = string.Empty;
-    public List<Guid> DollySets { get; set; } = [];
+    public List<DollySetJsonObject> DollySets { get; set; } = [];
+
+    public static CameraPresetJsonObject? Load(string filename)
+    {
+        return JsonProvider.ReadJson<CameraPresetJsonObject>(filename);
+    }
 }

@@ -1,4 +1,5 @@
 using System.IO;
+using Vrcm.Models;
 using Vrcm.Services.Base;
 using Vrcm.Utility;
 
@@ -29,8 +30,8 @@ public class ConfigService : VrcmServiceBase
 
     public override void Init()
     {
-        DirectoryService directoryService = VrcmServiceLocator.Get<DirectoryService>();
-        _settings = new JsonConfigurationProvider<SettingsJsonObject>(Path.Join(directoryService.MyDocumentPath,
+        DirectoryAndFilesService directoryAndFilesService = VrcmServiceLocator.Get<DirectoryAndFilesService>();
+        _settings = new JsonConfigurationProvider<SettingsJsonObject>(Path.Join(directoryAndFilesService.MyDocumentPath,
             "config.json"));
     }
 

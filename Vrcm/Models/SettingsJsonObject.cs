@@ -1,13 +1,16 @@
 ﻿using System;
+using Vrcm.Utility;
 
-namespace Vrcm.Utility;
+namespace Vrcm.Models;
 
 [Serializable]
 public class SettingsJsonObject : IJsonConfiguration<SettingsJsonObject>
 {
     public MainSettingsJsonObject Main { get; set; } = new();
     public VrcOscSettingsJsonObject VrcOsc { get; set; } = new();
-    public SerialSettingsJsonObject Serial { get; set; } = new();
+    public SerialServerSettingsJsonObject SerialServer { get; set; } = new();
+    public OscServerSettingsJsonObject OscServer { get; set; } = new();
+    public WebServerSettingsJsonObject WebServer { get; set; } = new();
 }
 
 [Serializable]
@@ -25,14 +28,23 @@ public class VrcOscSettingsJsonObject
 }
 
 [Serializable]
-public class SerialSettingsJsonObject
+public class SerialServerSettingsJsonObject
 {
+    public bool Enabled { get; set; } = false;
     public string Port { get; set; } = "";
     public int BaudRate { get; set; } = 9600;
 }
 
 [Serializable]
-public class OscIntegrationSettingsJsonObject
+public class OscServerSettingsJsonObject
 {
+    public bool Enabled { get; set; } = false;
     public string Url { get; set; } = "";
+    public string Port { get; set; } = "";
+}
+
+[Serializable]
+public class WebServerSettingsJsonObject
+{
+    public bool Enabled { get; set; } = false;
 }

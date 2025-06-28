@@ -38,10 +38,10 @@ public class OscSettingsViewModel : ViewModelBase
 
     #region Private
 
-    private readonly ConfigService _configService;
-    private readonly IWindowService _windowService;
+    private readonly ConfigService _configService = null!;
+    private readonly IWindowService _windowService = null!;
 
-    private InfoViewModel _info;
+    private InfoViewModel _info = null!;
     private ThemeVariant _theme = ThemeVariant.Default;
 
     #endregion

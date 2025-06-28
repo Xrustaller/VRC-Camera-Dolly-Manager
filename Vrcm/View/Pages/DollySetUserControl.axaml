@@ -2,11 +2,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:viewModels="clr-namespace:Vrcm.ViewModels"
+             xmlns:pages="clr-namespace:Vrcm.ViewModels.Pages"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
              x:Class="Vrcm.View.Pages.DollySetUserControl">
     <UserControl.DataContext>
-        <viewModels:DollySetViewModel />
+        <pages:DollySetViewModel />
     </UserControl.DataContext>
     <Grid RowDefinitions="Auto, 6, *">
         <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0, 0, 24, 0">
@@ -35,7 +35,6 @@
                         </Button>
                     </Grid>
                 </StackPanel>
-
                 <Separator />
                 <StackPanel Spacing="3">
                     <Grid ColumnDefinitions="*, Auto">
@@ -46,7 +45,7 @@
                     <TextBox Watermark="Drag and drop or paste" />
                 </StackPanel>
                 <Separator />
-                <StackPanel Spacing="3">
+                <StackPanel Spacing="3" IsEnabled="{Binding SerialIsEnabled}">
                     <Grid ColumnDefinitions="*, Auto">
                         <TextBlock Grid.Column="0">Serial Option</TextBlock>
                         <ToggleSwitch Grid.Column="1" />
@@ -55,7 +54,7 @@
                     <TextBox Watermark="Drag and drop or paste" />
                 </StackPanel>
                 <Separator />
-                <StackPanel Spacing="3">
+                <StackPanel Spacing="3" IsEnabled="{Binding OscIsEnabled}">
                     <Grid ColumnDefinitions="*, Auto">
                         <TextBlock Grid.Column="0">OSC Option</TextBlock>
                         <ToggleSwitch Grid.Column="1" />

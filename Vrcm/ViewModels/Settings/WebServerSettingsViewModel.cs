@@ -13,7 +13,7 @@ public class WebServerSettingsViewModel : ViewModelBase
     public WebServerSettingsViewModel()
     {
         _windowService = null!;
-        _configService =  null!;
+        _configService = null!;
         _info = null!;
     }
 

@@ -2,11 +2,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:viewModels="clr-namespace:Vrcm.ViewModels"
+             xmlns:pages="clr-namespace:Vrcm.ViewModels.Pages"
              mc:Ignorable="d" d:DesignWidth="854" d:DesignHeight="360"
              x:Class="Vrcm.View.Pages.PresetUserControl">
     <UserControl.DataContext>
-        <viewModels:PresetViewModel />
+        <pages:PresetViewModel />
     </UserControl.DataContext>
     <Grid ColumnDefinitions="*, *" ColumnSpacing="24" Margin="24, 0, 0, 24">
         <Grid Grid.Column="0" Grid.Row="0" RowDefinitions="*, Auto" RowSpacing="12">
@@ -16,8 +16,10 @@
                     <DataTemplate>
                         <Grid ColumnDefinitions="*, Auto, 12" ColumnSpacing="12" VerticalAlignment="Center">
                             <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{Binding Name}" />
-                            <TextBlock Grid.Column="1" FontSize="10" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding KeyBind}" />
-                            <Ellipse Grid.Column="2" Width="12" VerticalAlignment="Center" Height="12" Fill="{Binding EnabledColor}" />
+                            <TextBlock Grid.Column="1" FontSize="10" VerticalAlignment="Center" TextAlignment="Center"
+                                       Text="{Binding KeyBind}" />
+                            <Ellipse Grid.Column="2" Width="12" VerticalAlignment="Center" Height="12"
+                                     Fill="{Binding EnabledColor}" />
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
