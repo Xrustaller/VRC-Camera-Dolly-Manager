@@ -37,7 +37,18 @@ public static class WindowManager
         return await dialog.ShowDialog<TResult>(lifetime.MainWindow ?? throw new NullReferenceException("Window dialog is null"));
     }
 
-    public static async Task ShowPopupDialogError(string title, string text, Exception exception) => await ShowPopupDialogError(title, text + "\n\n" + exception);
-    public static async Task<MsgButtonResultEnum> ShowPopupDialogError(string title, string text) => await MsgManager.GetMsgStandard(title, text, MsgButtonEnum.Ok, MsgIconEnum.Error);
-    public static async Task<MsgButtonResultEnum> ShowPopupDialogQuestions(string title, string text) => await MsgManager.GetMsgStandard(title, text, MsgButtonEnum.YesNo, MsgIconEnum.Question, WindowStartupLocation.CenterOwner);
+    public static async Task ShowPopupDialogError(string title, string text, Exception exception)
+    {
+        await ShowPopupDialogError(title, text + "\n\n" + exception);
+    }
+
+    public static async Task<MsgButtonResultEnum> ShowPopupDialogError(string title, string text)
+    {
+        return await MsgManager.GetMsgStandard(title, text, MsgButtonEnum.Ok, MsgIconEnum.Error);
+    }
+
+    public static async Task<MsgButtonResultEnum> ShowPopupDialogQuestions(string title, string text)
+    {
+        return await MsgManager.GetMsgStandard(title, text, MsgButtonEnum.YesNo, MsgIconEnum.Question);
+    }
 }

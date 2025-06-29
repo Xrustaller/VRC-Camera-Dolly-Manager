@@ -4,7 +4,7 @@ using Vrcm.Utility;
 namespace Vrcm.Models;
 
 [Serializable]
-public class SettingsJsonObject : IJsonConfiguration<SettingsJsonObject>
+public class SettingsObject : IJsonConfiguration<SettingsObject>
 {
     public MainSettingsJsonObject Main { get; set; } = new();
     public VrcOscSettingsJsonObject VrcOsc { get; set; } = new();

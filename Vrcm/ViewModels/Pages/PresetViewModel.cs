@@ -16,25 +16,25 @@ public class PresetViewModel : ViewModelBase
             return;
     }
 
-    public PresetViewModel(CameraPresetJsonObject preset)
+    public PresetViewModel(CameraPresetObject preset)
     {
-        CameraDollyList.Add(new DollySetJsonObject
+        CameraDollyList.Add(new DollySetObject
         {
             Name = "Камера 1", Enabled = true, Id = Guid.NewGuid(), KeyboardEnabled = true,
             Key = "X+Ctrl+Alt"
         });
-        CameraDollyList.Add(new DollySetJsonObject { Name = "Камера 2", Enabled = false, Id = Guid.NewGuid() });
-        CameraDollyList.Add(new DollySetJsonObject { Name = "Камера 3", Enabled = false, Id = Guid.NewGuid() });
-        CameraDollyList.Add(new DollySetJsonObject
+        CameraDollyList.Add(new DollySetObject { Name = "Камера 2", Enabled = false, Id = Guid.NewGuid() });
+        CameraDollyList.Add(new DollySetObject { Name = "Камера 3", Enabled = false, Id = Guid.NewGuid() });
+        CameraDollyList.Add(new DollySetObject
         {
             Name = "Камера 4", Enabled = true, Id = Guid.NewGuid(), KeyboardEnabled = true,
             Key = "Num0"
         });
     }
 
-    public ObservableCollection<DollySetJsonObject> CameraDollyList { get; set; } = [];
+    public ObservableCollection<DollySetObject> CameraDollyList { get; set; } = [];
 
-    public DollySetJsonObject? CameraDollySelected
+    public DollySetObject? CameraDollySelected
     {
         get => _cameraDollySelected;
         set
@@ -50,7 +50,7 @@ public class PresetViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _dollyContentControl, value);
     }
 
-    private void CameraDollyChanged(DollySetJsonObject? value, DollySetJsonObject? cameraDollySelected)
+    private void CameraDollyChanged(DollySetObject? value, DollySetObject? cameraDollySelected)
     {
         DollyContentControl = new DollySetUserControl
         {
@@ -62,7 +62,7 @@ public class PresetViewModel : ViewModelBase
 
     public readonly MainWindowViewModel MainWindowViewModel = null!;
     private UserControl _dollyContentControl = null!;
-    private DollySetJsonObject? _cameraDollySelected;
+    private DollySetObject? _cameraDollySelected;
 
     #endregion
 }

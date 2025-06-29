@@ -22,12 +22,8 @@ public class KeyBindingService : VrcmServiceBase
     public override void Init()
     {
         _subscription = new CompositeDisposable(
-            _hook.KeyPressed
-                .Where(e => e.Data.KeyCode != KeyCode.VcUndefined)
-                .Subscribe(OnKeyPressed),
-            _hook.KeyReleased
-                .Where(e => e.Data.KeyCode != KeyCode.VcUndefined)
-                .Subscribe(OnKeyReleased)
+            _hook.KeyPressed.Where(e => e.Data.KeyCode != KeyCode.VcUndefined).Subscribe(OnKeyPressed),
+            _hook.KeyReleased.Where(e => e.Data.KeyCode != KeyCode.VcUndefined).Subscribe(OnKeyReleased)
         );
 
         _ = Task.Run(async () =>
@@ -49,8 +45,7 @@ public class KeyBindingService : VrcmServiceBase
 
         lock (_hotkeys)
         {
-            foreach (Hotkey hk in _hotkeys.Where(hk => hk.IsMatch(_currentModifiers, e.Data.KeyCode) && !hk.IsDown)
-                         .ToList())
+            foreach (Hotkey hk in _hotkeys.Where(hk => hk.IsMatch(_currentModifiers, e.Data.KeyCode) && !hk.IsDown).ToList())
             {
                 hk.IsDown = true;
                 hk.Action?.Invoke();
@@ -102,10 +97,8 @@ public class KeyBindingService : VrcmServiceBase
         Hotkey parsed = Hotkey.Parse(hotkeyString);
         lock (_hotkeys)
         {
-            Hotkey? item = _hotkeys.FirstOrDefault(hk =>
-                hk.MainKey == parsed.MainKey && hk.Modifiers.SetEquals(parsed.Modifiers));
+            Hotkey? item = _hotkeys.FirstOrDefault(hk => hk.MainKey == parsed.MainKey && hk.Modifiers.SetEquals(parsed.Modifiers));
             if (item == null) return;
-
             _hotkeys.Remove(item);
         }
     }
@@ -123,16 +116,14 @@ public class KeyBindingService : VrcmServiceBase
 
     private class Hotkey
     {
-        public HashSet<KeyCode> Modifiers { get; set; } = new();
+        public HashSet<KeyCode> Modifiers { get; set; } = [];
         public KeyCode MainKey { get; set; }
         public Action? Action { get; set; }
         public bool IsDown { get; set; }
 
         public bool IsMatch(HashSet<KeyCode> currentMods, KeyCode key)
         {
-            return key == MainKey &&
-                   Modifiers.All(currentMods.Contains) &&
-                   Modifiers.Count == currentMods.Count;
+            return key == MainKey && Modifiers.All(currentMods.Contains) && Modifiers.Count == currentMods.Count;
         }
 
         public override string ToString()

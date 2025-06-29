@@ -8,9 +8,9 @@ namespace Vrcm.Services;
 [VrcmService("config")]
 public class ConfigService : VrcmServiceBase
 {
-    private JsonConfigurationProvider<SettingsJsonObject> _settings = null!;
+    private JsonConfigurationProvider<SettingsObject> _settings = null!;
 
-    public SettingsJsonObject Config
+    public SettingsObject Config
     {
         get
         {
@@ -31,7 +31,7 @@ public class ConfigService : VrcmServiceBase
     public override void Init()
     {
         DirectoryAndFilesService directoryAndFilesService = VrcmServiceLocator.Get<DirectoryAndFilesService>();
-        _settings = new JsonConfigurationProvider<SettingsJsonObject>(Path.Join(directoryAndFilesService.MyDocumentPath,
+        _settings = new JsonConfigurationProvider<SettingsObject>(Path.Join(directoryAndFilesService.MyDocumentPath,
             "config.json"));
     }
 

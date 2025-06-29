@@ -12,9 +12,11 @@ public static class MsgManager
         string message,
         MsgButtonEnum buttons = MsgButtonEnum.Ok,
         MsgIconEnum icon = MsgIconEnum.Info,
-        WindowStartupLocation windowStartupLocation = WindowStartupLocation.CenterOwner) => 
-        await GetMsgStandard(new MsgParams(title, message, buttons, icon, windowStartupLocation));
-    
+        WindowStartupLocation windowStartupLocation = WindowStartupLocation.CenterOwner)
+    {
+        return await GetMsgStandard(new MsgParams(title, message, buttons, icon, windowStartupLocation));
+    }
+
     public static async Task<MsgButtonResultEnum> GetMsgStandard(MsgParams msgParams)
     {
         MsgViewModel viewModel = new(msgParams);

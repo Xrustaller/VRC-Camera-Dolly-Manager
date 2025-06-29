@@ -49,7 +49,7 @@ public class MainWindowViewModel : ViewModelBase
         CheckUpdatesButtonClick = ReactiveCommand.Create(CheckUpdates);
         AboutButtonClick = ReactiveCommand.Create(About);
 
-        RefreshPresetButtonClick = ReactiveCommand.Create(RefreshPreset);
+        RefreshPresetButtonClick = ReactiveCommand.Create(RefreshPresets);
 
         QuitButtonClick = ReactiveCommand.Create(Quit);
 
@@ -57,9 +57,9 @@ public class MainWindowViewModel : ViewModelBase
         Title = "Select Preset - " + WindowManager.AppName;
 
         RefreshPresets();
-        //PresetList.Add(new CameraPresetJsonObject("Пресет 1"));
-        //PresetList.Add(new CameraPresetJsonObject("Пресет 2"));
-        //PresetList.Add(new CameraPresetJsonObject("Пресет 3"));
+        //PresetList.Add(new CameraPresetObject("Пресет 1"));
+        //PresetList.Add(new CameraPresetObject("Пресет 2"));
+        //PresetList.Add(new CameraPresetObject("Пресет 3"));
 
         //int count = 0;
         //KeyBindingService _keyService = VrcmServiceLocator.Get<KeyBindingService>();
@@ -87,9 +87,9 @@ public class MainWindowViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _theme, value);
     }
 
-    public ObservableCollection<CameraPresetJsonObject> PresetList { get; set; } = [];
+    public ObservableCollection<CameraPresetObject> PresetList { get; set; } = [];
 
-    public CameraPresetJsonObject? SelectedPreset
+    public CameraPresetObject? SelectedPreset
     {
         get => _selectedPreset;
         set
@@ -134,13 +134,15 @@ public class MainWindowViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _presetOpenFolderInExplorerInExplorerToolTip, value);
     }
 
-    private void SelectedPresetChanged(CameraPresetJsonObject? selectedPresetNew, CameraPresetJsonObject? selectedPresetOld)
+    private void SelectedPresetChanged(CameraPresetObject? selectedPresetNew, CameraPresetObject? selectedPresetOld)
     {
         //TODO Здесь нужно сохранить старый и проверить
 
         if (selectedPresetNew == null)
         {
             SelectedPresetBool = false;
+            Title = "Select Preset - " + WindowManager.AppName;
+            PresetContentControl = null;
             return;
         }
 
@@ -155,7 +157,7 @@ public class MainWindowViewModel : ViewModelBase
         };
     }
 
-    public void RefreshPresets()
+    private async void RefreshPresets()
     {
         Guid? selectedPresetId = SelectedPreset?.Id;
         PresetList.Clear();
@@ -163,27 +165,18 @@ public class MainWindowViewModel : ViewModelBase
         List<string> parseErrors = [];
         foreach (string presetPath in _directoryAndFilesService.Presets)
         {
-            CameraPresetJsonObject? presetJson = CameraPresetJsonObject.Load(presetPath);
+            CameraPresetObject? presetJson = CameraPresetObject.Load(presetPath);
             if (presetJson != null)
                 PresetList.Add(presetJson);
             else
                 parseErrors.Add($"The preset file was parsed incorrectly. Check {presetPath} for errors.");
         }
 
-        if (parseErrors.Any())
-        {
-            //TODO Выводить сообщение об ошибках парсинга
-        }
+        if (parseErrors.Any()) await WindowManager.ShowPopupDialogError("Error deleting preset", "An error occurred while deleting the preset. Please send the error log to the developer.");
 
-        if (selectedPresetId is not null) 
+        if (selectedPresetId is not null)
             SelectedPreset = PresetList.FirstOrDefault(p => p.Id == selectedPresetId);
     }
-
-    public void RefreshPreset()
-    {
-        RefreshPresets();
-    }
-
 
     #region Private
 
@@ -192,7 +185,7 @@ public class MainWindowViewModel : ViewModelBase
 
     private string _title = "";
     private ThemeVariant _theme = ThemeVariant.Default;
-    private CameraPresetJsonObject? _selectedPreset;
+    private CameraPresetObject? _selectedPreset;
     private bool _selectedPresetBool;
 
     private UserControl? _presetContentControl;
@@ -211,9 +204,9 @@ public class MainWindowViewModel : ViewModelBase
             CreateNewPresetViewModel viewModel = new();
             window.DataContext = viewModel;
             string name = await WindowManager.ShowDialog<string>(window);
-            Guid presetId = _directoryAndFilesService.CreatePreset(name);
+            CameraPresetObject preset = CameraPresetObject.CreateAndSave(_directoryAndFilesService.PresetsFolderPath, name);
             RefreshPresets();
-            SelectedPreset = PresetList.FirstOrDefault(p => p.Id == presetId);
+            SelectedPreset = PresetList.FirstOrDefault(p => p.Id == preset?.Id);
         }
         catch (Exception e)
         {
@@ -227,7 +220,7 @@ public class MainWindowViewModel : ViewModelBase
         try
         {
             if (SelectedPreset == null) return;
-            CameraPresetJsonObject preset = SelectedPreset;
+            CameraPresetObject preset = SelectedPreset;
             EditNamePresetWindow window = new();
             EditNamePresetViewModel viewModel = new()
             {
@@ -237,7 +230,7 @@ public class MainWindowViewModel : ViewModelBase
             string name = await WindowManager.ShowDialog<string>(window);
             if (string.IsNullOrEmpty(name)) return;
             preset.Name = name;
-            _directoryAndFilesService.SavePreset(preset);
+            preset.Save(_directoryAndFilesService.PresetsFolderPath);
             RefreshPresets();
         }
         catch (Exception e)
@@ -252,10 +245,10 @@ public class MainWindowViewModel : ViewModelBase
         try
         {
             if (SelectedPreset == null) return;
-            CameraPresetJsonObject preset = SelectedPreset;
+            CameraPresetObject preset = SelectedPreset;
             MsgButtonResultEnum buttonResult = await WindowManager.ShowPopupDialogQuestions("Delete preset", "Are you sure you want to delete this preset?\n" + preset.Name);
             if (buttonResult != MsgButtonResultEnum.Yes) return;
-            _directoryAndFilesService.DeletePreset(preset.Id);
+            preset.Delete(_directoryAndFilesService.PresetsFolderPath);
             SelectedPreset = null;
             RefreshPresets();
         }
@@ -269,7 +262,7 @@ public class MainWindowViewModel : ViewModelBase
     private void OpenFolderPresetInExplorer()
     {
         if (SelectedPreset == null) return;
-        Process.Start(new ProcessStartInfo 
+        Process.Start(new ProcessStartInfo
         {
             FileName = _directoryAndFilesService.GetPresetFolderPath(SelectedPreset.Id),
             UseShellExecute = true,

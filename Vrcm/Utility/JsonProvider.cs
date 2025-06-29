@@ -6,7 +6,7 @@ namespace Vrcm.Utility;
 
 public static class JsonProvider
 {
-    public readonly static JsonSerializerOptions JsonOptions = new()
+    public static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNameCaseInsensitive = true,
         WriteIndented = true

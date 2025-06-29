@@ -5,7 +5,7 @@ using Avalonia.Media;
 namespace Vrcm.Models;
 
 [Serializable]
-public class DollySetJsonObject
+public class DollySetObject
 {
     public Guid Id { get; set; } = Guid.Empty;
     public bool Enabled { get; set; } = false;

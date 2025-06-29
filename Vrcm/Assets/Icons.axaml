@@ -39,7 +39,7 @@
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
     <Bitmap x:Key="VrcmIcon">/Assets/icon_window.ico</Bitmap>
-    
+
     <Bitmap x:Key="MsgError">/Assets/Msg/error.png</Bitmap>
     <Bitmap x:Key="MsgInfo">/Assets/Msg/info.png</Bitmap>
     <Bitmap x:Key="MsgQuestion">/Assets/Msg/question.png</Bitmap>

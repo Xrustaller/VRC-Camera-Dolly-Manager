@@ -7,5 +7,5 @@ public enum MsgIconEnum
     Info,
     Question,
     Success,
-    Warning,
+    Warning
 }

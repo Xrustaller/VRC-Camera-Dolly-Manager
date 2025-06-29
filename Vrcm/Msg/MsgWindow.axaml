@@ -4,7 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewModels="clr-namespace:Vrcm.Msg"
         mc:Ignorable="d" x:Class="Vrcm.Msg.MsgWindow"
-        WindowStartupLocation="CenterOwner" CanResize="False" 
+        WindowStartupLocation="{Binding StartupLocation}" CanResize="False"
         MinWidth="{Binding MinWidth}" MaxWidth="{Binding MaxWidth}" Width="{Binding Width}" SizeToContent="Height"
         RequestedThemeVariant="{Binding Theme}" Title="{Binding ContentTitle}">
     <Window.DataContext>
@@ -13,11 +13,11 @@
     <StackPanel Margin="24" Spacing="24">
         <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Center" Orientation="Horizontal" Spacing="12">
             <Image Source="{Binding Icon}" IsVisible="{Binding HasIcon}" Width="64" Height="64" />
-            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="{Binding MessageWidth}" Text="{Binding ContentMessage}"></TextBlock>
+            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="{Binding MessageWidth}" Text="{Binding ContentMessage}" />
         </StackPanel>
         <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="12">
             <Button Width="72" IsVisible="{Binding ButtonLeftVisible}">
-                <TextBlock HorizontalAlignment="Center" Text="{Binding ButtonLeftText}"></TextBlock>
+                <TextBlock HorizontalAlignment="Center" Text="{Binding ButtonLeftText}" />
                 <Interaction.Behaviors>
                     <EventTriggerBehavior EventName="Click">
                         <InvokeCommandAction Command="{Binding ButtonLeftClick}" />
@@ -25,7 +25,7 @@
                 </Interaction.Behaviors>
             </Button>
             <Button Width="72" IsVisible="{Binding ButtonCenterVisible}">
-                <TextBlock HorizontalAlignment="Center" Text="{Binding ButtonCenterText}"></TextBlock>
+                <TextBlock HorizontalAlignment="Center" Text="{Binding ButtonCenterText}" />
                 <Interaction.Behaviors>
                     <EventTriggerBehavior EventName="Click">
                         <InvokeCommandAction Command="{Binding ButtonCenterClick}" />
@@ -33,7 +33,7 @@
                 </Interaction.Behaviors>
             </Button>
             <Button Width="72" IsVisible="{Binding ButtonRightVisible}">
-                <TextBlock HorizontalAlignment="Center" Text="{Binding ButtonRightText}"></TextBlock>
+                <TextBlock HorizontalAlignment="Center" Text="{Binding ButtonRightText}" />
                 <Interaction.Behaviors>
                     <EventTriggerBehavior EventName="Click">
                         <InvokeCommandAction Command="{Binding ButtonRightClick}" />

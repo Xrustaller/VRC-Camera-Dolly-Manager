@@ -1,9 +1,7 @@
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
-using Vrcm.Models;
 using Vrcm.Services.Base;
-using Vrcm.Utility;
 
 namespace Vrcm.Services;
 
@@ -35,26 +33,5 @@ public class DirectoryAndFilesService : VrcmServiceBase
         string path = Path.Join(PresetsFolderPath, guid.ToString());
         if (!Directory.Exists(path)) Directory.CreateDirectory(path);
         return Path.Join(PresetsFolderPath, guid.ToString());
-    }
-
-    public Guid CreatePreset(string name)
-    {
-        CameraPresetJsonObject preset = new(name);
-        string path = Path.Join(PresetsFolderPath, preset.Id.ToString());
-        if (!Directory.Exists(path)) Directory.CreateDirectory(path);
-        SavePreset(preset);
-        return preset.Id;
-    }
-
-    public void SavePreset(CameraPresetJsonObject preset)
-    {
-        string filePath = Path.Join(PresetsFolderPath, preset.Id + ".json");
-        JsonProvider.WriteJson(filePath, preset);
-    }
-
-    public void DeletePreset(Guid id)
-    {
-        string filePath = Path.Join(PresetsFolderPath, id + ".json");
-        if (File.Exists(filePath)) File.Delete(filePath);
     }
 }

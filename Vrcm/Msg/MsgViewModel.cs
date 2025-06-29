@@ -15,20 +15,31 @@ namespace Vrcm.Msg;
 
 public class MsgViewModel : ReactiveObject, IDialogViewModel<MsgButtonResultEnum?>
 {
+    private readonly ConfigService _configService = null!;
+    private readonly MsgButtonEnum _msgButton = MsgButtonEnum.Ok;
+    private string _buttonCenterText = null!;
+    private bool _buttonCenterVisible;
+    private string _buttonLeftText = null!;
+
+    private bool _buttonLeftVisible;
+    private string _buttonRightText = null!;
+    private bool _buttonRightVisible;
+    private ThemeVariant _theme = null!;
+
     public MsgViewModel()
     {
         ContentTitle = "Test";
         ContentMessage = "Test Message Test Message Test Message Test Message";
-        
+
         ButtonLeftVisible = true;
         ButtonLeftText = "Yes";
         ButtonCenterVisible = true;
         ButtonCenterText = "No";
         ButtonRightVisible = true;
-        ButtonRightText = "Abort";
-        
+        ButtonRightText = "Cancel";
+
         HasIcon = true;
-        Icon = (Bitmap?)Application.Current!.FindResource("MsgInfo");
+        Icon = (Bitmap?)Application.Current!.FindResource("MsgSuccess");
     }
 
     public MsgViewModel(MsgParams msgParams)
@@ -38,7 +49,7 @@ public class MsgViewModel : ReactiveObject, IDialogViewModel<MsgButtonResultEnum
         ContentTitle = msgParams.Title;
         ContentMessage = msgParams.Message;
         _msgButton = msgParams.Buttons;
-        
+
         switch (_msgButton)
         {
             case MsgButtonEnum.Ok:
@@ -130,15 +141,15 @@ public class MsgViewModel : ReactiveObject, IDialogViewModel<MsgButtonResultEnum
 
     public string ContentTitle { get; }
     public string ContentMessage { get; }
-    
+
     public bool HasIcon { get; }
     public Bitmap? Icon { get; }
-    
+
     public double? MinWidth { get; }
     public double? MaxWidth { get; }
     public double Width { get; } = 420;
     public double MessageWidth => Width - (HasIcon ? 64 + 12 : 0) - (24 + 24);
-    
+
     public WindowStartupLocation StartupLocation { get; }
 
     public bool ButtonLeftVisible
@@ -146,33 +157,37 @@ public class MsgViewModel : ReactiveObject, IDialogViewModel<MsgButtonResultEnum
         get => _buttonLeftVisible;
         set => this.RaiseAndSetIfChanged(ref _buttonLeftVisible, value);
     }
+
     public bool ButtonCenterVisible
     {
         get => _buttonCenterVisible;
         set => this.RaiseAndSetIfChanged(ref _buttonCenterVisible, value);
     }
+
     public bool ButtonRightVisible
     {
         get => _buttonRightVisible;
         set => this.RaiseAndSetIfChanged(ref _buttonRightVisible, value);
     }
-    
+
     public string ButtonLeftText
     {
         get => _buttonLeftText;
         set => this.RaiseAndSetIfChanged(ref _buttonLeftText, value);
     }
+
     public string ButtonCenterText
     {
         get => _buttonCenterText;
         set => this.RaiseAndSetIfChanged(ref _buttonCenterText, value);
     }
+
     public string ButtonRightText
     {
         get => _buttonRightText;
         set => this.RaiseAndSetIfChanged(ref _buttonRightText, value);
     }
-    
+
     public ReactiveCommand<Unit, Unit> ButtonLeftClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> ButtonCenterClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> ButtonRightClick { get; } = null!;
@@ -222,15 +237,4 @@ public class MsgViewModel : ReactiveObject, IDialogViewModel<MsgButtonResultEnum
                 break;
         }
     }
-
-    private readonly ConfigService _configService = null!;
-    private readonly MsgButtonEnum _msgButton = MsgButtonEnum.Ok;
-    private ThemeVariant _theme = null!;
-    
-    private bool _buttonLeftVisible;
-    private string _buttonLeftText = null!;
-    private bool _buttonCenterVisible;
-    private string _buttonCenterText = null!;
-    private bool _buttonRightVisible;
-    private string _buttonRightText = null!;
 }

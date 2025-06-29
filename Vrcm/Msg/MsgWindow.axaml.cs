@@ -10,7 +10,7 @@ public partial class MsgWindow : Window
     public MsgWindow()
     {
         AvaloniaXamlLoader.Load(this);
-        
+
         DataContextChanged += (_, _) =>
         {
             if (DataContext is IDialogViewModel<MsgButtonResultEnum?> dialogViewModel) dialogViewModel.RequestClose += @enum => Close(@enum);
