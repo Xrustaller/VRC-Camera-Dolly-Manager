@@ -6,12 +6,10 @@ namespace Vrcm.Utility;
 
 public static class JsonProvider
 {
-    public static JsonSerializerOptions JsonOptions = new()
+    public readonly static JsonSerializerOptions JsonOptions = new()
     {
         PropertyNameCaseInsensitive = true,
-#if DEBUG
         WriteIndented = true
-#endif
     };
 
     public static T? ReadJson<T>(string path)

@@ -11,13 +11,7 @@ public class DollySetViewModel : ViewModelBase
     {
         if (Design.IsDesignMode)
             return;
-    }
-
-    public DollySetViewModel(MainWindowViewModel mainWindowViewModel, PresetViewModel presetViewModel)
-    {
-        _mainWindowViewModel = mainWindowViewModel;
-        _presetViewModel = presetViewModel;
-
+        
         _configService = VrcmServiceLocator.Get<ConfigService>();
     }
 
@@ -26,8 +20,6 @@ public class DollySetViewModel : ViewModelBase
 
     #region Private
 
-    private readonly MainWindowViewModel _mainWindowViewModel = null!;
-    private readonly PresetViewModel _presetViewModel = null!;
     private readonly ConfigService _configService = null!;
 
     #endregion

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -8,6 +9,7 @@ using Avalonia.Platform;
 using Avalonia.Styling;
 using ReactiveUI;
 using Vrcm.Models;
+using Vrcm.Msg.Enum;
 using Vrcm.Services;
 using Vrcm.Services.Base;
 using Vrcm.Utility;
@@ -51,14 +53,10 @@ public class MainWindowViewModel : ViewModelBase
 
         QuitButtonClick = ReactiveCommand.Create(Quit);
 
-        Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1
-            ? _configService.Config.Main.Theme
-            : 0);
+        Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1 ? _configService.Config.Main.Theme : 0);
         Title = "Select Preset - " + WindowManager.AppName;
 
         RefreshPresets();
-
-
         //PresetList.Add(new CameraPresetJsonObject("Пресет 1"));
         //PresetList.Add(new CameraPresetJsonObject("Пресет 2"));
         //PresetList.Add(new CameraPresetJsonObject("Пресет 3"));
@@ -124,10 +122,10 @@ public class MainWindowViewModel : ViewModelBase
 
     public ReactiveCommand<Unit, Unit> RefreshPresetButtonClick { get; } = null!;
 
-    public UserControl PresetContentControl
+    public UserControl? PresetContentControl
     {
-        get => _mainContentControl;
-        set => this.RaiseAndSetIfChanged(ref _mainContentControl, value);
+        get => _presetContentControl;
+        set => this.RaiseAndSetIfChanged(ref _presetContentControl, value);
     }
 
     public string PresetOpenFolderInExplorerToolTip
@@ -149,8 +147,7 @@ public class MainWindowViewModel : ViewModelBase
         SelectedPresetBool = true;
 
         Title = selectedPresetNew.Name + " - " + WindowManager.AppName;
-        PresetOpenFolderInExplorerToolTip = "Open preset folder in Explorer\n" +
-                                            _directoryAndFilesService.GetPresetFolderPath(selectedPresetNew.Id);
+        PresetOpenFolderInExplorerToolTip = "Open preset folder in Explorer\n" + _directoryAndFilesService.GetPresetFolderPath(selectedPresetNew.Id);
 
         PresetContentControl = new PresetUserControl
         {
@@ -160,7 +157,7 @@ public class MainWindowViewModel : ViewModelBase
 
     public void RefreshPresets()
     {
-        CameraPresetJsonObject? selected = SelectedPreset;
+        Guid? selectedPresetId = SelectedPreset?.Id;
         PresetList.Clear();
 
         List<string> parseErrors = [];
@@ -178,7 +175,8 @@ public class MainWindowViewModel : ViewModelBase
             //TODO Выводить сообщение об ошибках парсинга
         }
 
-        if (selected is not null) SelectedPreset = PresetList.FirstOrDefault(p => p.Id == selected.Id);
+        if (selectedPresetId is not null) 
+            SelectedPreset = PresetList.FirstOrDefault(p => p.Id == selectedPresetId);
     }
 
     public void RefreshPreset()
@@ -197,7 +195,7 @@ public class MainWindowViewModel : ViewModelBase
     private CameraPresetJsonObject? _selectedPreset;
     private bool _selectedPresetBool;
 
-    private UserControl _mainContentControl = null!;
+    private UserControl? _presetContentControl;
 
     private string _presetOpenFolderInExplorerInExplorerToolTip = "Open preset folder in Explorer";
 
@@ -207,32 +205,71 @@ public class MainWindowViewModel : ViewModelBase
 
     private async void NewPreset()
     {
-        CreateNewPresetWindow window = new();
-        CreateNewPresetViewModel viewModel = new();
-        window.DataContext = viewModel;
-        string name = await WindowManager.ShowDialog<string>(window);
+        try
+        {
+            CreateNewPresetWindow window = new();
+            CreateNewPresetViewModel viewModel = new();
+            window.DataContext = viewModel;
+            string name = await WindowManager.ShowDialog<string>(window);
+            Guid presetId = _directoryAndFilesService.CreatePreset(name);
+            RefreshPresets();
+            SelectedPreset = PresetList.FirstOrDefault(p => p.Id == presetId);
+        }
+        catch (Exception e)
+        {
+            LogManager.ErrorLog(e);
+            await WindowManager.ShowPopupDialogError("Error creating new preset", "An error occurred while creating a new preset. Please send the error log to the developer.", e);
+        }
     }
 
     private async void EditNamePreset()
     {
-        if (SelectedPreset == null) return;
-
-        EditNamePresetWindow window = new();
-        EditNamePresetViewModel viewModel = new();
-        window.DataContext = viewModel;
-        string name = await WindowManager.ShowDialog<string>(window);
+        try
+        {
+            if (SelectedPreset == null) return;
+            CameraPresetJsonObject preset = SelectedPreset;
+            EditNamePresetWindow window = new();
+            EditNamePresetViewModel viewModel = new()
+            {
+                PresetName = preset.Name
+            };
+            window.DataContext = viewModel;
+            string name = await WindowManager.ShowDialog<string>(window);
+            if (string.IsNullOrEmpty(name)) return;
+            preset.Name = name;
+            _directoryAndFilesService.SavePreset(preset);
+            RefreshPresets();
+        }
+        catch (Exception e)
+        {
+            LogManager.ErrorLog(e);
+            await WindowManager.ShowPopupDialogError("Error editing preset", "An error occurred while changing the preset name. Please send the error log to the developer.", e);
+        }
     }
 
-    private void DeletePreset()
+    private async void DeletePreset()
     {
-        if (SelectedPreset == null) return;
+        try
+        {
+            if (SelectedPreset == null) return;
+            CameraPresetJsonObject preset = SelectedPreset;
+            MsgButtonResultEnum buttonResult = await WindowManager.ShowPopupDialogQuestions("Delete preset", "Are you sure you want to delete this preset?\n" + preset.Name);
+            if (buttonResult != MsgButtonResultEnum.Yes) return;
+            _directoryAndFilesService.DeletePreset(preset.Id);
+            SelectedPreset = null;
+            RefreshPresets();
+        }
+        catch (Exception e)
+        {
+            LogManager.ErrorLog(e);
+            await WindowManager.ShowPopupDialogError("Error deleting preset", "An error occurred while deleting the preset. Please send the error log to the developer.", e);
+        }
     }
 
     private void OpenFolderPresetInExplorer()
     {
         if (SelectedPreset == null) return;
-
-        Process.Start(new ProcessStartInfo
+        Process.Start(new ProcessStartInfo 
         {
             FileName = _directoryAndFilesService.GetPresetFolderPath(SelectedPreset.Id),
             UseShellExecute = true,

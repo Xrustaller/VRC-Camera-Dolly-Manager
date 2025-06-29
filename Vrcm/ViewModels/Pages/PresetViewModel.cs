@@ -54,7 +54,7 @@ public class PresetViewModel : ViewModelBase
     {
         DollyContentControl = new DollySetUserControl
         {
-            DataContext = new DollySetViewModel(MainWindowViewModel, this)
+            DataContext = new DollySetViewModel()
         };
     }
 
