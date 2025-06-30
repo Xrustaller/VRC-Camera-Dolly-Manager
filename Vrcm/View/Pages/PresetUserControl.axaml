@@ -10,7 +10,7 @@
     </UserControl.DataContext>
     <Grid ColumnDefinitions="*, *" ColumnSpacing="24" Margin="24, 0, 0, 24">
         <Grid Grid.Column="0" Grid.Row="0" RowDefinitions="*, Auto" RowSpacing="12">
-            <ListBox Grid.Row="0" CornerRadius="6" ItemsSource="{Binding CameraDollyList}"
+            <ListBox Grid.Row="0" CornerRadius="6" ItemsSource="{Binding CameraPreset.DollySets}"
                      SelectedItem="{Binding CameraDollySelected}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>

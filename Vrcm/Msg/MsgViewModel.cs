@@ -49,6 +49,7 @@ public class MsgViewModel : ReactiveObject, IDialogViewModel<MsgButtonResultEnum
         ContentTitle = msgParams.Title;
         ContentMessage = msgParams.Message;
         _msgButton = msgParams.Buttons;
+        StartupLocation = msgParams.StartupLocation;
 
         switch (_msgButton)
         {

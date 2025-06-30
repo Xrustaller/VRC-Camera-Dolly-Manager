@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using Avalonia.Controls;
 using ReactiveUI;
 using Vrcm.Models;
@@ -16,23 +17,10 @@ public class PresetViewModel : ViewModelBase
             return;
     }
 
-    public PresetViewModel(CameraPresetObject preset)
+    public PresetViewModel(CameraPresetObject cameraPreset)
     {
-        CameraDollyList.Add(new DollySetObject
-        {
-            Name = "Камера 1", Enabled = true, Id = Guid.NewGuid(), KeyboardEnabled = true,
-            Key = "X+Ctrl+Alt"
-        });
-        CameraDollyList.Add(new DollySetObject { Name = "Камера 2", Enabled = false, Id = Guid.NewGuid() });
-        CameraDollyList.Add(new DollySetObject { Name = "Камера 3", Enabled = false, Id = Guid.NewGuid() });
-        CameraDollyList.Add(new DollySetObject
-        {
-            Name = "Камера 4", Enabled = true, Id = Guid.NewGuid(), KeyboardEnabled = true,
-            Key = "Num0"
-        });
+        CameraPreset = cameraPreset;
     }
-
-    public ObservableCollection<DollySetObject> CameraDollyList { get; set; } = [];
 
     public DollySetObject? CameraDollySelected
     {
@@ -44,14 +32,20 @@ public class PresetViewModel : ViewModelBase
         }
     }
 
-    public UserControl DollyContentControl
+    public UserControl? DollyContentControl
     {
         get => _dollyContentControl;
         set => this.RaiseAndSetIfChanged(ref _dollyContentControl, value);
     }
 
-    private void CameraDollyChanged(DollySetObject? value, DollySetObject? cameraDollySelected)
+    private void CameraDollyChanged(DollySetObject? dollySetObjectNew, DollySetObject? dollySetObjectOld)
     {
+
+        if (dollySetObjectNew == null)
+        {
+            DollyContentControl = null;
+        }
+        
         DollyContentControl = new DollySetUserControl
         {
             DataContext = new DollySetViewModel()
@@ -60,9 +54,11 @@ public class PresetViewModel : ViewModelBase
 
     #region Private
 
-    public readonly MainWindowViewModel MainWindowViewModel = null!;
-    private UserControl _dollyContentControl = null!;
+    public CameraPresetObject CameraPreset { get; } = null!;
+    private UserControl? _dollyContentControl;
     private DollySetObject? _cameraDollySelected;
 
     #endregion
+
+
 }

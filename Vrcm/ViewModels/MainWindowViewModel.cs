@@ -204,6 +204,7 @@ public class MainWindowViewModel : ViewModelBase
             CreateNewPresetViewModel viewModel = new();
             window.DataContext = viewModel;
             string name = await WindowManager.ShowDialog<string>(window);
+            if (string.IsNullOrEmpty(name)) return;
             CameraPresetObject preset = CameraPresetObject.CreateAndSave(_directoryAndFilesService.PresetsFolderPath, name);
             RefreshPresets();
             SelectedPreset = PresetList.FirstOrDefault(p => p.Id == preset?.Id);

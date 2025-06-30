@@ -3,6 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewModels="clr-namespace:Vrcm.ViewModels.File"
+        xmlns:behaviors="clr-namespace:Vrcm.Behaviors"
         mc:Ignorable="d" x:Class="Vrcm.View.File.CreateNewPresetWindow"
         WindowStartupLocation="CenterOwner" CanResize="False" Width="480" SizeToContent="Height"
         RequestedThemeVariant="{Binding Theme}" Title="Create New Preset">
@@ -13,8 +14,14 @@
         <StackPanel Spacing="12">
             <StackPanel Spacing="6">
                 <TextBlock HorizontalAlignment="Left">Name</TextBlock>
-                <TextBox Watermark="Preset on the best friend map" HorizontalAlignment="Stretch"
-                         Text="{Binding PresetName}" />
+                <TextBox Watermark="Preset on the best friend map" HorizontalAlignment="Stretch" Text="{Binding PresetName}">
+                    <Interaction.Behaviors>
+                        <behaviors:FocusOnLoadBehavior />
+                    </Interaction.Behaviors>
+                    <TextBox.KeyBindings>
+                        <KeyBinding Gesture="Enter" Command="{Binding CreateButtonClick}" />
+                    </TextBox.KeyBindings>
+                </TextBox>
             </StackPanel>
         </StackPanel>
         <Grid HorizontalAlignment="Right" VerticalAlignment="Center">
