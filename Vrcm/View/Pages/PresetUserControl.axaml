@@ -10,22 +10,24 @@
     </UserControl.DataContext>
     <Grid ColumnDefinitions="*, *" ColumnSpacing="24" Margin="24, 0, 0, 24">
         <Grid Grid.Column="0" Grid.Row="0" RowDefinitions="*, Auto" RowSpacing="12">
-            <ListBox Grid.Row="0" CornerRadius="6" ItemsSource="{Binding CameraPreset.DollySets}"
-                     SelectedItem="{Binding CameraDollySelected}">
+            <ListBox Grid.Row="0" CornerRadius="6" ItemsSource="{Binding CameraPreset.DollySets}" SelectedItem="{Binding CameraDollySelected}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid ColumnDefinitions="*, Auto, 12" ColumnSpacing="12" VerticalAlignment="Center">
                             <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{Binding Name}" />
-                            <TextBlock Grid.Column="1" FontSize="10" VerticalAlignment="Center" TextAlignment="Center"
-                                       Text="{Binding KeyBind}" />
-                            <Ellipse Grid.Column="2" Width="12" VerticalAlignment="Center" Height="12"
-                                     Fill="{Binding EnabledColor}" />
+                            <TextBlock Grid.Column="1" FontSize="10" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding KeyBind}" />
+                            <Ellipse Grid.Column="2" Width="12" VerticalAlignment="Center" Height="12" Fill="{Binding EnabledColor}" />
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
+                <ListBox.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Copy"/>
+                        <MenuItem Header="Paste"/>
+                    </ContextMenu>
+                </ListBox.ContextMenu>     
             </ListBox>
-            <Grid Grid.Row="1" HorizontalAlignment="Center" ColumnDefinitions="Auto, Auto, Auto, Auto, Auto"
-                  ColumnSpacing="6">
+            <Grid Grid.Row="1" HorizontalAlignment="Center" ColumnDefinitions="Auto, Auto, Auto, Auto, Auto" ColumnSpacing="6">
                 <Button Grid.Column="0" Padding="3">
                     <Panel>
                         <Image Source="{DynamicResource DeleteIcon}" Width="26" Height="26" />

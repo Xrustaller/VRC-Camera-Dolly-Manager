@@ -1,10 +1,6 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:viewModels="clr-namespace:Vrcm.ViewModels"
              x:Class="Vrcm.App">
-    <Application.DataContext>
-        <viewModels:AppViewModel />
-    </Application.DataContext>
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -69,16 +65,4 @@
             </Style>
         </Styles>
     </Application.Styles>
-    <TrayIcon.Icons>
-        <TrayIcons>
-            <TrayIcon Icon="/Assets/icon_window.ico" ToolTipText="VRCM" Command="{Binding TrayClick}"
-                      CommandParameter="{Binding}">
-                <TrayIcon.Menu>
-                    <NativeMenu>
-                        <NativeMenuItem Header="Quit" Command="{Binding QuitButton}" />
-                    </NativeMenu>
-                </TrayIcon.Menu>
-            </TrayIcon>
-        </TrayIcons>
-    </TrayIcon.Icons>
 </Application>

@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reactive;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using ReactiveUI;
@@ -35,6 +36,9 @@ public class MainWindowViewModel : ViewModelBase
         _configService = VrcmServiceLocator.Get<ConfigService>();
         _directoryAndFilesService = VrcmServiceLocator.Get<DirectoryAndFilesService>();
 
+        ShowCommand = ReactiveCommand.Create(Show);
+        ExitCommand = ReactiveCommand.Create(Exit);
+        
         MainSettingsButtonClick = ReactiveCommand.Create(MainSettings);
         ChangeThemeSettingsButtonClick = ReactiveCommand.Create(ToggleTheme);
         WebSettingsButtonClick = ReactiveCommand.Create(WebSettings);
@@ -104,6 +108,9 @@ public class MainWindowViewModel : ViewModelBase
         get => _selectedPresetBool;
         set => this.RaiseAndSetIfChanged(ref _selectedPresetBool, value);
     }
+    
+    public ReactiveCommand<Unit, Unit> ShowCommand { get; }
+    public ReactiveCommand<Unit, Unit> ExitCommand { get; }
 
     public ReactiveCommand<Unit, Unit> NewPresetButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> EditNamePresetButtonClick { get; } = null!;
@@ -132,6 +139,20 @@ public class MainWindowViewModel : ViewModelBase
     {
         get => _presetOpenFolderInExplorerInExplorerToolTip;
         set => this.RaiseAndSetIfChanged(ref _presetOpenFolderInExplorerInExplorerToolTip, value);
+    }
+
+    private static void Show()
+    {
+        IClassicDesktopStyleApplicationLifetime lifetime = (IClassicDesktopStyleApplicationLifetime)Avalonia.Application.Current!.ApplicationLifetime!;
+        lifetime.MainWindow!.Show();
+        lifetime.MainWindow.WindowState = WindowState.Normal;
+        lifetime.MainWindow.Activate();
+    }
+
+    private static void Exit()
+    {
+        IClassicDesktopStyleApplicationLifetime lifetime = (IClassicDesktopStyleApplicationLifetime)Avalonia.Application.Current!.ApplicationLifetime!;
+        lifetime.Shutdown();
     }
 
     private void SelectedPresetChanged(CameraPresetObject? selectedPresetNew, CameraPresetObject? selectedPresetOld)

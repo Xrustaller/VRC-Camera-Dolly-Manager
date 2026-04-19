@@ -1,6 +1,8 @@
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.IO;
+using System.Text.Json.Serialization;
 using Vrcm.Utility;
 
 namespace Vrcm.Models;
@@ -21,10 +23,9 @@ public class CameraPresetObject
 
     public Guid Id { get; set; } = Guid.Empty;
     public string Name { get; set; } = string.Empty;
+    [JsonIgnore] public string FileName => Id + ".json";
     public ObservableCollection<DollySetObject> DollySets { get; set; } = [];
-
-    public string FileName => Id + ".json";
-
+    
     public static CameraPresetObject CreateAndSave(string directory, string name)
     {
         CameraPresetObject preset = new(name);
