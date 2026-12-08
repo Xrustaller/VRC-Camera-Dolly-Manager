@@ -1,46 +1,60 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Settings"
-        mc:Ignorable="d" x:Class="Vrcm.View.Settings.OscServerSettingsWindow"
-        WindowStartupLocation="CenterOwner" CanResize="False" Width="480" SizeToContent="Height"
-        RequestedThemeVariant="{Binding Theme}" Title="Settings - Osc Server">
-    <Window.DataContext>
-        <viewModels:OscSettingsViewModel />
-    </Window.DataContext>
-    <StackPanel Margin="24 12 24 24" Spacing="24">
-        <StackPanel Spacing="12">
-            <StackPanel Spacing="6">
-                <TextBlock HorizontalAlignment="Left">SerialPort</TextBlock>
-
+        xmlns:vm="clr-namespace:Vrcm.ViewModels.Settings"
+        x:Class="Vrcm.View.Settings.OscServerSettingsWindow" x:DataType="vm:OscServerSettingsViewModel" x:CompileBindings="True"
+        WindowStartupLocation="CenterOwner" CanResize="False" Width="500" SizeToContent="Height"
+        MaxHeight="680" Icon="/Assets/icon_window.ico" RequestedThemeVariant="{Binding Theme}"
+        Title="OSC Server">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Classes="dialog">
+            <StackPanel Spacing="4">
+                <TextBlock Classes="dialogTitle" Text="OSC Server" />
+                <TextBlock Classes="dialogHint" Text="Control VRCM from another app over UDP." />
             </StackPanel>
-            <StackPanel Spacing="6">
-                <TextBlock HorizontalAlignment="Left">BaudRate</TextBlock>
-                <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialBaudRateList, Mode=TwoWay}"
-                          SelectedItem="{Binding SerialBaudRateSelectedItem}" />
+            <Border Classes="dialogCard">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                        <StackPanel Spacing="3">
+                            <TextBlock Classes="dialogLabel" x:Name="AllowexternalOSCcontrolLabel" Text="Allow external OSC control" />
+                            <TextBlock Classes="dialogHint" Text="Accept commands for the active preset." />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" Classes="dialogSwitch"
+                                      IsChecked="{Binding Enabled, Mode=TwoWay}">
+                            <AutomationProperties.LabeledBy>
+                                <Binding ElementName="AllowexternalOSCcontrolLabel" />
+                            </AutomationProperties.LabeledBy>
+                        </ToggleSwitch>
+                    </Grid>
+                    <Border Classes="dialogDivider" />
+                    <Grid ColumnDefinitions="*,124" ColumnSpacing="12" IsEnabled="{Binding Enabled}">
+                        <StackPanel Spacing="6">
+                            <TextBlock Classes="dialogLabel" x:Name="ListenaddressLabel" Text="Listen address" />
+                            <TextBox Text="{Binding ListenAddress, Mode=TwoWay}" PlaceholderText="127.0.0.1">
+                                <AutomationProperties.LabeledBy>
+                                    <Binding ElementName="ListenaddressLabel" />
+                                </AutomationProperties.LabeledBy>
+                            </TextBox>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6">
+                            <TextBlock Classes="dialogLabel" x:Name="UDPportLabel" Text="UDP port" />
+                            <TextBox Text="{Binding Port, Mode=TwoWay}" PlaceholderText="9100">
+                                <AutomationProperties.LabeledBy>
+                                    <Binding ElementName="UDPportLabel" />
+                                </AutomationProperties.LabeledBy>
+                            </TextBox>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <TextBlock Classes="dialogHint" Text="Send a Dolly’s OSC address to play it, or /vrcm/stop to stop. Use no arguments, true, or 1." />
+            <Grid ColumnDefinitions="10,*" ColumnSpacing="9">
+                <Ellipse Width="8" Height="8" Margin="0,6,0,0" VerticalAlignment="Top" Fill="{Binding Info.Color}" />
+                <TextBlock Grid.Column="1" Text="{Binding Info.Text}" TextWrapping="Wrap" />
+            </Grid>
+            <StackPanel Classes="dialogActions">
+                <Button Content="Close" IsCancel="True" Click="CloseClick" />
+                <Button Classes="accent" Content="Save" Command="{Binding SaveCommand}" />
             </StackPanel>
         </StackPanel>
-        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Center" ColumnDefinitions="12, *, Auto, Auto"
-              ColumnSpacing="12">
-            <Ellipse Grid.Column="0" Width="12" Height="12" Fill="{Binding Info.Color}" />
-            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding Info.Text}" />
-            <Button Grid.Column="2" Width="72">
-                <TextBlock HorizontalAlignment="Center">Save</TextBlock>
-                <Interaction.Behaviors>
-                    <EventTriggerBehavior EventName="Click">
-                        <InvokeCommandAction Command="{Binding SaveClick}" />
-                    </EventTriggerBehavior>
-                </Interaction.Behaviors>
-            </Button>
-            <Button Grid.Column="3" Width="72">
-                <TextBlock HorizontalAlignment="Center">Close</TextBlock>
-                <Interaction.Behaviors>
-                    <EventTriggerBehavior EventName="Click">
-                        <InvokeCommandAction Command="{Binding CloseClick}" />
-                    </EventTriggerBehavior>
-                </Interaction.Behaviors>
-            </Button>
-        </Grid>
-    </StackPanel>
+    </ScrollViewer>
 </Window>

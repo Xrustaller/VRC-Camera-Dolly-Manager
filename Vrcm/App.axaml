@@ -6,6 +6,18 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="/Assets/Icons.axaml" />
             </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="DialogCardBrush" Color="#FAF9F8" />
+                    <SolidColorBrush x:Key="DialogLineBrush" Color="#DEDBD9" />
+                    <SolidColorBrush x:Key="DialogSecondaryBrush" Color="#5E5653" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="DialogCardBrush" Color="#292626" />
+                    <SolidColorBrush x:Key="DialogLineBrush" Color="#453D3D" />
+                    <SolidColorBrush x:Key="DialogSecondaryBrush" Color="#C1B5B2" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </Application.Resources>
     <Application.Styles>
@@ -62,6 +74,47 @@
             </Style>
             <Style Selector="TextBlock.header">
                 <Setter Property="FontSize" Value="12" />
+            </Style>
+            <Style Selector="StackPanel.dialog">
+                <Setter Property="Margin" Value="24,18,24,20" />
+                <Setter Property="Spacing" Value="18" />
+            </Style>
+            <Style Selector="TextBlock.dialogTitle">
+                <Setter Property="FontSize" Value="25" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style Selector="TextBlock.dialogLabel">
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style Selector="TextBlock.dialogHint">
+                <Setter Property="Foreground" Value="{DynamicResource DialogSecondaryBrush}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style Selector="Border.dialogCard">
+                <Setter Property="Background" Value="{DynamicResource DialogCardBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource DialogLineBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="Padding" Value="16,12" />
+            </Style>
+            <Style Selector="Border.dialogDivider">
+                <Setter Property="Height" Value="1" />
+                <Setter Property="Background" Value="{DynamicResource DialogLineBrush}" />
+            </Style>
+            <Style Selector="StackPanel.dialogActions">
+                <Setter Property="Orientation" Value="Horizontal" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="Spacing" Value="8" />
+            </Style>
+            <Style Selector="StackPanel.dialogActions > Button">
+                <Setter Property="MinWidth" Value="78" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+            </Style>
+            <Style Selector="ToggleSwitch.dialogSwitch">
+                <Setter Property="OnContent" Value="{x:Null}" />
+                <Setter Property="OffContent" Value="{x:Null}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
             </Style>
         </Styles>
     </Application.Styles>

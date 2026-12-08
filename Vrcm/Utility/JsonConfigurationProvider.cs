@@ -9,21 +9,16 @@ public interface IJsonConfiguration<out T> where T : new()
 public class JsonConfigurationProvider<T> where T : IJsonConfiguration<T>, new()
 {
     private readonly string _name;
+    private bool _preserveOriginalConfig;
 
     public JsonConfigurationProvider(string name)
     {
         _name = name;
         if (File.Exists(_name))
         {
-            T? conf = OpenConfig();
-            if (conf == null)
-            {
-                File.Delete(_name);
-                conf = new T();
-                SaveConfig();
-            }
-
-            Configuration = conf;
+            T? config = JsonProvider.ReadJson<T>(_name, out bool recovered);
+            _preserveOriginalConfig = recovered || config is null;
+            Configuration = config ?? new T();
             return;
         }
 
@@ -32,11 +27,6 @@ public class JsonConfigurationProvider<T> where T : IJsonConfiguration<T>, new()
 
     public T Configuration { get; set; } = new();
 
-    private T? OpenConfig()
-    {
-        return JsonProvider.ReadJson<T>(_name);
-    }
-
     public void SaveConfig()
     {
         SaveConfig(Configuration);
@@ -44,6 +34,12 @@ public class JsonConfigurationProvider<T> where T : IJsonConfiguration<T>, new()
 
     public void SaveConfig(T config)
     {
+        if (_preserveOriginalConfig)
+        {
+            File.Copy(_name, $"{_name}.{System.Guid.NewGuid():N}.bak");
+            _preserveOriginalConfig = false;
+        }
+
         JsonProvider.WriteJson(_name, config);
     }
 }

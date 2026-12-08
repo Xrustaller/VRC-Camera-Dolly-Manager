@@ -1,5 +1,7 @@
-using System.Collections.ObjectModel;
+using System;
+using System.IO;
 using System.IO.Ports;
+using System.Linq;
 using System.Reactive;
 using Avalonia.Controls;
 using Avalonia.Platform;
@@ -7,40 +9,50 @@ using Avalonia.Styling;
 using ReactiveUI;
 using Vrcm.Services;
 using Vrcm.Services.Base;
+using Vrcm.Utility;
 using Vrcm.ViewModels.Base;
 
 namespace Vrcm.ViewModels.Settings;
 
 public class SerialSettingsViewModel : ViewModelBase
 {
+    private readonly ConfigService _configService = null!;
+    private string[] _serialList = [];
+    private string? _serialSelectedItem;
+    private int _serialBaudRateSelectedItem;
+    private string _status = "";
+    private bool _refreshing;
+
     public SerialSettingsViewModel()
     {
         if (Design.IsDesignMode)
             return;
 
-        RefreshButton = ReactiveCommand.Create(Refresh);
-
         _configService = VrcmServiceLocator.Get<ConfigService>();
-        Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1
-            ? _configService.Config.Main.Theme
-            : 0);
-        Init();
+        var config = _configService.Config;
+        Theme = (ThemeVariant)(PlatformThemeVariant)(config.Main.Theme is 0 or 1 ? config.Main.Theme : 0);
+        _serialBaudRateSelectedItem = config.SerialServer.BaudRate;
+
+        int[] commonBaudRates = [1200, 4800, 9600, 19200, 38400, 57600, 115200];
+        SerialBaudRateList = commonBaudRates.Append(_serialBaudRateSelectedItem).Distinct().Order().ToArray();
+        RefreshButton = ReactiveCommand.Create(Refresh);
+        Refresh();
     }
 
-    public ObservableCollection<string> SerialList { get; set; } = [];
-    public ObservableCollection<int> SerialBaudRateList { get; set; } = [];
+    public ThemeVariant Theme { get; } = ThemeVariant.Default;
+    public string[] SerialList => _serialList;
+    public int[] SerialBaudRateList { get; } = [];
+    public string Status => _status;
+    public ReactiveCommand<Unit, Unit> RefreshButton { get; } = null!;
 
-    public ThemeVariant Theme
-    {
-        get => _theme;
-        set => this.RaiseAndSetIfChanged(ref _theme, value);
-    }
-
-    public string SerialSelectedItem
+    public string? SerialSelectedItem
     {
         get => _serialSelectedItem;
         set
         {
+            if (_refreshing || value is null || _serialSelectedItem == value)
+                return;
+
             this.RaiseAndSetIfChanged(ref _serialSelectedItem, value);
             SaveSettings();
         }
@@ -51,76 +63,75 @@ public class SerialSettingsViewModel : ViewModelBase
         get => _serialBaudRateSelectedItem;
         set
         {
+            if (_serialBaudRateSelectedItem == value)
+                return;
+
             this.RaiseAndSetIfChanged(ref _serialBaudRateSelectedItem, value);
             SaveSettings();
         }
     }
 
-    public ReactiveCommand<Unit, Unit> RefreshButton { get; } = null!;
-
-    private void Init()
-    {
-        foreach (int baudRate in _serialBaudRateListDefault) SerialBaudRateList.Add(baudRate);
-        if (!SerialBaudRateList.Contains(_configService.Config.SerialServer.BaudRate))
-            SerialBaudRateList.Add(_configService.Config.SerialServer.BaudRate);
-        SerialBaudRateSelectedItem = _configService.Config.SerialServer.BaudRate;
-        Refresh();
-    }
-
     private void Refresh()
     {
-        SerialList.Clear();
+        string? configuredPort = _configService.Config.SerialServer.Port;
+        if (string.IsNullOrWhiteSpace(configuredPort) || configuredPort == "Not found serial port")
+            configuredPort = null;
 
-        foreach (string item in SerialPort.GetPortNames()) SerialList.Add(item);
+        string[] ports;
+        string status;
+        try
+        {
+            ports = SerialPort.GetPortNames();
+            status = configuredPort is not null && !ports.Contains(configuredPort, StringComparer.OrdinalIgnoreCase)
+                ? $"Saved port {configuredPort} is unavailable. Reconnect it or select another port."
+                : ports.Length == 0 ? "No COM ports detected. Connect a device and select Refresh."
+                : "Port and baud rate are saved when you change them.";
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            ports = [];
+            status = "Could not list COM ports. Select Refresh to try again.";
+            LogManager.ErrorLog(exception, "SerialSettings");
+        }
 
-        if (!string.IsNullOrWhiteSpace(_configService.Config.SerialServer.Port) &&
-            !SerialList.Contains(_configService.Config.SerialServer.Port))
-            SerialList.Add(_configService.Config.SerialServer.Port);
-
-        if (SerialList.Count < 1)
+        _refreshing = true;
+        try
         {
-            SerialList.Add("Not found serial port");
-            SerialSelectedItem = "Not found serial port";
+            _serialList = (configuredPort is null ? ports : ports.Append(configuredPort))
+                .Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.OrdinalIgnoreCase).ToArray();
+            _serialSelectedItem = _serialList.FirstOrDefault(port =>
+                string.Equals(port, configuredPort, StringComparison.OrdinalIgnoreCase));
+            this.RaisePropertyChanged(nameof(SerialList));
+            this.RaisePropertyChanged(nameof(SerialSelectedItem));
         }
-        else if (SerialList.Contains("Not found serial port"))
+        finally
         {
-            SerialSelectedItem = "Not found serial port";
+            _refreshing = false;
         }
-        else
-        {
-            SerialSelectedItem = _configService.Config.SerialServer.Port;
-        }
+        SetStatus(status);
     }
 
     private void SaveSettings()
     {
-        bool needSave = false;
-
-        if (_configService.Config.SerialServer.BaudRate != SerialBaudRateSelectedItem &&
-            !string.IsNullOrWhiteSpace(SerialSelectedItem) && SerialSelectedItem != "Not found serial port")
+        var serial = _configService.Config.SerialServer;
+        var previous = (serial.Port, serial.BaudRate);
+        if (_serialSelectedItem is not null)
+            serial.Port = _serialSelectedItem;
+        serial.BaudRate = _serialBaudRateSelectedItem;
+        try
         {
-            _configService.Config.SerialServer.BaudRate = SerialBaudRateSelectedItem;
-            needSave = true;
+            _configService.Save();
+            SetStatus("Serial settings saved.");
         }
-
-        if (_configService.Config.SerialServer.Port != SerialSelectedItem)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            _configService.Config.SerialServer.Port = SerialSelectedItem;
-            needSave = true;
+            (serial.Port, serial.BaudRate) = previous;
+            this.RaiseAndSetIfChanged(ref _serialBaudRateSelectedItem, previous.BaudRate, nameof(SerialBaudRateSelectedItem));
+            Refresh();
+            SetStatus("Could not save serial settings.");
+            LogManager.ErrorLog(exception, "SerialSettings");
         }
-
-        if (needSave) _configService.Save();
     }
 
-    #region Private
-
-    private readonly int[] _serialBaudRateListDefault = [1200, 4800, 9600, 19200, 38400, 57600, 115200];
-
-    private readonly ConfigService _configService = null!;
-
-    private ThemeVariant _theme = ThemeVariant.Default;
-    private string _serialSelectedItem = string.Empty;
-    private int _serialBaudRateSelectedItem;
-
-    #endregion
+    private void SetStatus(string status) => this.RaiseAndSetIfChanged(ref _status, status, nameof(Status));
 }

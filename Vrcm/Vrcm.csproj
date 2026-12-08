@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
-        <TargetFramework>net9.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <!--Avalonia doesen't support TrimMode=link currently,but we are working on that https://github.com/AvaloniaUI/Avalonia/issues/6892 -->
         <TrimMode>copyused</TrimMode>
@@ -17,10 +17,8 @@
         <Company>Xrustaller</Company>
     </PropertyGroup>
     <PropertyGroup>
-        <Version>0.1.0.0</Version> <!-- Общая версия -->
-        <AssemblyVersion>0.1.0.0</AssemblyVersion> <!-- System.Reflection -->
-        <FileVersion>0.1.0.0</FileVersion> <!-- Отображается в свойствах EXE -->
-        <InformationalVersion>0.1.0-beta</InformationalVersion>
+        <VersionPrefix>0.2.0</VersionPrefix>
+        <VersionSuffix>beta</VersionSuffix>
         <AssemblyName>VRCM</AssemblyName>
         <RootNamespace>Vrcm</RootNamespace> <!-- AssemblyInformationalVersion -->
     </PropertyGroup>
@@ -62,20 +60,21 @@
         <TrimmableAssembly Include="Avalonia.Themes.Default"/>
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Avalonia" Version="11.3.1"/>
-        <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.1"/>
-        <PackageReference Include="Avalonia.Controls.ItemsRepeater" Version="11.1.5"/>
-        <PackageReference Include="Avalonia.Desktop" Version="11.3.1"/>
+        <PackageReference Include="Avalonia" Version="12.2.1" />
+        <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+        <PackageReference Include="Avalonia.Controls.ItemsRepeater" Version="12.0.0" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
         <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
-        <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.3.1"/>
-        <PackageReference Include="Avalonia.ReactiveUI" Version="11.3.1"/>
-        <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.1"/>
-        <PackageReference Include="SharpHook" Version="6.1.2"/>
-        <PackageReference Include="SharpHook.Reactive" Version="6.1.2"/>
-        <PackageReference Include="System.IO.Ports" Version="10.0.0-preview.5.25277.114"/>
-        <PackageReference Include="System.Text.Json" Version="10.0.0-preview.5.25277.114"/>
+        <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.3.23" />
+        <PackageReference Include="Avalonia.ReactiveUI" Version="11.3.8" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+        <PackageReference Include="OscQueryLibrary" Version="2.0.1"/>
+        <PackageReference Include="SharpHook" Version="8.0.3" />
+        <PackageReference Include="SharpHook.Reactive" Version="8.0.3" />
+        <PackageReference Include="System.IO.Ports" Version="11.0.0" />
+        <PackageReference Include="System.Text.Json" Version="11.0.0" />
         <PackageReference Include="Vizcon.OSC" Version="1.0.3"/>
-        <PackageReference Include="Xaml.Behaviors.Avalonia" Version="11.3.0.10"/>
+        <PackageReference Include="Xaml.Behaviors.Avalonia" Version="12.2.0" />
         <PackageReference Include="XamlNameReferenceGenerator" Version="1.6.1"/>
     </ItemGroup>
     <ItemGroup>

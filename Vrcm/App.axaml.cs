@@ -1,9 +1,11 @@
-using System;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using Avalonia.Media.Imaging;
+using Avalonia.Threading;
+using Vrcm.Services;
+using Vrcm.Services.Base;
 using Vrcm.View;
 using Vrcm.ViewModels;
 
@@ -11,10 +13,9 @@ namespace Vrcm;
 
 public class App : Application
 {
-    private static readonly TimeSpan TrayDoubleClickThreshold = TimeSpan.FromMilliseconds(500);
-
-    private TrayIcon? _tray;
-    private DateTime _lastTrayClickUtc;
+    internal static bool TrayAvailable =>
+        Current is { } app &&
+        TrayIcon.GetIcons(app)?.Any(icon => icon is { IsVisible: true, NativeMenuExporter: not null }) == true;
 
     public override void Initialize()
     {
@@ -25,53 +26,35 @@ public class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            MainWindow mainWindow = new();
-            MainWindowViewModel mainWindowViewModel = new();
-            mainWindow.DataContext = mainWindowViewModel;
-            desktop.MainWindow = mainWindow;
-            desktop.Exit += OnDesktopExit;
+            MainWindowViewModel viewModel = new();
+            MainWindow mainWindow = new() { DataContext = viewModel };
+            desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
 
-            _tray = new TrayIcon
+            TrayIcon.SetIcons(this, [new TrayIcon
             {
-                Icon = new WindowIcon(((Bitmap?)Current!.FindResource("VrcmIcon"))!),
-                ToolTipText = "VRCM Open Window",
+                Icon = mainWindow.Icon,
+                ToolTipText = "VRCM",
+                Command = viewModel.ShowCommand,
                 Menu =
                 [
-                    new NativeMenuItem("Open") { Command = ((MainWindowViewModel)desktop.MainWindow.DataContext!).ShowCommand },
+                    new NativeMenuItem("Open") { Command = viewModel.ShowCommand },
                     new NativeMenuItemSeparator(),
-                    new NativeMenuItem("Exit") { Command = ((MainWindowViewModel)desktop.MainWindow.DataContext!).ExitCommand }
-                ],
-                IsVisible = true
-            };
-            _tray.Clicked += OnTrayClicked;
+                    new NativeMenuItem("Exit") { Command = viewModel.ExitCommand }
+                ]
+            }]);
+
+            if (TrayAvailable && VrcmServiceLocator.Get<ConfigService>().Config.Main.StartInTray)
+            {
+                // Avalonia shows MainWindow synchronously after Startup. Assign it once the dispatcher starts.
+                desktop.Startup += (_, _) => Dispatcher.UIThread.Post(
+                    () => desktop.MainWindow = mainWindow, DispatcherPriority.Send);
+            }
+            else
+            {
+                desktop.MainWindow = mainWindow;
+            }
         }
 
         base.OnFrameworkInitializationCompleted();
-    }
-
-    private void OnTrayClicked(object? sender, EventArgs e)
-    {
-        DateTime now = DateTime.UtcNow;
-        if (now - _lastTrayClickUtc <= TrayDoubleClickThreshold)
-        {
-            if (Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow.DataContext: MainWindowViewModel viewModel })
-                viewModel.ShowCommand.Execute().Subscribe();
-
-            _lastTrayClickUtc = DateTime.MinValue;
-            return;
-        }
-
-        _lastTrayClickUtc = now;
-    }
-
-    private void OnDesktopExit(object? sender, ControlledApplicationLifetimeExitEventArgs e)
-    {
-        if (_tray == null)
-            return;
-
-        _tray.Clicked -= OnTrayClicked;
-        _tray.IsVisible = false;
-        _tray.Dispose();
-        _tray = null;
     }
 }

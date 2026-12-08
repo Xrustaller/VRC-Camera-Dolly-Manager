@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="using:Avalonia.Data.Converters"
+        xmlns:vm="clr-namespace:Vrcm.ViewModels.Settings"
+        x:Class="Vrcm.View.Settings.VrChatConnectionWindow" x:DataType="vm:OscSettingsViewModel" x:CompileBindings="True"
+        WindowStartupLocation="CenterOwner" CanResize="False" Width="500" SizeToContent="Height"
+        MaxHeight="680" Icon="/Assets/icon_window.ico"
+        Title="VRChat connection">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Classes="dialog">
+            <StackPanel Spacing="4">
+                <TextBlock Classes="dialogTitle" Text="VRChat connection" />
+                <TextBlock Classes="dialogHint" Text="View the OSC connection used for Dolly playback." />
+            </StackPanel>
+            <Border Classes="dialogCard">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="10,*" ColumnSpacing="9">
+                        <Ellipse Width="8" Height="8" Margin="0,6,0,0" VerticalAlignment="Top" Fill="{Binding Info.Color}" />
+                        <TextBlock Grid.Column="1" Text="{Binding Info.Text}" TextWrapping="Wrap" />
+                    </Grid>
+                    <Border Classes="dialogDivider" />
+                    <Grid ColumnDefinitions="136,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                        <TextBlock Classes="dialogHint" Text="VRChat endpoint" />
+                        <TextBlock Grid.Column="1" Text="{Binding ClientEndpoint}" TextWrapping="Wrap" />
+                        <TextBlock Grid.Row="1" Classes="dialogHint" Text="Local UDP port" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ListeningPort}" />
+                        <TextBlock Grid.Row="2" Classes="dialogHint" Text="Last OSC message" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding LastReceived}" TextWrapping="Wrap" />
+                        <TextBlock Grid.Row="3" Classes="dialogHint" Text="Dolly playback" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding DollyPlayback}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <TextBlock Classes="dialogHint" Text="{Binding CheckResult}" IsVisible="{Binding CheckResult, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}" />
+            <StackPanel Classes="dialogActions">
+                <Button Content="Close" IsCancel="True" Click="CloseClick" />
+                <Button Content="Reconnect" Command="{Binding ReconnectCommand}" />
+                <Button Classes="accent" Content="Check connection" Command="{Binding CheckConnectionCommand}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

@@ -13,6 +13,11 @@ public static class WindowManager
 {
     public static string AppName => $"VRCM v{Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "unknown"}";
 
+    public static string AppVersion { get; } =
+        typeof(WindowManager).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
+            .InformationalVersion.Split('+', 2)[0] ??
+        typeof(WindowManager).Assembly.GetName().Version?.ToString() ?? "Unknown";
+
     public static void CloseActiveWindow()
     {
         IClassicDesktopStyleApplicationLifetime lifetime =

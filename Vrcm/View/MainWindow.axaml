@@ -11,9 +11,9 @@
         x:Class="Vrcm.View.MainWindow">
     <Window.Resources>
     </Window.Resources>
-    <Window.DataContext>
+    <Design.DataContext>
         <viewModels:MainWindowViewModel />
-    </Window.DataContext>
+    </Design.DataContext>
     <Interaction.Behaviors>
         <behaviors:CollapseCloseToTrayBehavior/>
     </Interaction.Behaviors>
@@ -113,7 +113,7 @@
                 </MenuItem>
                 <Separator />
                 <MenuItem
-                    ToolTip.Tip="Web Server Settings. You can enable or configure the IP and port. Activates the web interface, allows you to manage the application through it">
+                    ToolTip.Tip="Availability of external HTTP control">
                     <MenuItem.Header>
                         <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
                             <Image Grid.Column="0" Source="{DynamicResource WebIcon}" Width="16" Height="16" />
@@ -127,7 +127,7 @@
                     </Interaction.Behaviors>
                 </MenuItem>
                 <MenuItem
-                    ToolTip.Tip="Serial Port Server settings. You can enable or configure the serial port. Allows you to control the application via serial commands">
+                    ToolTip.Tip="Choose a COM port and baud rate">
                     <MenuItem.Header>
                         <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
                             <Image Grid.Column="0" Source="{DynamicResource UsbIcon}" Width="16" Height="16" />
@@ -141,7 +141,7 @@
                     </Interaction.Behaviors>
                 </MenuItem>
                 <MenuItem
-                    ToolTip.Tip="OSC Server settings. You can enable or configure IP and Port. Allows you to manage the application remotely via OSC commands">
+                    ToolTip.Tip="Receive OSC commands from other programs">
                     <MenuItem.Header>
                         <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
                             <Image Grid.Column="0" Source="{DynamicResource ExchangeIcon}" Width="16" Height="16" />
@@ -153,6 +153,15 @@
                             <InvokeCommandAction Command="{Binding OscSettingsButtonClick}" />
                         </EventTriggerBehavior>
                     </Interaction.Behaviors>
+                </MenuItem>
+                <Separator />
+                <MenuItem Command="{Binding VrChatConnectionCommand}">
+                    <MenuItem.Header>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+                            <Image Grid.Column="0" Source="{DynamicResource ExchangeIcon}" Width="16" Height="16" />
+                            <TextBlock Grid.Column="1" Text="VRChat connection" />
+                        </Grid>
+                    </MenuItem.Header>
                 </MenuItem>
                 <Separator />
                 <MenuItem ToolTip.Tip="Change to light or dark theme. Icons also change">
@@ -170,11 +179,11 @@
                 </MenuItem>
             </MenuItem>
             <MenuItem Header="_Help">
-                <MenuItem ToolTip.Tip="Checking for updates on GitHub">
+                <MenuItem ToolTip.Tip="Installed version and update source">
                     <MenuItem.Header>
                         <Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
                             <Image Grid.Column="0" Source="{DynamicResource RefreshIcon}" Width="16" Height="16" />
-                            <TextBlock Grid.Column="1">Check Update</TextBlock>
+                            <TextBlock Grid.Column="1">Updates</TextBlock>
                         </Grid>
                     </MenuItem.Header>
                     <Interaction.Behaviors>
@@ -199,6 +208,17 @@
                 </MenuItem>
             </MenuItem>
         </Menu>
+
+        <Grid DockPanel.Dock="Bottom" RowDefinitions="Auto,Auto">
+            <Separator Margin="0" />
+            <Border Grid.Row="1" HorizontalAlignment="Left" Margin="24,0" Padding="0,5" Background="Transparent"
+                    ToolTip.Tip="{Binding VrChatConnection.StatusDetails}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Ellipse Width="8" Height="8" VerticalAlignment="Center" Fill="{Binding VrChatConnection.Info.Color}" />
+                    <TextBlock FontSize="12" Text="{Binding VrChatConnection.ConnectionSummary}" />
+                </StackPanel>
+            </Border>
+        </Grid>
 
         <Grid RowDefinitions="Auto, Auto, *" Margin="0 12 0 0">
             <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12" Margin="24 0">

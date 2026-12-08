@@ -35,7 +35,15 @@ public class CameraPresetObject
 
     public static CameraPresetObject? Load(string filename)
     {
-        return JsonProvider.ReadJson<CameraPresetObject>(filename);
+        CameraPresetObject? preset = JsonProvider.ReadJson<CameraPresetObject>(filename);
+        if (preset is null || preset.Id != Guid.Empty)
+            return preset;
+
+        if (!Guid.TryParse(Path.GetFileNameWithoutExtension(filename), out Guid id) || id == Guid.Empty)
+            return null;
+
+        preset.Id = id;
+        return preset;
     }
 
     public void Save(string directory)

@@ -1,7 +1,5 @@
 using System;
-using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
-using Avalonia.Media;
 using Vrcm.ViewModels.Pages;
 
 namespace Vrcm.Models;
@@ -23,6 +21,8 @@ public class DollySetObject
     public bool OscEnabled { get; set; }
     public string OscCommand { get; set; } = string.Empty;
 
+    [JsonIgnore] public string KeyBind => KeyboardEnabled ? Key : string.Empty;
+
     public DollySetObject(){}
 
     public DollySetObject(DollySetViewModel dollySetViewModel)
@@ -39,5 +39,5 @@ public class DollySetObject
         OscCommand = dollySetViewModel.OscCommand;
     }
     
-    public DollySetViewModel Model => new(this);
+    [JsonIgnore] public DollySetViewModel Model => new(this);
 }

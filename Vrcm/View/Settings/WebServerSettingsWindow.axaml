@@ -1,46 +1,28 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Settings"
-        mc:Ignorable="d" x:Class="Vrcm.View.Settings.WebServerSettingsWindow"
-        WindowStartupLocation="CenterOwner" CanResize="False" Width="480" SizeToContent="Height"
-        RequestedThemeVariant="{Binding Theme}" Title="Settings - Web Server">
+        xmlns:vm="clr-namespace:Vrcm.ViewModels.Settings"
+        x:Class="Vrcm.View.Settings.WebServerSettingsWindow" x:DataType="vm:WebServerSettingsViewModel" x:CompileBindings="True"
+        WindowStartupLocation="CenterOwner" CanResize="False" Width="500" SizeToContent="Height"
+        MaxHeight="680" Icon="/Assets/icon_window.ico" RequestedThemeVariant="{Binding Theme}"
+        Title="Web Server">
     <Window.DataContext>
-        <viewModels:WebServerSettingsViewModel />
+        <vm:WebServerSettingsViewModel />
     </Window.DataContext>
-    <StackPanel Margin="24 12 24 24" Spacing="24">
-        <StackPanel Spacing="12">
-            <StackPanel Spacing="6">
-                <TextBlock HorizontalAlignment="Left">SerialPort</TextBlock>
-
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Classes="dialog">
+            <StackPanel Spacing="4">
+                <TextBlock Classes="dialogTitle" Text="Web Server" />
+                <TextBlock Classes="dialogHint" Text="External control over HTTP." />
             </StackPanel>
-            <StackPanel Spacing="6">
-                <TextBlock HorizontalAlignment="Left">BaudRate</TextBlock>
-                <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialBaudRateList, Mode=TwoWay}"
-                          SelectedItem="{Binding SerialBaudRateSelectedItem}" />
+            <Border Classes="dialogCard">
+                <StackPanel Spacing="6">
+                    <TextBlock Classes="dialogLabel" Text="Unavailable in this version" />
+                    <TextBlock Classes="dialogHint" Text="For external control, use Options → OSC Server." />
+                </StackPanel>
+            </Border>
+            <StackPanel Classes="dialogActions">
+                <Button Content="Close" IsCancel="True" Click="CloseClick" />
             </StackPanel>
         </StackPanel>
-        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Center" ColumnDefinitions="12, *, Auto, Auto"
-              ColumnSpacing="12">
-            <Ellipse Grid.Column="0" Width="12" Height="12" Fill="{Binding Info.Color}" />
-            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding Info.Text}" />
-            <Button Grid.Column="2" Width="72">
-                <TextBlock HorizontalAlignment="Center">Save</TextBlock>
-                <Interaction.Behaviors>
-                    <EventTriggerBehavior EventName="Click">
-                        <InvokeCommandAction Command="{Binding SaveClick}" />
-                    </EventTriggerBehavior>
-                </Interaction.Behaviors>
-            </Button>
-            <Button Grid.Column="3" Width="72">
-                <TextBlock HorizontalAlignment="Center">Close</TextBlock>
-                <Interaction.Behaviors>
-                    <EventTriggerBehavior EventName="Click">
-                        <InvokeCommandAction Command="{Binding CloseClick}" />
-                    </EventTriggerBehavior>
-                </Interaction.Behaviors>
-            </Button>
-        </Grid>
-    </StackPanel>
+    </ScrollViewer>
 </Window>

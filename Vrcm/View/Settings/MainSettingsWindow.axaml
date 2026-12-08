@@ -1,46 +1,70 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Settings"
-        mc:Ignorable="d" x:Class="Vrcm.View.Settings.MainSettingsWindow"
-        WindowStartupLocation="CenterOwner" CanResize="False" Width="480" SizeToContent="Height"
-        RequestedThemeVariant="{Binding Theme}" Title="Settings - Main">
+        xmlns:converters="using:Avalonia.Data.Converters"
+        xmlns:vm="clr-namespace:Vrcm.ViewModels.Settings"
+        x:Class="Vrcm.View.Settings.MainSettingsWindow" x:DataType="vm:MainSettingsViewModel" x:CompileBindings="True"
+        WindowStartupLocation="CenterOwner" CanResize="False" Width="500" SizeToContent="Height"
+        MaxHeight="680" Icon="/Assets/icon_window.ico" RequestedThemeVariant="{Binding Theme}"
+        Title="Main settings">
     <Window.DataContext>
-        <viewModels:MainSettingsViewModel />
+        <vm:MainSettingsViewModel />
     </Window.DataContext>
-    <StackPanel Margin="24 12 24 24" Spacing="24">
-        <StackPanel Spacing="12">
-            <StackPanel Spacing="6">
-                <TextBlock HorizontalAlignment="Left">SerialPort</TextBlock>
-
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Classes="dialog">
+            <StackPanel Spacing="4">
+                <TextBlock Classes="dialogTitle" Text="Window behavior" />
+                <TextBlock Classes="dialogHint" Text="Choose when VRCM should move to the notification area." />
             </StackPanel>
-            <StackPanel Spacing="6">
-                <TextBlock HorizontalAlignment="Left">BaudRate</TextBlock>
-                <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialBaudRateList, Mode=TwoWay}"
-                          SelectedItem="{Binding SerialBaudRateSelectedItem}" />
+            <Border Classes="dialogCard">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                        <StackPanel Spacing="3">
+                            <TextBlock Classes="dialogLabel" x:Name="StartintrayLabel" Text="Start in tray" />
+                            <TextBlock Classes="dialogHint" Text="Keep the window hidden when VRCM starts." />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" Classes="dialogSwitch"
+                                      IsChecked="{Binding StartInTray, Mode=TwoWay}">
+                            <AutomationProperties.LabeledBy>
+                                <Binding ElementName="StartintrayLabel" />
+                            </AutomationProperties.LabeledBy>
+                        </ToggleSwitch>
+                    </Grid>
+                    <Border Classes="dialogDivider" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                        <StackPanel Spacing="3">
+                            <TextBlock Classes="dialogLabel" x:Name="MinimizetotrayLabel" Text="Minimize to tray" />
+                            <TextBlock Classes="dialogHint" Text="Hide the window when you click Minimize." />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" Classes="dialogSwitch"
+                                      IsChecked="{Binding MinimizeToTray, Mode=TwoWay}">
+                            <AutomationProperties.LabeledBy>
+                                <Binding ElementName="MinimizetotrayLabel" />
+                            </AutomationProperties.LabeledBy>
+                        </ToggleSwitch>
+                    </Grid>
+                    <Border Classes="dialogDivider" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                        <StackPanel Spacing="3">
+                            <TextBlock Classes="dialogLabel" x:Name="ClosetotrayLabel" Text="Close to tray" />
+                            <TextBlock Classes="dialogHint" Text="Keep VRCM running when you close the window." />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" Classes="dialogSwitch"
+                                      IsChecked="{Binding CloseToTray, Mode=TwoWay}">
+                            <AutomationProperties.LabeledBy>
+                                <Binding ElementName="ClosetotrayLabel" />
+                            </AutomationProperties.LabeledBy>
+                        </ToggleSwitch>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <Grid IsVisible="{Binding Info.Text, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}" ColumnDefinitions="10,*" ColumnSpacing="9">
+                <Ellipse Width="8" Height="8" Margin="0,6,0,0" VerticalAlignment="Top" Fill="{Binding Info.Color}" />
+                <TextBlock Grid.Column="1" Text="{Binding Info.Text}" TextWrapping="Wrap" />
+            </Grid>
+            <StackPanel Classes="dialogActions">
+                <Button Content="Close" IsCancel="True" Click="CloseClick" />
+                <Button Classes="accent" Content="Save" Command="{Binding SaveClick}" />
             </StackPanel>
         </StackPanel>
-        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Center" ColumnDefinitions="12, *, Auto, Auto"
-              ColumnSpacing="12">
-            <Ellipse Grid.Column="0" Width="12" Height="12" Fill="{Binding Info.Color}" />
-            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding Info.Text}" />
-            <Button Grid.Column="2" Width="72">
-                <TextBlock HorizontalAlignment="Center">Save</TextBlock>
-                <Interaction.Behaviors>
-                    <EventTriggerBehavior EventName="Click">
-                        <InvokeCommandAction Command="{Binding SaveClick}" />
-                    </EventTriggerBehavior>
-                </Interaction.Behaviors>
-            </Button>
-            <Button Grid.Column="3" Width="72">
-                <TextBlock HorizontalAlignment="Center">Close</TextBlock>
-                <Interaction.Behaviors>
-                    <EventTriggerBehavior EventName="Click">
-                        <InvokeCommandAction Command="{Binding CloseClick}" />
-                    </EventTriggerBehavior>
-                </Interaction.Behaviors>
-            </Button>
-        </Grid>
-    </StackPanel>
+    </ScrollViewer>
 </Window>

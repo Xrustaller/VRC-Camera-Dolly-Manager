@@ -1,38 +1,48 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Settings"
-        mc:Ignorable="d" x:Class="Vrcm.View.Settings.SerialServerSettingWindow"
-        WindowStartupLocation="CenterOwner" CanResize="False" Width="480" SizeToContent="Height"
-        RequestedThemeVariant="{Binding Theme}" Title="Settings - Serial Server">
+        xmlns:vm="clr-namespace:Vrcm.ViewModels.Settings"
+        x:Class="Vrcm.View.Settings.SerialServerSettingWindow" x:DataType="vm:SerialSettingsViewModel" x:CompileBindings="True"
+        WindowStartupLocation="CenterOwner" CanResize="False" Width="500" SizeToContent="Height"
+        MaxHeight="680" Icon="/Assets/icon_window.ico" RequestedThemeVariant="{Binding Theme}"
+        Title="Serial Port Server">
     <Window.DataContext>
-        <viewModels:SerialSettingsViewModel />
+        <vm:SerialSettingsViewModel />
     </Window.DataContext>
-    <StackPanel Margin="24 12 24 24" Spacing="24">
-        <StackPanel Spacing="12">
-            <StackPanel Spacing="6">
-                <TextBlock HorizontalAlignment="Left">SerialPort</TextBlock>
-                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
-                    <ComboBox Grid.Column="0" HorizontalAlignment="Stretch" ItemsSource="{Binding SerialList}"
-                              SelectedItem="{Binding SerialSelectedItem}" />
-                    <Button Grid.Column="1" Padding="3">
-                        <Panel>
-                            <Image Source="{DynamicResource RefreshIcon}" Width="26" Height="26" />
-                        </Panel>
-                        <Interaction.Behaviors>
-                            <EventTriggerBehavior EventName="Click">
-                                <InvokeCommandAction Command="{Binding RefreshButton}" />
-                            </EventTriggerBehavior>
-                        </Interaction.Behaviors>
-                    </Button>
-                </Grid>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Classes="dialog">
+            <StackPanel Spacing="4">
+                <TextBlock Classes="dialogTitle" Text="Serial Port Server" />
+                <TextBlock Classes="dialogHint" Text="Serial control is unavailable in this version. You can save the port settings for later." />
             </StackPanel>
-            <StackPanel Spacing="6">
-                <TextBlock HorizontalAlignment="Left">BaudRate</TextBlock>
-                <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialBaudRateList, Mode=TwoWay}"
-                          SelectedItem="{Binding SerialBaudRateSelectedItem}" />
+            <Border Classes="dialogCard">
+                <StackPanel Spacing="12">
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="dialogLabel" x:Name="COMportLabel" Text="COM port" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialList}"
+                                      SelectedItem="{Binding SerialSelectedItem, Mode=TwoWay}" PlaceholderText="Select a port">
+                                <AutomationProperties.LabeledBy>
+                                    <Binding ElementName="COMportLabel" />
+                                </AutomationProperties.LabeledBy>
+                            </ComboBox>
+                            <Button Grid.Column="1" Content="Refresh" Command="{Binding RefreshButton}" />
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="dialogLabel" x:Name="BaudrateLabel" Text="Baud rate" />
+                        <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialBaudRateList}"
+                                  SelectedItem="{Binding SerialBaudRateSelectedItem, Mode=TwoWay}">
+                            <AutomationProperties.LabeledBy>
+                                <Binding ElementName="BaudrateLabel" />
+                            </AutomationProperties.LabeledBy>
+                        </ComboBox>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <TextBlock Classes="dialogHint" Text="{Binding Status}" />
+            <StackPanel Classes="dialogActions">
+                <Button Content="Close" IsCancel="True" Click="CloseClick" />
             </StackPanel>
         </StackPanel>
-    </StackPanel>
+    </ScrollViewer>
 </Window>

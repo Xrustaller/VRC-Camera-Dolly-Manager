@@ -2,12 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Reactive;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Platform;
 using Avalonia.Styling;
+using Avalonia.Threading;
 using ReactiveUI;
 using Vrcm.Models;
 using Vrcm.Msg.Enum;
@@ -20,7 +22,6 @@ using Vrcm.View.Pages;
 using Vrcm.View.Settings;
 using Vrcm.ViewModels.Base;
 using Vrcm.ViewModels.File;
-using Vrcm.ViewModels.Help;
 using Vrcm.ViewModels.Pages;
 using Vrcm.ViewModels.Settings;
 
@@ -35,6 +36,8 @@ public class MainWindowViewModel : ViewModelBase
 
         _configService = VrcmServiceLocator.Get<ConfigService>();
         _directoryAndFilesService = VrcmServiceLocator.Get<DirectoryAndFilesService>();
+        _playback = VrcmServiceLocator.Get<DollyPlaybackService>();
+        _playback.StatusChanged += OnPlaybackStatusChanged;
 
         ShowCommand = ReactiveCommand.Create(Show);
         ExitCommand = ReactiveCommand.Create(Exit);
@@ -44,6 +47,8 @@ public class MainWindowViewModel : ViewModelBase
         WebSettingsButtonClick = ReactiveCommand.Create(WebSettings);
         SerialSettingsButtonClick = ReactiveCommand.Create(SerialSettings);
         OscSettingsButtonClick = ReactiveCommand.Create(OscSettings);
+        VrChatConnection = new OscSettingsViewModel();
+        VrChatConnectionCommand = ReactiveCommand.Create(OpenVrChatConnection);
 
         NewPresetButtonClick = ReactiveCommand.Create(NewPreset);
         EditNamePresetButtonClick = ReactiveCommand.Create(EditNamePreset);
@@ -55,28 +60,10 @@ public class MainWindowViewModel : ViewModelBase
 
         RefreshPresetButtonClick = ReactiveCommand.Create(RefreshPresets);
 
-        QuitButtonClick = ReactiveCommand.Create(Quit);
-
         Theme = (ThemeVariant)(PlatformThemeVariant)(_configService.Config.Main.Theme is 0 or 1 ? _configService.Config.Main.Theme : 0);
         Title = "Select Preset - " + WindowManager.AppName;
 
         RefreshPresets();
-        //PresetList.Add(new CameraPresetObject("Пресет 1"));
-        //PresetList.Add(new CameraPresetObject("Пресет 2"));
-        //PresetList.Add(new CameraPresetObject("Пресет 3"));
-
-        //int count = 0;
-        //KeyBindingService _keyService = VrcmServiceLocator.Get<KeyBindingService>();
-        //_keyService.Register("Ctrl+Alt+X", () =>
-        //{
-        //    count++;
-        //    Title = $"Ctrl+Alt+X Preset {count}";
-        //});
-
-        //_keyService.Register("Ctrl+Alt+S", () => { Dispatcher.UIThread.Post(() =>
-        //{
-        //    
-        //}); });
     }
 
     public string Title
@@ -98,8 +85,11 @@ public class MainWindowViewModel : ViewModelBase
         get => _selectedPreset;
         set
         {
-            SelectedPresetChanged(value, _selectedPreset);
+            if (ReferenceEquals(value, _selectedPreset))
+                return;
+
             this.RaiseAndSetIfChanged(ref _selectedPreset, value);
+            SelectedPresetChanged(value);
         }
     }
 
@@ -109,20 +99,22 @@ public class MainWindowViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _selectedPresetBool, value);
     }
     
-    public ReactiveCommand<Unit, Unit> ShowCommand { get; }
-    public ReactiveCommand<Unit, Unit> ExitCommand { get; }
+    public ReactiveCommand<Unit, Unit> ShowCommand { get; } = null!;
+    public ReactiveCommand<Unit, Unit> ExitCommand { get; } = null!;
 
     public ReactiveCommand<Unit, Unit> NewPresetButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> EditNamePresetButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> DeletePresetButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> OpenFolderPresetInExplorerButtonClick { get; } = null!;
-    public ReactiveCommand<Unit, Unit> QuitButtonClick { get; } = null!;
+    public ReactiveCommand<Unit, Unit> QuitButtonClick => ExitCommand;
 
     public ReactiveCommand<Unit, Unit> MainSettingsButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> ChangeThemeSettingsButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> WebSettingsButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> SerialSettingsButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> OscSettingsButtonClick { get; } = null!;
+    public OscSettingsViewModel VrChatConnection { get; } = null!;
+    public ReactiveCommand<Unit, Unit> VrChatConnectionCommand { get; } = null!;
 
     public ReactiveCommand<Unit, Unit> CheckUpdatesButtonClick { get; } = null!;
     public ReactiveCommand<Unit, Unit> AboutButtonClick { get; } = null!;
@@ -143,23 +135,27 @@ public class MainWindowViewModel : ViewModelBase
 
     private static void Show()
     {
-        IClassicDesktopStyleApplicationLifetime lifetime = (IClassicDesktopStyleApplicationLifetime)Avalonia.Application.Current!.ApplicationLifetime!;
-        lifetime.MainWindow!.Show();
-        lifetime.MainWindow.WindowState = WindowState.Normal;
-        lifetime.MainWindow.Activate();
+        if (Avalonia.Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime { MainWindow: { } window })
+            return;
+
+        if (window.WindowState == WindowState.Minimized)
+            window.WindowState = WindowState.Normal;
+        window.Show();
+        window.Activate();
     }
 
     private static void Exit()
     {
-        IClassicDesktopStyleApplicationLifetime lifetime = (IClassicDesktopStyleApplicationLifetime)Avalonia.Application.Current!.ApplicationLifetime!;
-        lifetime.Shutdown();
+        if (Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime lifetime)
+            lifetime.Shutdown();
     }
 
-    private void SelectedPresetChanged(CameraPresetObject? selectedPresetNew, CameraPresetObject? selectedPresetOld)
+    private void SelectedPresetChanged(CameraPresetObject? selectedPreset)
     {
-        //TODO Здесь нужно сохранить старый и проверить
+        _presetEditor = null;
+        _playback.ActivatePreset(selectedPreset);
 
-        if (selectedPresetNew == null)
+        if (selectedPreset == null)
         {
             SelectedPresetBool = false;
             Title = "Select Preset - " + WindowManager.AppName;
@@ -169,16 +165,27 @@ public class MainWindowViewModel : ViewModelBase
 
         SelectedPresetBool = true;
 
-        Title = selectedPresetNew.Name + " - " + WindowManager.AppName;
-        PresetOpenFolderInExplorerToolTip = "Open preset folder in Explorer\n" + _directoryAndFilesService.GetPresetFolderPath(selectedPresetNew.Id);
+        Title = selectedPreset.Name + " - " + WindowManager.AppName;
+        PresetOpenFolderInExplorerToolTip = "Open preset folder in Explorer\n" + _directoryAndFilesService.GetPresetFolderPath(selectedPreset.Id);
 
+        _presetEditor = new PresetViewModel(selectedPreset);
         PresetContentControl = new PresetUserControl
         {
-            DataContext = new PresetViewModel(selectedPresetNew)
+            DataContext = _presetEditor
         };
     }
 
-    private async void RefreshPresets()
+    private void OnPlaybackStatusChanged(string status)
+    {
+        PresetViewModel? editor = _presetEditor;
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (editor is not null && ReferenceEquals(editor, _presetEditor))
+                editor.Status = status;
+        });
+    }
+
+    private void RefreshPresets()
     {
         Guid? selectedPresetId = SelectedPreset?.Id;
         PresetList.Clear();
@@ -186,23 +193,56 @@ public class MainWindowViewModel : ViewModelBase
         List<string> parseErrors = [];
         foreach (string presetPath in _directoryAndFilesService.Presets)
         {
-            CameraPresetObject? presetJson = CameraPresetObject.Load(presetPath);
-            if (presetJson != null)
-                PresetList.Add(presetJson);
-            else
-                parseErrors.Add($"The preset file was parsed incorrectly. Check {presetPath} for errors.");
+            try
+            {
+                CameraPresetObject? preset = CameraPresetObject.Load(presetPath);
+                if (preset is not null)
+                    PresetList.Add(preset);
+                else
+                    parseErrors.Add(presetPath);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                parseErrors.Add($"{presetPath} ({exception.Message})");
+            }
         }
-
-        if (parseErrors.Any()) await WindowManager.ShowPopupDialogError("Error deleting preset", "An error occurred while deleting the preset. Please send the error log to the developer.");
 
         if (selectedPresetId is not null)
             SelectedPreset = PresetList.FirstOrDefault(p => p.Id == selectedPresetId);
+
+        if (parseErrors.Count > 0)
+        {
+            string message = "Could not load these preset files:\n\n" + string.Join("\n", parseErrors);
+            Dispatcher.UIThread.Post(ShowWhenMainWindowIsVisible);
+
+            async void ShowWhenMainWindowIsVisible()
+            {
+                if (Avalonia.Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime { MainWindow: { } window })
+                    return;
+
+                if (!window.IsVisible)
+                {
+                    window.Opened += OnOpened;
+                    return;
+                }
+
+                await WindowManager.ShowPopupDialogError("Error loading presets", message);
+
+                void OnOpened(object? sender, EventArgs args)
+                {
+                    window.Opened -= OnOpened;
+                    Dispatcher.UIThread.Post(ShowWhenMainWindowIsVisible);
+                }
+            }
+        }
     }
 
     #region Private
 
     private readonly ConfigService _configService = null!;
     private readonly DirectoryAndFilesService _directoryAndFilesService = null!;
+    private readonly DollyPlaybackService _playback = null!;
+    private volatile PresetViewModel? _presetEditor;
 
     private string _title = "";
     private ThemeVariant _theme = ThemeVariant.Default;
@@ -292,40 +332,38 @@ public class MainWindowViewModel : ViewModelBase
         });
     }
 
-    private void Quit()
-    {
-        WindowManager.CloseActiveWindow();
-    }
-
     private void MainSettings()
     {
         Window window = new MainSettingsWindow();
-        MainSettingsViewModel viewModel = new();
-        window.DataContext = viewModel;
         WindowManager.ShowDialog(window);
     }
 
     private void WebSettings()
     {
         Window window = new WebServerSettingsWindow();
-        WebServerSettingsViewModel viewModel = new();
-        window.DataContext = viewModel;
         WindowManager.ShowDialog(window);
     }
 
     private void SerialSettings()
     {
         Window window = new SerialServerSettingWindow();
-        SerialSettingsViewModel viewModel = new();
-        window.DataContext = viewModel;
         WindowManager.ShowDialog(window);
     }
 
     private void OscSettings()
     {
         Window window = new OscServerSettingsWindow();
-        OscSettingsViewModel viewModel = new();
-        window.DataContext = viewModel;
+        window.DataContext = new OscServerSettingsViewModel();
+        WindowManager.ShowDialog(window);
+    }
+
+    private void OpenVrChatConnection()
+    {
+        Window window = new VrChatConnectionWindow
+        {
+            DataContext = VrChatConnection,
+            RequestedThemeVariant = Theme
+        };
         WindowManager.ShowDialog(window);
     }
 
@@ -340,16 +378,12 @@ public class MainWindowViewModel : ViewModelBase
     private void CheckUpdates()
     {
         Window window = new UpdateWindow();
-        UpdateViewModel viewModel = new();
-        window.DataContext = viewModel;
         WindowManager.ShowDialog(window);
     }
 
     private void About()
     {
         Window window = new AboutWindow();
-        AboutViewModel viewModel = new();
-        window.DataContext = viewModel;
         WindowManager.ShowDialog(window);
     }
 

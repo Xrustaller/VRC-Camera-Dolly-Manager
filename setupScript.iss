@@ -2,7 +2,12 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 
 #define MyAppName "VRCM"
-#define MyAppVersion "0.1.0"
+#ifndef MyAppVersion
+  #error Define MyAppVersion using build/windows-release.ps1.
+#endif
+#ifndef PublishDir
+  #error Define PublishDir using build/windows-release.ps1.
+#endif
 #define MyAppPublisher "Xrustaller"
 #define MyAppURL "https://github.com/Xrustaller/VRC-Camera-Dolly-Manager"
 #define MyAppExeName "VRCM.exe"
@@ -13,6 +18,8 @@
 AppId={{63B4316E-5121-400D-8BDA-BC7231CD1009}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
+VersionInfoVersion={#Copy(MyAppVersion, 1, Pos("-", MyAppVersion + "-") - 1)}
+VersionInfoTextVersion={#MyAppVersion}
 ;AppVerName={#MyAppName} {#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
@@ -31,7 +38,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 DisableProgramGroupPage=yes
 ; Uncomment the following line to run in non administrative install mode (install for current user only).
 ;PrivilegesRequired=lowest
-OutputBaseFilename=VRCMSetup
+OutputBaseFilename=VRCM-{#MyAppVersion}-win-x64-setup
 SolidCompression=yes
 WizardStyle=modern
 
@@ -42,8 +49,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "E:\Programs\GitHub\Vrcm\Vrcm\bin\Release\net9.0\win-x64\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
-Source: "E:\Programs\GitHub\Vrcm\Vrcm\bin\Release\net9.0\win-x64\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [Icons]

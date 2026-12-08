@@ -61,6 +61,8 @@ BenchmarkDotNet.Artifacts/
 project.lock.json
 project.fragment.lock.json
 artifacts/
+/Output/VRCM-*-win-x64-setup.exe
+/dist/
 
 # Tye
 .tye/

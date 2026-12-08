@@ -2,12 +2,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:pages="clr-namespace:Vrcm.ViewModels.Pages"
              mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
              x:Class="Vrcm.View.Pages.DollySetUserControl">
-    <UserControl.DataContext>
-        <pages:DollySetViewModel />
-    </UserControl.DataContext>
     <Grid RowDefinitions="Auto, 6, *">
         <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0, 0, 24, 0">
             <TextBlock Grid.Column="0" VerticalAlignment="Center">Enabled</TextBlock>
@@ -20,20 +16,17 @@
                     <TextBox Watermark="Enter name" Text="{Binding Name}"/>
                 </StackPanel>
                 <StackPanel Spacing="3">
-                    <TextBlock Classes="header">File path:</TextBlock>
-                    <Grid ColumnDefinitions="*, 12, Auto">
-                        <TextBox Grid.Column="0" Watermark="Drag and drop or paste" Text="{Binding FilePath}"/>
-                        <Button Grid.Column="2" Padding="3">
-                            <Panel>
-                                <Image Source="{DynamicResource FolderIcon}" Width="26" Height="26" />
-                            </Panel>
-                            <Interaction.Behaviors>
-                                <EventTriggerBehavior EventName="Click">
-                                    <InvokeCommandAction Command="{Binding OpenFileDialogButton}" />
-                                </EventTriggerBehavior>
-                            </Interaction.Behaviors>
-                        </Button>
-                    </Grid>
+                    <TextBlock Classes="header">Camera path</TextBlock>
+                    <ComboBox HorizontalAlignment="Stretch" PlaceholderText="Choose a camera path"
+                              ItemsSource="{Binding CameraPaths}" SelectedItem="{Binding SelectedCameraPath, Mode=OneWay}"
+                              DropDownOpened="OnCameraPathsOpened" SelectionChanged="OnCameraPathSelected">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Label}" ToolTip.Tip="{Binding Path}"
+                                           TextTrimming="CharacterEllipsis" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                 </StackPanel>
                 <Separator />
                 <StackPanel Spacing="3">
@@ -41,8 +34,17 @@
                         <TextBlock Grid.Column="0">Keyboard Option</TextBlock>
                         <ToggleSwitch Grid.Column="1" IsChecked="{Binding KeyboardEnabled}"/>
                     </Grid>
-                    <TextBlock Classes="header">Command:</TextBlock>
-                    <TextBox Watermark="Drag and drop or paste" Text="{Binding Key}"/>
+                    <TextBlock Classes="header">Shortcut</TextBlock>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <TextBox PlaceholderText="Ctrl+Alt+K" Text="{Binding Key}" />
+                        <Button Grid.Column="1" Content="{Binding ShortcutRecordButtonText}" Focusable="True"
+                                Click="OnRecordShortcutClick"
+                                LostFocus="OnRecordShortcutLostFocus"
+                                ToolTip.Tip="Press Esc to cancel recording" />
+                    </Grid>
+                    <TextBlock Text="{Binding ShortcutRecordingError}"
+                               IsVisible="{Binding ShortcutRecordingError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                               TextWrapping="Wrap" />
                 </StackPanel>
                 <Separator />
                 <StackPanel Spacing="3" IsEnabled="{Binding SerialIsEnabled}">
@@ -54,13 +56,13 @@
                     <TextBox Watermark="Drag and drop or paste" Text="{Binding SerialCommand}"/>
                 </StackPanel>
                 <Separator />
-                <StackPanel Spacing="3" IsEnabled="{Binding OscIsEnabled}">
+                <StackPanel Spacing="3">
                     <Grid ColumnDefinitions="*, Auto">
                         <TextBlock Grid.Column="0">OSC Option</TextBlock>
                         <ToggleSwitch Grid.Column="1" IsChecked="{Binding OscEnabled}"/>
                     </Grid>
-                    <TextBlock Classes="header">FilePath:</TextBlock>
-                    <TextBox Watermark="/vrcm/path" Text="{Binding OscCommand}"/>
+                    <TextBlock Classes="header">OSC address</TextBlock>
+                    <TextBox PlaceholderText="/vrcm/intro" Text="{Binding OscCommand}"/>
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>

@@ -1,34 +1,36 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Help"
-        mc:Ignorable="d" x:Class="Vrcm.View.Help.AboutWindow"
-        WindowStartupLocation="CenterOwner" CanResize="False" Width="600" SizeToContent="Height"
-        RequestedThemeVariant="{Binding Theme}" Title="About VRCM">
+        xmlns:vm="clr-namespace:Vrcm.ViewModels.Help"
+        x:Class="Vrcm.View.Help.AboutWindow" x:DataType="vm:AboutViewModel" x:CompileBindings="True"
+        WindowStartupLocation="CenterOwner" CanResize="False" Width="500" SizeToContent="Height"
+        MaxHeight="680" Icon="/Assets/icon_window.ico" RequestedThemeVariant="{Binding Theme}"
+        Title="About VRCM">
     <Window.DataContext>
-        <viewModels:AboutViewModel />
+        <vm:AboutViewModel />
     </Window.DataContext>
-    <TabControl MinHeight="360" Margin="12 0 0 0">
-        <TabItem Header="Credits">
-            <Grid RowDefinitions="Auto, Auto, Auto" Margin="12 0 12 24" RowSpacing="24">
-                <StackPanel Grid.Row="0" HorizontalAlignment="Stretch">
-                    <TextBlock HorizontalAlignment="Center" FontSize="32" FontWeight="ExtraBold" Padding="12 0 0 0" LetterSpacing="12" Text="VRCM" />
-                    <TextBlock HorizontalAlignment="Center" FontSize="14" FontWeight="Medium" Text="VRChat Camera Manager" />
-                </StackPanel>
-                <Image Grid.Row="1" Source="{DynamicResource VrcmIcon}" Width="120" Height="120" />
-                <StackPanel Grid.Row="2" HorizontalAlignment="Stretch">
-                    <TextBlock HorizontalAlignment="Center" FontSize="14" FontWeight="Medium" Text="Create by Xrustaller" />
-                    <TextBlock HorizontalAlignment="Center" FontSize="14" FontWeight="Medium" Text="Author of the idea Ded_ortem" />
-                    <TextBlock HorizontalAlignment="Center" FontSize="14" FontWeight="Medium" Text="2025 © VRCM" />
-                </StackPanel>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Classes="dialog">
+            <Border Classes="dialogCard" Padding="18">
+                <Grid ColumnDefinitions="78,*" ColumnSpacing="18">
+                    <Image Width="72" Height="72" Source="{DynamicResource VrcmIcon}" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                        <TextBlock Classes="dialogTitle" Text="VRCM" />
+                        <TextBlock Classes="dialogLabel" Text="VRChat Camera Manager" />
+                        <TextBlock Classes="dialogHint" Text="{Binding Version, StringFormat='Version {0}'}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Grid ColumnDefinitions="148,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                <TextBlock Classes="dialogHint" Text="Developer" />
+                <TextBlock Grid.Column="1" Classes="dialogLabel" Text="Xrustaller" />
+                <TextBlock Grid.Row="1" Classes="dialogHint" Text="Original idea" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Classes="dialogLabel" Text="Ded_ortem" />
+                <TextBlock Grid.Row="2" Classes="dialogHint" Text="Copyright" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Text="© 2025 VRCM" />
             </Grid>
-        </TabItem>
-        <TabItem Header="Donate" />
-        <TabItem Header="Changelog">
-            <ScrollViewer AllowAutoHide="False" Margin="0 0 0 24" MaxHeight="360">
-                <TextBlock Text="{Binding Changelog}" TextWrapping="Wrap" />
-            </ScrollViewer>
-        </TabItem>
-    </TabControl>
+            <StackPanel Classes="dialogActions">
+                <Button Content="Close" IsCancel="True" Click="CloseClick" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
 </Window>

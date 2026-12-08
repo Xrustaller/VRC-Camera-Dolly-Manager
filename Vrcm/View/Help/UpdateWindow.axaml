@@ -1,46 +1,37 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:viewModels="clr-namespace:Vrcm.ViewModels.Help"
-        mc:Ignorable="d" x:Class="Vrcm.View.Help.UpdateWindow"
-        WindowStartupLocation="CenterOwner" CanResize="False" Width="480" SizeToContent="Height"
-        RequestedThemeVariant="{Binding Theme}" Title="About VRCM">
+        xmlns:vm="clr-namespace:Vrcm.ViewModels.Help"
+        x:Class="Vrcm.View.Help.UpdateWindow" x:DataType="vm:UpdateViewModel" x:CompileBindings="True"
+        WindowStartupLocation="CenterOwner" CanResize="False" Width="500" SizeToContent="Height"
+        MaxHeight="680" Icon="/Assets/icon_window.ico" RequestedThemeVariant="{Binding Theme}"
+        Title="Updates">
     <Window.DataContext>
-        <viewModels:UpdateViewModel />
+        <vm:UpdateViewModel />
     </Window.DataContext>
-    <StackPanel Margin="24 12 24 24" Spacing="24">
-        <StackPanel Spacing="12">
-            <StackPanel Spacing="6">
-                <TextBlock HorizontalAlignment="Left">SerialPort</TextBlock>
-
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Classes="dialog">
+            <StackPanel Spacing="4">
+                <TextBlock Classes="dialogTitle" Text="Updates" />
+                <TextBlock Classes="dialogHint" Text="View your installed version and update source." />
             </StackPanel>
-            <StackPanel Spacing="6">
-                <TextBlock HorizontalAlignment="Left">BaudRate</TextBlock>
-                <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding SerialBaudRateList, Mode=TwoWay}"
-                          SelectedItem="{Binding SerialBaudRateSelectedItem}" />
+            <Border Classes="dialogCard">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <TextBlock Classes="dialogLabel" Text="Installed version" />
+                        <TextBlock Grid.Column="1" Text="{Binding Version}" />
+                    </Grid>
+                    <Border Classes="dialogDivider" />
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="dialogLabel" Text="Update source" />
+                        <TextBlock Classes="dialogHint" Text="{Binding SourceStatus}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <TextBlock Classes="dialogHint" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+            <StackPanel Classes="dialogActions">
+                <Button Content="Close" IsCancel="True" Click="CloseClick" />
+                <Button Classes="accent" Content="Open update source" Command="{Binding OpenSourceCommand}" IsVisible="{Binding HasSource}" />
             </StackPanel>
         </StackPanel>
-        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Center" ColumnDefinitions="12, *, Auto, Auto"
-              ColumnSpacing="12">
-            <Ellipse Grid.Column="0" Width="12" Height="12" Fill="{Binding Info.Color}" />
-            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding Info.Text}" />
-            <Button Grid.Column="2" Width="72">
-                <TextBlock HorizontalAlignment="Center">Save</TextBlock>
-                <Interaction.Behaviors>
-                    <EventTriggerBehavior EventName="Click">
-                        <InvokeCommandAction Command="{Binding SaveClick}" />
-                    </EventTriggerBehavior>
-                </Interaction.Behaviors>
-            </Button>
-            <Button Grid.Column="3" Width="72">
-                <TextBlock HorizontalAlignment="Center">Close</TextBlock>
-                <Interaction.Behaviors>
-                    <EventTriggerBehavior EventName="Click">
-                        <InvokeCommandAction Command="{Binding CloseClick}" />
-                    </EventTriggerBehavior>
-                </Interaction.Behaviors>
-            </Button>
-        </Grid>
-    </StackPanel>
+    </ScrollViewer>
 </Window>

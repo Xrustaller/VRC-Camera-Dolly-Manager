@@ -18,6 +18,9 @@ public class MainSettingsJsonObject
 {
     public string UpdateJsonUrl { get; set; } = "";
     public int Theme { get; set; } = 1;
+    public bool CloseToTray { get; set; }
+    public bool StartInTray { get; set; }
+    public bool MinimizeToTray { get; set; } = true;
 }
 
 [Serializable]
