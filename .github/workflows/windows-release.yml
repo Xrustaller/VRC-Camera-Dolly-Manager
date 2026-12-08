@@ -4,9 +4,21 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to release
+        required: true
+        type: string
 
 permissions:
   contents: write
+
+env:
+  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+
+concurrency:
+  group: windows-release-${{ inputs.tag || github.ref_name }}
 
 jobs:
   release:
@@ -15,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
           persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
@@ -28,13 +41,13 @@ jobs:
           }
       - name: Build Windows installer
         shell: pwsh
-        run: ./build/windows-release.ps1 -OutputDirectory dist -ExpectedTag $env:GITHUB_REF_NAME
+        run: ./build/windows-release.ps1 -OutputDirectory dist -ExpectedTag $env:RELEASE_TAG
       - name: Publish GitHub release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag = $env:GITHUB_REF_NAME
+          $tag = $env:RELEASE_TAG
           $installer = Join-Path dist "VRCM-$($tag.Substring(1))-win-x64-setup.exe"
           $notes = Join-Path .github/release-notes "$tag.md"
           $options = if (Test-Path -LiteralPath $notes -PathType Leaf) {
